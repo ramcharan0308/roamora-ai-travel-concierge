@@ -1,0 +1,4285 @@
+{
+  "scenario": "family_kerala_50k",
+  "trip_request": {
+    "destination": "Kerala",
+    "departure_city": "Kochi",
+    "duration_days": 5,
+    "start_date": null,
+    "end_date": null,
+    "adults": 2,
+    "children": 2,
+    "child_ages": [
+      8,
+      11
+    ],
+    "seniors": 0,
+    "budget_inr": 50000,
+    "budget_scope": "destination_only",
+    "interests": [
+      "nature",
+      "backwaters",
+      "family",
+      "culture"
+    ],
+    "pace": "moderate",
+    "accommodation_preferences": [],
+    "transport_preferences": [],
+    "dietary_restrictions": [],
+    "mobility_requirements": [],
+    "must_visit": [],
+    "excluded_places": [],
+    "explicit_assumptions": [
+      "Budget \u20b950,000 covers expenses within Kerala (destination_only) starting/ending in Kochi; intercity flights/trains to Kerala excluded.",
+      "Test fixture assumes 2 adults + 2 children (ages 8, 11)."
+    ],
+    "clarification_needed": []
+  },
+  "variants": {
+    "budget": {
+      "summary": {
+        "variant": "budget",
+        "available": true,
+        "total_estimated_inr": 42573,
+        "remaining_budget_inr": 7427,
+        "unavailable_reason": null,
+        "highlights": [
+          "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+          "[Demo Profile] Princess Street Courtyard Homestay",
+          "[Demo Profile] Vembanad Lakefront Family Rooms"
+        ]
+      },
+      "itinerary": {
+        "itinerary_id": "itin-budget-b36536cc",
+        "version": 1,
+        "session_id": null,
+        "variant": "budget",
+        "trip_request": {
+          "destination": "Kerala",
+          "departure_city": "Kochi",
+          "duration_days": 5,
+          "start_date": null,
+          "end_date": null,
+          "adults": 2,
+          "children": 2,
+          "child_ages": [
+            8,
+            11
+          ],
+          "seniors": 0,
+          "budget_inr": 50000,
+          "budget_scope": "destination_only",
+          "interests": [
+            "nature",
+            "backwaters",
+            "family",
+            "culture"
+          ],
+          "pace": "moderate",
+          "accommodation_preferences": [],
+          "transport_preferences": [],
+          "dietary_restrictions": [],
+          "mobility_requirements": [],
+          "must_visit": [],
+          "excluded_places": [],
+          "explicit_assumptions": [
+            "Budget \u20b950,000 covers expenses within Kerala (destination_only) starting/ending in Kochi; intercity flights/trains to Kerala excluded.",
+            "Test fixture assumes 2 adults + 2 children (ages 8, 11)."
+          ],
+          "clarification_needed": []
+        },
+        "days": [
+          {
+            "day_number": 1,
+            "date_label": null,
+            "primary_destination": "Kochi",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d1-bfast",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d1-localtr",
+                "candidate_id": "tr-loc-01",
+                "category": "local_transport",
+                "title": "Kochi Local Full-Day Auto/Cab Loop",
+                "destination": "Kochi",
+                "start_time": "09:00",
+                "end_time": "09:15",
+                "lat": 9.9668,
+                "lon": 76.243,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "tr-loc-01",
+                  "label": "Kochi Local Full-Day Auto/Cab Loop",
+                  "category": "local_transport",
+                  "pricing_unit": "per_vehicle",
+                  "unit_price_inr": 1200,
+                  "quantity": 1,
+                  "subtotal_inr": 1200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 vehicle(s) for 4 travelers (capacity=4)."
+                  ]
+                },
+                "explanation": "Daily local transport allocation."
+              },
+              {
+                "item_id": "d1-act-1",
+                "candidate_id": "act-koc-05",
+                "category": "activity",
+                "title": "Kerala Kathakali Evening Performance",
+                "destination": "Kochi",
+                "start_time": "09:20",
+                "end_time": "10:50",
+                "lat": 9.9639,
+                "lon": 76.2429,
+                "travel_duration_from_prev_min": 5,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-05",
+                  "label": "Kerala Kathakali Evening Performance",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 500,
+                  "quantity": 4,
+                  "subtotal_inr": 2000,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for culture, family."
+              },
+              {
+                "item_id": "d1-lunch",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "13:00",
+                "end_time": "14:00",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d1-act-2",
+                "candidate_id": "act-koc-06",
+                "category": "activity",
+                "title": "Marine Drive Sunset Ferry Ride",
+                "destination": "Kochi",
+                "start_time": "14:24",
+                "end_time": "15:24",
+                "lat": 9.9781,
+                "lon": 76.2752,
+                "travel_duration_from_prev_min": 9,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-06",
+                  "label": "Marine Drive Sunset Ferry Ride",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 150,
+                  "quantity": 4,
+                  "subtotal_inr": 600,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, family."
+              },
+              {
+                "item_id": "d1-act-3",
+                "candidate_id": "act-koc-10",
+                "category": "activity",
+                "title": "Subhash Bose Park Waterfront Lawn",
+                "destination": "Kochi",
+                "start_time": "15:44",
+                "end_time": "16:44",
+                "lat": 9.9736,
+                "lon": 76.2784,
+                "travel_duration_from_prev_min": 5,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-10",
+                  "label": "Subhash Bose Park Waterfront Lawn",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for family, relaxation."
+              },
+              {
+                "item_id": "d1-dinner",
+                "candidate_id": "dine-koc-02",
+                "category": "dining",
+                "title": "[Demo Profile] Ernakulam Pure Veg Sadya Kitchen",
+                "destination": "Kochi",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.9792,
+                "lon": 76.2865,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-02",
+                  "label": "[Demo Profile] Ernakulam Pure Veg Sadya Kitchen",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 280,
+                  "quantity": 4,
+                  "subtotal_inr": 1120,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d1-stay",
+                "candidate_id": "stay-koc-02",
+                "category": "accommodation",
+                "title": "[Demo Profile] Princess Street Courtyard Homestay",
+                "destination": "Kochi",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 9.9672,
+                "lon": 76.2435,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-koc-02",
+                  "label": "[Demo Profile] Princess Street Courtyard Homestay",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 2200,
+                  "quantity": 2,
+                  "subtotal_inr": 4400,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "2 room(s) \u00d7 1 night(s) (max_occupancy=3)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 1 of 4)."
+              }
+            ],
+            "day_total_inr": 10600
+          },
+          {
+            "day_number": 2,
+            "date_label": null,
+            "primary_destination": "Munnar",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d2-bfast",
+                "candidate_id": "dine-mun-01",
+                "category": "dining",
+                "title": "[Demo Profile] Munnar Hilltop Dosa & Idli Spot",
+                "destination": "Munnar",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 10.0882,
+                "lon": 77.0602,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-01",
+                  "label": "[Demo Profile] Munnar Hilltop Dosa & Idli Spot",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 180,
+                  "quantity": 4,
+                  "subtotal_inr": 720,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d2-ic",
+                "candidate_id": "tr-ic-03",
+                "category": "intercity_transport",
+                "title": "Kochi to Munnar KSRTC Express Bus",
+                "destination": "Munnar",
+                "start_time": "09:15",
+                "end_time": "14:00",
+                "lat": 10.0889,
+                "lon": 77.0595,
+                "travel_duration_from_prev_min": 285,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-03",
+                  "label": "Kochi to Munnar KSRTC Express Bus",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 220,
+                  "quantity": 4,
+                  "subtotal_inr": 880,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Kochi -> Munnar)."
+              },
+              {
+                "item_id": "d2-lunch",
+                "candidate_id": "dine-mun-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                "destination": "Munnar",
+                "start_time": "14:25",
+                "end_time": "15:25",
+                "lat": 10.0951,
+                "lon": 77.0681,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-05",
+                  "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d2-act-1",
+                "candidate_id": "act-mun-08",
+                "category": "activity",
+                "title": "Blossom Hydel Park",
+                "destination": "Munnar",
+                "start_time": "15:47",
+                "end_time": "17:17",
+                "lat": 10.0752,
+                "lon": 77.0574,
+                "travel_duration_from_prev_min": 7,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-08",
+                  "label": "Blossom Hydel Park",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 40,
+                  "quantity": 4,
+                  "subtotal_inr": 160,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for family, relaxation."
+              },
+              {
+                "item_id": "d2-dinner",
+                "candidate_id": "dine-mun-02",
+                "category": "dining",
+                "title": "[Demo Profile] Old Munnar Pure Veg Mess",
+                "destination": "Munnar",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 10.0869,
+                "lon": 77.0615,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-02",
+                  "label": "[Demo Profile] Old Munnar Pure Veg Mess",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 240,
+                  "quantity": 4,
+                  "subtotal_inr": 960,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d2-stay",
+                "candidate_id": "stay-mun-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                "destination": "Munnar",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 10.0568,
+                "lon": 77.0561,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-mun-03",
+                  "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 2900,
+                  "quantity": 1,
+                  "subtotal_inr": 2900,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 2 of 4)."
+              }
+            ],
+            "day_total_inr": 6420
+          },
+          {
+            "day_number": 3,
+            "date_label": null,
+            "primary_destination": "Munnar",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d3-bfast",
+                "candidate_id": "dine-mun-01",
+                "category": "dining",
+                "title": "[Demo Profile] Munnar Hilltop Dosa & Idli Spot",
+                "destination": "Munnar",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 10.0882,
+                "lon": 77.0602,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-01",
+                  "label": "[Demo Profile] Munnar Hilltop Dosa & Idli Spot",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 180,
+                  "quantity": 4,
+                  "subtotal_inr": 720,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d3-localtr",
+                "candidate_id": "tr-loc-02",
+                "category": "local_transport",
+                "title": "Munnar Local Sightseeing Cab (8 hrs)",
+                "destination": "Munnar",
+                "start_time": "09:00",
+                "end_time": "09:15",
+                "lat": 10.0889,
+                "lon": 77.0595,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "tr-loc-02",
+                  "label": "Munnar Local Sightseeing Cab (8 hrs)",
+                  "category": "local_transport",
+                  "pricing_unit": "per_vehicle",
+                  "unit_price_inr": 2200,
+                  "quantity": 1,
+                  "subtotal_inr": 2200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 vehicle(s) for 4 travelers (capacity=4)."
+                  ]
+                },
+                "explanation": "Daily local transport allocation."
+              },
+              {
+                "item_id": "d3-act-1",
+                "candidate_id": "act-mun-02",
+                "category": "activity",
+                "title": "Kannan Devan Tea Museum",
+                "destination": "Munnar",
+                "start_time": "09:31",
+                "end_time": "11:01",
+                "lat": 10.0972,
+                "lon": 77.0528,
+                "travel_duration_from_prev_min": 16,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-02",
+                  "label": "Kannan Devan Tea Museum",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 150,
+                  "quantity": 4,
+                  "subtotal_inr": 600,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for culture, family."
+              },
+              {
+                "item_id": "d3-lunch",
+                "candidate_id": "dine-mun-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                "destination": "Munnar",
+                "start_time": "13:00",
+                "end_time": "14:00",
+                "lat": 10.0951,
+                "lon": 77.0681,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-05",
+                  "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d3-act-2",
+                "candidate_id": "act-mun-04",
+                "category": "activity",
+                "title": "Echo Point Lakeside Stop",
+                "destination": "Munnar",
+                "start_time": "14:38",
+                "end_time": "15:23",
+                "lat": 10.1235,
+                "lon": 77.1456,
+                "travel_duration_from_prev_min": 23,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-04",
+                  "label": "Echo Point Lakeside Stop",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 50,
+                  "quantity": 4,
+                  "subtotal_inr": 200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, family."
+              },
+              {
+                "item_id": "d3-act-3",
+                "candidate_id": "act-mun-05",
+                "category": "activity",
+                "title": "Kundala Dam & Shaded Garden",
+                "destination": "Munnar",
+                "start_time": "15:52",
+                "end_time": "16:52",
+                "lat": 10.1432,
+                "lon": 77.1976,
+                "travel_duration_from_prev_min": 14,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-05",
+                  "label": "Kundala Dam & Shaded Garden",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 50,
+                  "quantity": 4,
+                  "subtotal_inr": 200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for nature, relaxation."
+              },
+              {
+                "item_id": "d3-dinner",
+                "candidate_id": "dine-mun-02",
+                "category": "dining",
+                "title": "[Demo Profile] Old Munnar Pure Veg Mess",
+                "destination": "Munnar",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 10.0869,
+                "lon": 77.0615,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-02",
+                  "label": "[Demo Profile] Old Munnar Pure Veg Mess",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 240,
+                  "quantity": 4,
+                  "subtotal_inr": 960,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d3-stay",
+                "candidate_id": "stay-mun-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                "destination": "Munnar",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 10.0568,
+                "lon": 77.0561,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-mun-03",
+                  "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 2900,
+                  "quantity": 1,
+                  "subtotal_inr": 2900,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 3 of 4)."
+              }
+            ],
+            "day_total_inr": 8580
+          },
+          {
+            "day_number": 4,
+            "date_label": null,
+            "primary_destination": "Alleppey",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d4-bfast",
+                "candidate_id": "dine-all-01",
+                "category": "dining",
+                "title": "[Demo Profile] Alappuzha Puttu & Kadala Morning Cafe",
+                "destination": "Alleppey",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.4972,
+                "lon": 76.3361,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-01",
+                  "label": "[Demo Profile] Alappuzha Puttu & Kadala Morning Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 190,
+                  "quantity": 4,
+                  "subtotal_inr": 760,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d4-ic",
+                "candidate_id": "tr-ic-06",
+                "category": "intercity_transport",
+                "title": "Munnar to Alleppey KSRTC Bus",
+                "destination": "Alleppey",
+                "start_time": "09:15",
+                "end_time": "14:00",
+                "lat": 9.4981,
+                "lon": 76.3388,
+                "travel_duration_from_prev_min": 285,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-06",
+                  "label": "Munnar to Alleppey KSRTC Bus",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 280,
+                  "quantity": 4,
+                  "subtotal_inr": 1120,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Munnar -> Alleppey)."
+              },
+              {
+                "item_id": "d4-lunch",
+                "candidate_id": "dine-all-02",
+                "category": "dining",
+                "title": "[Demo Profile] Kuttanad Vegetarian Sadya House",
+                "destination": "Alleppey",
+                "start_time": "14:25",
+                "end_time": "15:25",
+                "lat": 9.4988,
+                "lon": 76.3375,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-02",
+                  "label": "[Demo Profile] Kuttanad Vegetarian Sadya House",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 290,
+                  "quantity": 4,
+                  "subtotal_inr": 1160,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d4-act-1",
+                "candidate_id": "act-all-10",
+                "category": "activity",
+                "title": "Coir Craft & Village Workshop Demo",
+                "destination": "Alleppey",
+                "start_time": "15:46",
+                "end_time": "16:46",
+                "lat": 9.5142,
+                "lon": 76.3321,
+                "travel_duration_from_prev_min": 6,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-all-10",
+                  "label": "Coir Craft & Village Workshop Demo",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 150,
+                  "quantity": 4,
+                  "subtotal_inr": 600,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for culture, family."
+              },
+              {
+                "item_id": "d4-dinner",
+                "candidate_id": "dine-all-06",
+                "category": "dining",
+                "title": "[Demo Profile] Alleppey Town Pure Veg Tiffin",
+                "destination": "Alleppey",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.4995,
+                "lon": 76.3342,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-06",
+                  "label": "[Demo Profile] Alleppey Town Pure Veg Tiffin",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 210,
+                  "quantity": 4,
+                  "subtotal_inr": 840,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d4-stay",
+                "candidate_id": "stay-all-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Vembanad Lakefront Family Rooms",
+                "destination": "Alleppey",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 9.5284,
+                "lon": 76.3512,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-all-03",
+                  "label": "[Demo Profile] Vembanad Lakefront Family Rooms",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 3100,
+                  "quantity": 1,
+                  "subtotal_inr": 3100,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 4 of 4)."
+              }
+            ],
+            "day_total_inr": 7580
+          },
+          {
+            "day_number": 5,
+            "date_label": null,
+            "primary_destination": "Kochi",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d5-bfast",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d5-ic",
+                "candidate_id": "tr-ic-09",
+                "category": "intercity_transport",
+                "title": "Alleppey to Kochi KSRTC Fast Passenger",
+                "destination": "Kochi",
+                "start_time": "09:15",
+                "end_time": "11:00",
+                "lat": 9.9658,
+                "lon": 76.2421,
+                "travel_duration_from_prev_min": 105,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-09",
+                  "label": "Alleppey to Kochi KSRTC Fast Passenger",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 110,
+                  "quantity": 4,
+                  "subtotal_inr": 440,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Alleppey -> Kochi)."
+              },
+              {
+                "item_id": "d5-lunch",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "12:30",
+                "end_time": "13:30",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d5-act-1",
+                "candidate_id": "act-koc-07",
+                "category": "activity",
+                "title": "Kerala Folklore Museum Visit",
+                "destination": "Kochi",
+                "start_time": "14:01",
+                "end_time": "15:31",
+                "lat": 9.9331,
+                "lon": 76.2989,
+                "travel_duration_from_prev_min": 16,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-07",
+                  "label": "Kerala Folklore Museum Visit",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 250,
+                  "quantity": 4,
+                  "subtotal_inr": 1000,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for culture, heritage."
+              },
+              {
+                "item_id": "d5-dinner",
+                "candidate_id": "dine-koc-02",
+                "category": "dining",
+                "title": "[Demo Profile] Ernakulam Pure Veg Sadya Kitchen",
+                "destination": "Kochi",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.9792,
+                "lon": 76.2865,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-02",
+                  "label": "[Demo Profile] Ernakulam Pure Veg Sadya Kitchen",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 280,
+                  "quantity": 4,
+                  "subtotal_inr": 1120,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              }
+            ],
+            "day_total_inr": 3840
+          }
+        ],
+        "itemized_costs": [
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-loc-01",
+            "label": "Kochi Local Full-Day Auto/Cab Loop",
+            "category": "local_transport",
+            "pricing_unit": "per_vehicle",
+            "unit_price_inr": 1200,
+            "quantity": 1,
+            "subtotal_inr": 1200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 vehicle(s) for 4 travelers (capacity=4)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-05",
+            "label": "Kerala Kathakali Evening Performance",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 500,
+            "quantity": 4,
+            "subtotal_inr": 2000,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-06",
+            "label": "Marine Drive Sunset Ferry Ride",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 150,
+            "quantity": 4,
+            "subtotal_inr": 600,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-10",
+            "label": "Subhash Bose Park Waterfront Lawn",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-02",
+            "label": "[Demo Profile] Ernakulam Pure Veg Sadya Kitchen",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 280,
+            "quantity": 4,
+            "subtotal_inr": 1120,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-koc-02",
+            "label": "[Demo Profile] Princess Street Courtyard Homestay",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 2200,
+            "quantity": 2,
+            "subtotal_inr": 4400,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "2 room(s) \u00d7 1 night(s) (max_occupancy=3)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-01",
+            "label": "[Demo Profile] Munnar Hilltop Dosa & Idli Spot",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 180,
+            "quantity": 4,
+            "subtotal_inr": 720,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-03",
+            "label": "Kochi to Munnar KSRTC Express Bus",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 220,
+            "quantity": 4,
+            "subtotal_inr": 880,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-05",
+            "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-08",
+            "label": "Blossom Hydel Park",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 40,
+            "quantity": 4,
+            "subtotal_inr": 160,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-02",
+            "label": "[Demo Profile] Old Munnar Pure Veg Mess",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 240,
+            "quantity": 4,
+            "subtotal_inr": 960,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-mun-03",
+            "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 2900,
+            "quantity": 1,
+            "subtotal_inr": 2900,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-01",
+            "label": "[Demo Profile] Munnar Hilltop Dosa & Idli Spot",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 180,
+            "quantity": 4,
+            "subtotal_inr": 720,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-loc-02",
+            "label": "Munnar Local Sightseeing Cab (8 hrs)",
+            "category": "local_transport",
+            "pricing_unit": "per_vehicle",
+            "unit_price_inr": 2200,
+            "quantity": 1,
+            "subtotal_inr": 2200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 vehicle(s) for 4 travelers (capacity=4)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-02",
+            "label": "Kannan Devan Tea Museum",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 150,
+            "quantity": 4,
+            "subtotal_inr": 600,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-05",
+            "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-04",
+            "label": "Echo Point Lakeside Stop",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 50,
+            "quantity": 4,
+            "subtotal_inr": 200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-05",
+            "label": "Kundala Dam & Shaded Garden",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 50,
+            "quantity": 4,
+            "subtotal_inr": 200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-02",
+            "label": "[Demo Profile] Old Munnar Pure Veg Mess",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 240,
+            "quantity": 4,
+            "subtotal_inr": 960,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-mun-03",
+            "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 2900,
+            "quantity": 1,
+            "subtotal_inr": 2900,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-01",
+            "label": "[Demo Profile] Alappuzha Puttu & Kadala Morning Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 190,
+            "quantity": 4,
+            "subtotal_inr": 760,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-06",
+            "label": "Munnar to Alleppey KSRTC Bus",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 280,
+            "quantity": 4,
+            "subtotal_inr": 1120,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-02",
+            "label": "[Demo Profile] Kuttanad Vegetarian Sadya House",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 290,
+            "quantity": 4,
+            "subtotal_inr": 1160,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-all-10",
+            "label": "Coir Craft & Village Workshop Demo",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 150,
+            "quantity": 4,
+            "subtotal_inr": 600,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-06",
+            "label": "[Demo Profile] Alleppey Town Pure Veg Tiffin",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 210,
+            "quantity": 4,
+            "subtotal_inr": 840,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-all-03",
+            "label": "[Demo Profile] Vembanad Lakefront Family Rooms",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 3100,
+            "quantity": 1,
+            "subtotal_inr": 3100,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-09",
+            "label": "Alleppey to Kochi KSRTC Fast Passenger",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 110,
+            "quantity": 4,
+            "subtotal_inr": 440,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-07",
+            "label": "Kerala Folklore Museum Visit",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 250,
+            "quantity": 4,
+            "subtotal_inr": 1000,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-02",
+            "label": "[Demo Profile] Ernakulam Pure Veg Sadya Kitchen",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 280,
+            "quantity": 4,
+            "subtotal_inr": 1120,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          }
+        ],
+        "category_totals": {
+          "accommodation_inr": 13300,
+          "transport_inr": 5840,
+          "dining_inr": 12520,
+          "activities_inr": 5360
+        },
+        "contingency_inr": 5553,
+        "total_estimated_inr": 42573,
+        "max_budget_inr": 50000,
+        "remaining_budget_inr": 7427,
+        "validation_status": "valid",
+        "within_budget": true,
+        "feasibility_warnings": [],
+        "explanations": [],
+        "source_attribution": [
+          "Curated Kerala demonstration dataset (illustrative INR estimates)",
+          "Geographic route estimates (Haversine \u00d7 road factor)"
+        ]
+      },
+      "failure": null
+    },
+    "balanced": {
+      "summary": {
+        "variant": "balanced",
+        "available": true,
+        "total_estimated_inr": 46805,
+        "remaining_budget_inr": 3195,
+        "unavailable_reason": null,
+        "highlights": [
+          "[Demo Profile] Ernakulam Central Family Suites",
+          "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+          "[Demo Profile] Vembanad Lakefront Family Rooms"
+        ]
+      },
+      "itinerary": {
+        "itinerary_id": "itin-balanced-e7d34054",
+        "version": 1,
+        "session_id": null,
+        "variant": "balanced",
+        "trip_request": {
+          "destination": "Kerala",
+          "departure_city": "Kochi",
+          "duration_days": 5,
+          "start_date": null,
+          "end_date": null,
+          "adults": 2,
+          "children": 2,
+          "child_ages": [
+            8,
+            11
+          ],
+          "seniors": 0,
+          "budget_inr": 50000,
+          "budget_scope": "destination_only",
+          "interests": [
+            "nature",
+            "backwaters",
+            "family",
+            "culture"
+          ],
+          "pace": "moderate",
+          "accommodation_preferences": [],
+          "transport_preferences": [],
+          "dietary_restrictions": [],
+          "mobility_requirements": [],
+          "must_visit": [],
+          "excluded_places": [],
+          "explicit_assumptions": [
+            "Budget \u20b950,000 covers expenses within Kerala (destination_only) starting/ending in Kochi; intercity flights/trains to Kerala excluded.",
+            "Test fixture assumes 2 adults + 2 children (ages 8, 11)."
+          ],
+          "clarification_needed": []
+        },
+        "days": [
+          {
+            "day_number": 1,
+            "date_label": null,
+            "primary_destination": "Kochi",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d1-bfast",
+                "candidate_id": "dine-koc-01",
+                "category": "dining",
+                "title": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                "destination": "Kochi",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.9655,
+                "lon": 76.2432,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-01",
+                  "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 220,
+                  "quantity": 4,
+                  "subtotal_inr": 880,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d1-localtr",
+                "candidate_id": "tr-loc-01",
+                "category": "local_transport",
+                "title": "Kochi Local Full-Day Auto/Cab Loop",
+                "destination": "Kochi",
+                "start_time": "09:00",
+                "end_time": "09:15",
+                "lat": 9.9668,
+                "lon": 76.243,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "tr-loc-01",
+                  "label": "Kochi Local Full-Day Auto/Cab Loop",
+                  "category": "local_transport",
+                  "pricing_unit": "per_vehicle",
+                  "unit_price_inr": 1200,
+                  "quantity": 1,
+                  "subtotal_inr": 1200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 vehicle(s) for 4 travelers (capacity=4)."
+                  ]
+                },
+                "explanation": "Daily local transport allocation."
+              },
+              {
+                "item_id": "d1-act-1",
+                "candidate_id": "act-koc-10",
+                "category": "activity",
+                "title": "Subhash Bose Park Waterfront Lawn",
+                "destination": "Kochi",
+                "start_time": "09:21",
+                "end_time": "10:21",
+                "lat": 9.9736,
+                "lon": 76.2784,
+                "travel_duration_from_prev_min": 6,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-10",
+                  "label": "Subhash Bose Park Waterfront Lawn",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for family, relaxation."
+              },
+              {
+                "item_id": "d1-lunch",
+                "candidate_id": "dine-koc-03",
+                "category": "dining",
+                "title": "[Demo Profile] Princess Street Family Bistro",
+                "destination": "Kochi",
+                "start_time": "13:00",
+                "end_time": "14:00",
+                "lat": 9.9669,
+                "lon": 76.2425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-03",
+                  "label": "[Demo Profile] Princess Street Family Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 420,
+                  "quantity": 4,
+                  "subtotal_inr": 1680,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d1-act-2",
+                "candidate_id": "act-koc-06",
+                "category": "activity",
+                "title": "Marine Drive Sunset Ferry Ride",
+                "destination": "Kochi",
+                "start_time": "14:20",
+                "end_time": "15:20",
+                "lat": 9.9781,
+                "lon": 76.2752,
+                "travel_duration_from_prev_min": 5,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-06",
+                  "label": "Marine Drive Sunset Ferry Ride",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 150,
+                  "quantity": 4,
+                  "subtotal_inr": 600,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, family."
+              },
+              {
+                "item_id": "d1-act-3",
+                "candidate_id": "act-koc-01",
+                "category": "activity",
+                "title": "Fort Kochi Chinese Fishing Nets Promenade",
+                "destination": "Kochi",
+                "start_time": "15:43",
+                "end_time": "16:43",
+                "lat": 9.9686,
+                "lon": 76.2428,
+                "travel_duration_from_prev_min": 8,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-01",
+                  "label": "Fort Kochi Chinese Fishing Nets Promenade",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, family."
+              },
+              {
+                "item_id": "d1-dinner",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d1-stay",
+                "candidate_id": "stay-koc-04",
+                "category": "accommodation",
+                "title": "[Demo Profile] Ernakulam Central Family Suites",
+                "destination": "Kochi",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 9.9816,
+                "lon": 76.2999,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-koc-04",
+                  "label": "[Demo Profile] Ernakulam Central Family Suites",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 3200,
+                  "quantity": 1,
+                  "subtotal_inr": 3200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 1 of 4)."
+              }
+            ],
+            "day_total_inr": 8200
+          },
+          {
+            "day_number": 2,
+            "date_label": null,
+            "primary_destination": "Munnar",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d2-bfast",
+                "candidate_id": "dine-mun-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                "destination": "Munnar",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 10.0951,
+                "lon": 77.0681,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-05",
+                  "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d2-ic",
+                "candidate_id": "tr-ic-03",
+                "category": "intercity_transport",
+                "title": "Kochi to Munnar KSRTC Express Bus",
+                "destination": "Munnar",
+                "start_time": "09:15",
+                "end_time": "14:00",
+                "lat": 10.0889,
+                "lon": 77.0595,
+                "travel_duration_from_prev_min": 285,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-03",
+                  "label": "Kochi to Munnar KSRTC Express Bus",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 220,
+                  "quantity": 4,
+                  "subtotal_inr": 880,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Kochi -> Munnar)."
+              },
+              {
+                "item_id": "d2-lunch",
+                "candidate_id": "dine-mun-03",
+                "category": "dining",
+                "title": "[Demo Profile] Tea Valley Family Kitchen",
+                "destination": "Munnar",
+                "start_time": "14:25",
+                "end_time": "15:25",
+                "lat": 10.0781,
+                "lon": 77.0585,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-03",
+                  "label": "[Demo Profile] Tea Valley Family Kitchen",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 380,
+                  "quantity": 4,
+                  "subtotal_inr": 1520,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d2-act-1",
+                "candidate_id": "act-mun-07",
+                "category": "activity",
+                "title": "Pothamedu Tea Plantation Viewpoint",
+                "destination": "Munnar",
+                "start_time": "15:45",
+                "end_time": "16:30",
+                "lat": 10.0674,
+                "lon": 77.0491,
+                "travel_duration_from_prev_min": 5,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-07",
+                  "label": "Pothamedu Tea Plantation Viewpoint",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, nature."
+              },
+              {
+                "item_id": "d2-dinner",
+                "candidate_id": "dine-mun-04",
+                "category": "dining",
+                "title": "[Demo Profile] Chithirapuram Spice Bistro",
+                "destination": "Munnar",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 10.0455,
+                "lon": 77.0425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-04",
+                  "label": "[Demo Profile] Chithirapuram Spice Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d2-stay",
+                "candidate_id": "stay-mun-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                "destination": "Munnar",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 10.0568,
+                "lon": 77.0561,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-mun-03",
+                  "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 2900,
+                  "quantity": 1,
+                  "subtotal_inr": 2900,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 2 of 4)."
+              }
+            ],
+            "day_total_inr": 7900
+          },
+          {
+            "day_number": 3,
+            "date_label": null,
+            "primary_destination": "Munnar",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d3-bfast",
+                "candidate_id": "dine-mun-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                "destination": "Munnar",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 10.0951,
+                "lon": 77.0681,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-05",
+                  "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d3-localtr",
+                "candidate_id": "tr-loc-02",
+                "category": "local_transport",
+                "title": "Munnar Local Sightseeing Cab (8 hrs)",
+                "destination": "Munnar",
+                "start_time": "09:00",
+                "end_time": "09:15",
+                "lat": 10.0889,
+                "lon": 77.0595,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "tr-loc-02",
+                  "label": "Munnar Local Sightseeing Cab (8 hrs)",
+                  "category": "local_transport",
+                  "pricing_unit": "per_vehicle",
+                  "unit_price_inr": 2200,
+                  "quantity": 1,
+                  "subtotal_inr": 2200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 vehicle(s) for 4 travelers (capacity=4)."
+                  ]
+                },
+                "explanation": "Daily local transport allocation."
+              },
+              {
+                "item_id": "d3-act-1",
+                "candidate_id": "act-mun-10",
+                "category": "activity",
+                "title": "Spice Garden Guided Walk",
+                "destination": "Munnar",
+                "start_time": "09:27",
+                "end_time": "10:42",
+                "lat": 10.0365,
+                "lon": 77.0321,
+                "travel_duration_from_prev_min": 12,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-10",
+                  "label": "Spice Garden Guided Walk",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for nature, family."
+              },
+              {
+                "item_id": "d3-lunch",
+                "candidate_id": "dine-mun-03",
+                "category": "dining",
+                "title": "[Demo Profile] Tea Valley Family Kitchen",
+                "destination": "Munnar",
+                "start_time": "13:00",
+                "end_time": "14:00",
+                "lat": 10.0781,
+                "lon": 77.0585,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-03",
+                  "label": "[Demo Profile] Tea Valley Family Kitchen",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 380,
+                  "quantity": 4,
+                  "subtotal_inr": 1520,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d3-act-2",
+                "candidate_id": "act-mun-02",
+                "category": "activity",
+                "title": "Kannan Devan Tea Museum",
+                "destination": "Munnar",
+                "start_time": "14:31",
+                "end_time": "16:01",
+                "lat": 10.0972,
+                "lon": 77.0528,
+                "travel_duration_from_prev_min": 16,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-02",
+                  "label": "Kannan Devan Tea Museum",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 150,
+                  "quantity": 4,
+                  "subtotal_inr": 600,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for culture, family."
+              },
+              {
+                "item_id": "d3-act-3",
+                "candidate_id": "act-mun-04",
+                "category": "activity",
+                "title": "Echo Point Lakeside Stop",
+                "destination": "Munnar",
+                "start_time": "16:39",
+                "end_time": "17:24",
+                "lat": 10.1235,
+                "lon": 77.1456,
+                "travel_duration_from_prev_min": 23,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-04",
+                  "label": "Echo Point Lakeside Stop",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 50,
+                  "quantity": 4,
+                  "subtotal_inr": 200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, family."
+              },
+              {
+                "item_id": "d3-dinner",
+                "candidate_id": "dine-mun-04",
+                "category": "dining",
+                "title": "[Demo Profile] Chithirapuram Spice Bistro",
+                "destination": "Munnar",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 10.0455,
+                "lon": 77.0425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-04",
+                  "label": "[Demo Profile] Chithirapuram Spice Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d3-stay",
+                "candidate_id": "stay-mun-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                "destination": "Munnar",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 10.0568,
+                "lon": 77.0561,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-mun-03",
+                  "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 2900,
+                  "quantity": 1,
+                  "subtotal_inr": 2900,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 3 of 4)."
+              }
+            ],
+            "day_total_inr": 10820
+          },
+          {
+            "day_number": 4,
+            "date_label": null,
+            "primary_destination": "Alleppey",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d4-bfast",
+                "candidate_id": "dine-all-05",
+                "category": "dining",
+                "title": "[Demo Profile] Marari Coconut Grove Cafe",
+                "destination": "Alleppey",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.6009,
+                "lon": 76.2988,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-05",
+                  "label": "[Demo Profile] Marari Coconut Grove Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 320,
+                  "quantity": 4,
+                  "subtotal_inr": 1280,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d4-ic",
+                "candidate_id": "tr-ic-06",
+                "category": "intercity_transport",
+                "title": "Munnar to Alleppey KSRTC Bus",
+                "destination": "Alleppey",
+                "start_time": "09:15",
+                "end_time": "14:00",
+                "lat": 9.4981,
+                "lon": 76.3388,
+                "travel_duration_from_prev_min": 285,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-06",
+                  "label": "Munnar to Alleppey KSRTC Bus",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 280,
+                  "quantity": 4,
+                  "subtotal_inr": 1120,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Munnar -> Alleppey)."
+              },
+              {
+                "item_id": "d4-lunch",
+                "candidate_id": "dine-all-03",
+                "category": "dining",
+                "title": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                "destination": "Alleppey",
+                "start_time": "14:25",
+                "end_time": "15:25",
+                "lat": 9.5025,
+                "lon": 76.3455,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-03",
+                  "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d4-act-1",
+                "candidate_id": "act-all-03",
+                "category": "activity",
+                "title": "Alleppey Beach & Historic Pier Sunset",
+                "destination": "Alleppey",
+                "start_time": "15:51",
+                "end_time": "17:21",
+                "lat": 9.4922,
+                "lon": 76.3177,
+                "travel_duration_from_prev_min": 11,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-all-03",
+                  "label": "Alleppey Beach & Historic Pier Sunset",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for beach, family."
+              },
+              {
+                "item_id": "d4-dinner",
+                "candidate_id": "dine-all-03",
+                "category": "dining",
+                "title": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                "destination": "Alleppey",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.5025,
+                "lon": 76.3455,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-03",
+                  "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d4-stay",
+                "candidate_id": "stay-all-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Vembanad Lakefront Family Rooms",
+                "destination": "Alleppey",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 9.5284,
+                "lon": 76.3512,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-all-03",
+                  "label": "[Demo Profile] Vembanad Lakefront Family Rooms",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 3100,
+                  "quantity": 1,
+                  "subtotal_inr": 3100,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 4 of 4)."
+              }
+            ],
+            "day_total_inr": 9100
+          },
+          {
+            "day_number": 5,
+            "date_label": null,
+            "primary_destination": "Kochi",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d5-bfast",
+                "candidate_id": "dine-koc-01",
+                "category": "dining",
+                "title": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                "destination": "Kochi",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.9655,
+                "lon": 76.2432,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-01",
+                  "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 220,
+                  "quantity": 4,
+                  "subtotal_inr": 880,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d5-ic",
+                "candidate_id": "tr-ic-08",
+                "category": "intercity_transport",
+                "title": "Alleppey to Kochi Express Train (2S/CC)",
+                "destination": "Kochi",
+                "start_time": "09:15",
+                "end_time": "10:30",
+                "lat": 9.9658,
+                "lon": 76.2421,
+                "travel_duration_from_prev_min": 75,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-08",
+                  "label": "Alleppey to Kochi Express Train (2S/CC)",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 120,
+                  "quantity": 4,
+                  "subtotal_inr": 480,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Alleppey -> Kochi)."
+              },
+              {
+                "item_id": "d5-lunch",
+                "candidate_id": "dine-koc-03",
+                "category": "dining",
+                "title": "[Demo Profile] Princess Street Family Bistro",
+                "destination": "Kochi",
+                "start_time": "12:30",
+                "end_time": "13:30",
+                "lat": 9.9669,
+                "lon": 76.2425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-03",
+                  "label": "[Demo Profile] Princess Street Family Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 420,
+                  "quantity": 4,
+                  "subtotal_inr": 1680,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d5-act-1",
+                "candidate_id": "act-koc-07",
+                "category": "activity",
+                "title": "Kerala Folklore Museum Visit",
+                "destination": "Kochi",
+                "start_time": "14:01",
+                "end_time": "15:31",
+                "lat": 9.9331,
+                "lon": 76.2989,
+                "travel_duration_from_prev_min": 16,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-07",
+                  "label": "Kerala Folklore Museum Visit",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 250,
+                  "quantity": 4,
+                  "subtotal_inr": 1000,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for culture, heritage."
+              },
+              {
+                "item_id": "d5-dinner",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              }
+            ],
+            "day_total_inr": 4680
+          }
+        ],
+        "itemized_costs": [
+          {
+            "candidate_id": "dine-koc-01",
+            "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 220,
+            "quantity": 4,
+            "subtotal_inr": 880,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-loc-01",
+            "label": "Kochi Local Full-Day Auto/Cab Loop",
+            "category": "local_transport",
+            "pricing_unit": "per_vehicle",
+            "unit_price_inr": 1200,
+            "quantity": 1,
+            "subtotal_inr": 1200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 vehicle(s) for 4 travelers (capacity=4)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-10",
+            "label": "Subhash Bose Park Waterfront Lawn",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-03",
+            "label": "[Demo Profile] Princess Street Family Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 420,
+            "quantity": 4,
+            "subtotal_inr": 1680,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-06",
+            "label": "Marine Drive Sunset Ferry Ride",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 150,
+            "quantity": 4,
+            "subtotal_inr": 600,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-01",
+            "label": "Fort Kochi Chinese Fishing Nets Promenade",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-koc-04",
+            "label": "[Demo Profile] Ernakulam Central Family Suites",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 3200,
+            "quantity": 1,
+            "subtotal_inr": 3200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-05",
+            "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-03",
+            "label": "Kochi to Munnar KSRTC Express Bus",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 220,
+            "quantity": 4,
+            "subtotal_inr": 880,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-03",
+            "label": "[Demo Profile] Tea Valley Family Kitchen",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 380,
+            "quantity": 4,
+            "subtotal_inr": 1520,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-07",
+            "label": "Pothamedu Tea Plantation Viewpoint",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-04",
+            "label": "[Demo Profile] Chithirapuram Spice Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-mun-03",
+            "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 2900,
+            "quantity": 1,
+            "subtotal_inr": 2900,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-05",
+            "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-loc-02",
+            "label": "Munnar Local Sightseeing Cab (8 hrs)",
+            "category": "local_transport",
+            "pricing_unit": "per_vehicle",
+            "unit_price_inr": 2200,
+            "quantity": 1,
+            "subtotal_inr": 2200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 vehicle(s) for 4 travelers (capacity=4)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-10",
+            "label": "Spice Garden Guided Walk",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-03",
+            "label": "[Demo Profile] Tea Valley Family Kitchen",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 380,
+            "quantity": 4,
+            "subtotal_inr": 1520,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-02",
+            "label": "Kannan Devan Tea Museum",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 150,
+            "quantity": 4,
+            "subtotal_inr": 600,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-04",
+            "label": "Echo Point Lakeside Stop",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 50,
+            "quantity": 4,
+            "subtotal_inr": 200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-04",
+            "label": "[Demo Profile] Chithirapuram Spice Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-mun-03",
+            "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 2900,
+            "quantity": 1,
+            "subtotal_inr": 2900,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-05",
+            "label": "[Demo Profile] Marari Coconut Grove Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 320,
+            "quantity": 4,
+            "subtotal_inr": 1280,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-06",
+            "label": "Munnar to Alleppey KSRTC Bus",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 280,
+            "quantity": 4,
+            "subtotal_inr": 1120,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-03",
+            "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-all-03",
+            "label": "Alleppey Beach & Historic Pier Sunset",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-03",
+            "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-all-03",
+            "label": "[Demo Profile] Vembanad Lakefront Family Rooms",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 3100,
+            "quantity": 1,
+            "subtotal_inr": 3100,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-01",
+            "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 220,
+            "quantity": 4,
+            "subtotal_inr": 880,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-08",
+            "label": "Alleppey to Kochi Express Train (2S/CC)",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 120,
+            "quantity": 4,
+            "subtotal_inr": 480,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-03",
+            "label": "[Demo Profile] Princess Street Family Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 420,
+            "quantity": 4,
+            "subtotal_inr": 1680,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-07",
+            "label": "Kerala Folklore Museum Visit",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 250,
+            "quantity": 4,
+            "subtotal_inr": 1000,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          }
+        ],
+        "category_totals": {
+          "accommodation_inr": 12100,
+          "transport_inr": 5880,
+          "dining_inr": 19520,
+          "activities_inr": 3200
+        },
+        "contingency_inr": 6105,
+        "total_estimated_inr": 46805,
+        "max_budget_inr": 50000,
+        "remaining_budget_inr": 3195,
+        "validation_status": "valid",
+        "within_budget": true,
+        "feasibility_warnings": [],
+        "explanations": [],
+        "source_attribution": [
+          "Curated Kerala demonstration dataset (illustrative INR estimates)",
+          "Geographic route estimates (Haversine \u00d7 road factor)"
+        ]
+      },
+      "failure": null
+    },
+    "comfort": {
+      "summary": {
+        "variant": "comfort",
+        "available": true,
+        "total_estimated_inr": 45770,
+        "remaining_budget_inr": 4230,
+        "unavailable_reason": null,
+        "highlights": [
+          "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+          "[Demo Profile] Vembanad Lakefront Family Rooms",
+          "[Demo Profile] Vypeen Island Coastal Cottages"
+        ]
+      },
+      "itinerary": {
+        "itinerary_id": "itin-comfort-0ee2e566",
+        "version": 1,
+        "session_id": null,
+        "variant": "comfort",
+        "trip_request": {
+          "destination": "Kerala",
+          "departure_city": "Kochi",
+          "duration_days": 5,
+          "start_date": null,
+          "end_date": null,
+          "adults": 2,
+          "children": 2,
+          "child_ages": [
+            8,
+            11
+          ],
+          "seniors": 0,
+          "budget_inr": 50000,
+          "budget_scope": "destination_only",
+          "interests": [
+            "nature",
+            "backwaters",
+            "family",
+            "culture"
+          ],
+          "pace": "moderate",
+          "accommodation_preferences": [],
+          "transport_preferences": [],
+          "dietary_restrictions": [],
+          "mobility_requirements": [],
+          "must_visit": [],
+          "excluded_places": [],
+          "explicit_assumptions": [
+            "Budget \u20b950,000 covers expenses within Kerala (destination_only) starting/ending in Kochi; intercity flights/trains to Kerala excluded.",
+            "Test fixture assumes 2 adults + 2 children (ages 8, 11)."
+          ],
+          "clarification_needed": []
+        },
+        "days": [
+          {
+            "day_number": 1,
+            "date_label": null,
+            "primary_destination": "Kochi",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d1-bfast",
+                "candidate_id": "dine-koc-01",
+                "category": "dining",
+                "title": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                "destination": "Kochi",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.9655,
+                "lon": 76.2432,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-01",
+                  "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 220,
+                  "quantity": 4,
+                  "subtotal_inr": 880,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d1-localtr",
+                "candidate_id": "tr-loc-01",
+                "category": "local_transport",
+                "title": "Kochi Local Full-Day Auto/Cab Loop",
+                "destination": "Kochi",
+                "start_time": "09:00",
+                "end_time": "09:15",
+                "lat": 9.9668,
+                "lon": 76.243,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "tr-loc-01",
+                  "label": "Kochi Local Full-Day Auto/Cab Loop",
+                  "category": "local_transport",
+                  "pricing_unit": "per_vehicle",
+                  "unit_price_inr": 1200,
+                  "quantity": 1,
+                  "subtotal_inr": 1200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 vehicle(s) for 4 travelers (capacity=4)."
+                  ]
+                },
+                "explanation": "Daily local transport allocation."
+              },
+              {
+                "item_id": "d1-act-1",
+                "candidate_id": "act-koc-01",
+                "category": "activity",
+                "title": "Fort Kochi Chinese Fishing Nets Promenade",
+                "destination": "Kochi",
+                "start_time": "09:22",
+                "end_time": "10:22",
+                "lat": 9.9686,
+                "lon": 76.2428,
+                "travel_duration_from_prev_min": 7,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-01",
+                  "label": "Fort Kochi Chinese Fishing Nets Promenade",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, family."
+              },
+              {
+                "item_id": "d1-lunch",
+                "candidate_id": "dine-koc-03",
+                "category": "dining",
+                "title": "[Demo Profile] Princess Street Family Bistro",
+                "destination": "Kochi",
+                "start_time": "13:00",
+                "end_time": "14:00",
+                "lat": 9.9669,
+                "lon": 76.2425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-03",
+                  "label": "[Demo Profile] Princess Street Family Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 420,
+                  "quantity": 4,
+                  "subtotal_inr": 1680,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d1-act-2",
+                "candidate_id": "act-koc-06",
+                "category": "activity",
+                "title": "Marine Drive Sunset Ferry Ride",
+                "destination": "Kochi",
+                "start_time": "14:23",
+                "end_time": "15:23",
+                "lat": 9.9781,
+                "lon": 76.2752,
+                "travel_duration_from_prev_min": 8,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-06",
+                  "label": "Marine Drive Sunset Ferry Ride",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 150,
+                  "quantity": 4,
+                  "subtotal_inr": 600,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, family."
+              },
+              {
+                "item_id": "d1-dinner",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d1-stay",
+                "candidate_id": "stay-koc-06",
+                "category": "accommodation",
+                "title": "[Demo Profile] Vypeen Island Coastal Cottages",
+                "destination": "Kochi",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 9.9912,
+                "lon": 76.2248,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-koc-06",
+                  "label": "[Demo Profile] Vypeen Island Coastal Cottages",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 3500,
+                  "quantity": 1,
+                  "subtotal_inr": 3500,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 1 of 4)."
+              }
+            ],
+            "day_total_inr": 8500
+          },
+          {
+            "day_number": 2,
+            "date_label": null,
+            "primary_destination": "Munnar",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d2-bfast",
+                "candidate_id": "dine-mun-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                "destination": "Munnar",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 10.0951,
+                "lon": 77.0681,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-05",
+                  "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d2-ic",
+                "candidate_id": "tr-ic-03",
+                "category": "intercity_transport",
+                "title": "Kochi to Munnar KSRTC Express Bus",
+                "destination": "Munnar",
+                "start_time": "09:15",
+                "end_time": "14:00",
+                "lat": 10.0889,
+                "lon": 77.0595,
+                "travel_duration_from_prev_min": 285,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-03",
+                  "label": "Kochi to Munnar KSRTC Express Bus",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 220,
+                  "quantity": 4,
+                  "subtotal_inr": 880,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Kochi -> Munnar)."
+              },
+              {
+                "item_id": "d2-lunch",
+                "candidate_id": "dine-mun-03",
+                "category": "dining",
+                "title": "[Demo Profile] Tea Valley Family Kitchen",
+                "destination": "Munnar",
+                "start_time": "14:25",
+                "end_time": "15:25",
+                "lat": 10.0781,
+                "lon": 77.0585,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-03",
+                  "label": "[Demo Profile] Tea Valley Family Kitchen",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 380,
+                  "quantity": 4,
+                  "subtotal_inr": 1520,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d2-act-1",
+                "candidate_id": "act-mun-07",
+                "category": "activity",
+                "title": "Pothamedu Tea Plantation Viewpoint",
+                "destination": "Munnar",
+                "start_time": "15:45",
+                "end_time": "16:30",
+                "lat": 10.0674,
+                "lon": 77.0491,
+                "travel_duration_from_prev_min": 5,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-07",
+                  "label": "Pothamedu Tea Plantation Viewpoint",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for sightseeing, nature."
+              },
+              {
+                "item_id": "d2-dinner",
+                "candidate_id": "dine-mun-04",
+                "category": "dining",
+                "title": "[Demo Profile] Chithirapuram Spice Bistro",
+                "destination": "Munnar",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 10.0455,
+                "lon": 77.0425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-04",
+                  "label": "[Demo Profile] Chithirapuram Spice Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d2-stay",
+                "candidate_id": "stay-mun-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                "destination": "Munnar",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 10.0568,
+                "lon": 77.0561,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-mun-03",
+                  "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 2900,
+                  "quantity": 1,
+                  "subtotal_inr": 2900,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 2 of 4)."
+              }
+            ],
+            "day_total_inr": 7900
+          },
+          {
+            "day_number": 3,
+            "date_label": null,
+            "primary_destination": "Munnar",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d3-bfast",
+                "candidate_id": "dine-mun-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                "destination": "Munnar",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 10.0951,
+                "lon": 77.0681,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-05",
+                  "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d3-localtr",
+                "candidate_id": "tr-loc-02",
+                "category": "local_transport",
+                "title": "Munnar Local Sightseeing Cab (8 hrs)",
+                "destination": "Munnar",
+                "start_time": "09:00",
+                "end_time": "09:15",
+                "lat": 10.0889,
+                "lon": 77.0595,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "tr-loc-02",
+                  "label": "Munnar Local Sightseeing Cab (8 hrs)",
+                  "category": "local_transport",
+                  "pricing_unit": "per_vehicle",
+                  "unit_price_inr": 2200,
+                  "quantity": 1,
+                  "subtotal_inr": 2200,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 vehicle(s) for 4 travelers (capacity=4)."
+                  ]
+                },
+                "explanation": "Daily local transport allocation."
+              },
+              {
+                "item_id": "d3-act-1",
+                "candidate_id": "act-mun-10",
+                "category": "activity",
+                "title": "Spice Garden Guided Walk",
+                "destination": "Munnar",
+                "start_time": "09:27",
+                "end_time": "10:42",
+                "lat": 10.0365,
+                "lon": 77.0321,
+                "travel_duration_from_prev_min": 12,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-10",
+                  "label": "Spice Garden Guided Walk",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 200,
+                  "quantity": 4,
+                  "subtotal_inr": 800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for nature, family."
+              },
+              {
+                "item_id": "d3-lunch",
+                "candidate_id": "dine-mun-03",
+                "category": "dining",
+                "title": "[Demo Profile] Tea Valley Family Kitchen",
+                "destination": "Munnar",
+                "start_time": "13:00",
+                "end_time": "14:00",
+                "lat": 10.0781,
+                "lon": 77.0585,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-03",
+                  "label": "[Demo Profile] Tea Valley Family Kitchen",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 380,
+                  "quantity": 4,
+                  "subtotal_inr": 1520,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d3-act-2",
+                "candidate_id": "act-mun-02",
+                "category": "activity",
+                "title": "Kannan Devan Tea Museum",
+                "destination": "Munnar",
+                "start_time": "14:31",
+                "end_time": "16:01",
+                "lat": 10.0972,
+                "lon": 77.0528,
+                "travel_duration_from_prev_min": 16,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-mun-02",
+                  "label": "Kannan Devan Tea Museum",
+                  "category": "activity",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 150,
+                  "quantity": 4,
+                  "subtotal_inr": 600,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Selected for culture, family."
+              },
+              {
+                "item_id": "d3-dinner",
+                "candidate_id": "dine-mun-04",
+                "category": "dining",
+                "title": "[Demo Profile] Chithirapuram Spice Bistro",
+                "destination": "Munnar",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 10.0455,
+                "lon": 77.0425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-mun-04",
+                  "label": "[Demo Profile] Chithirapuram Spice Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d3-stay",
+                "candidate_id": "stay-mun-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                "destination": "Munnar",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 10.0568,
+                "lon": 77.0561,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-mun-03",
+                  "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 2900,
+                  "quantity": 1,
+                  "subtotal_inr": 2900,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 3 of 4)."
+              }
+            ],
+            "day_total_inr": 10620
+          },
+          {
+            "day_number": 4,
+            "date_label": null,
+            "primary_destination": "Alleppey",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d4-bfast",
+                "candidate_id": "dine-all-05",
+                "category": "dining",
+                "title": "[Demo Profile] Marari Coconut Grove Cafe",
+                "destination": "Alleppey",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.6009,
+                "lon": 76.2988,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-05",
+                  "label": "[Demo Profile] Marari Coconut Grove Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 320,
+                  "quantity": 4,
+                  "subtotal_inr": 1280,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d4-ic",
+                "candidate_id": "tr-ic-06",
+                "category": "intercity_transport",
+                "title": "Munnar to Alleppey KSRTC Bus",
+                "destination": "Alleppey",
+                "start_time": "09:15",
+                "end_time": "14:00",
+                "lat": 9.4981,
+                "lon": 76.3388,
+                "travel_duration_from_prev_min": 285,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-06",
+                  "label": "Munnar to Alleppey KSRTC Bus",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 280,
+                  "quantity": 4,
+                  "subtotal_inr": 1120,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Munnar -> Alleppey)."
+              },
+              {
+                "item_id": "d4-lunch",
+                "candidate_id": "dine-all-03",
+                "category": "dining",
+                "title": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                "destination": "Alleppey",
+                "start_time": "14:25",
+                "end_time": "15:25",
+                "lat": 9.5025,
+                "lon": 76.3455,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-03",
+                  "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday lunch and rest break."
+              },
+              {
+                "item_id": "d4-act-1",
+                "candidate_id": "act-all-03",
+                "category": "activity",
+                "title": "Alleppey Beach & Historic Pier Sunset",
+                "destination": "Alleppey",
+                "start_time": "15:51",
+                "end_time": "17:21",
+                "lat": 9.4922,
+                "lon": 76.3177,
+                "travel_duration_from_prev_min": 11,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-all-03",
+                  "label": "Alleppey Beach & Historic Pier Sunset",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for beach, family."
+              },
+              {
+                "item_id": "d4-dinner",
+                "candidate_id": "dine-all-03",
+                "category": "dining",
+                "title": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                "destination": "Alleppey",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.5025,
+                "lon": 76.3455,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-all-03",
+                  "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 450,
+                  "quantity": 4,
+                  "subtotal_inr": 1800,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              },
+              {
+                "item_id": "d4-stay",
+                "candidate_id": "stay-all-03",
+                "category": "accommodation",
+                "title": "[Demo Profile] Vembanad Lakefront Family Rooms",
+                "destination": "Alleppey",
+                "start_time": "21:00",
+                "end_time": "23:59",
+                "lat": 9.5284,
+                "lon": 76.3512,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "stay-all-03",
+                  "label": "[Demo Profile] Vembanad Lakefront Family Rooms",
+                  "category": "accommodation",
+                  "pricing_unit": "per_room_per_night",
+                  "unit_price_inr": 3100,
+                  "quantity": 1,
+                  "subtotal_inr": 3100,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+                  ]
+                },
+                "explanation": "Overnight stay (night 4 of 4)."
+              }
+            ],
+            "day_total_inr": 9100
+          },
+          {
+            "day_number": 5,
+            "date_label": null,
+            "primary_destination": "Kochi",
+            "weather_note": null,
+            "items": [
+              {
+                "item_id": "d5-bfast",
+                "candidate_id": "dine-koc-01",
+                "category": "dining",
+                "title": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                "destination": "Kochi",
+                "start_time": "08:00",
+                "end_time": "09:00",
+                "lat": 9.9655,
+                "lon": 76.2432,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-01",
+                  "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 220,
+                  "quantity": 4,
+                  "subtotal_inr": 880,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Morning meal near stay."
+              },
+              {
+                "item_id": "d5-ic",
+                "candidate_id": "tr-ic-08",
+                "category": "intercity_transport",
+                "title": "Alleppey to Kochi Express Train (2S/CC)",
+                "destination": "Kochi",
+                "start_time": "09:15",
+                "end_time": "10:30",
+                "lat": 9.9658,
+                "lon": 76.2421,
+                "travel_duration_from_prev_min": 75,
+                "route_method": "geographic_haversine_demo_estimate",
+                "cost_item": {
+                  "candidate_id": "tr-ic-08",
+                  "label": "Alleppey to Kochi Express Train (2S/CC)",
+                  "category": "intercity_transport",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 120,
+                  "quantity": 4,
+                  "subtotal_inr": 480,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Intercity transfer (Alleppey -> Kochi)."
+              },
+              {
+                "item_id": "d5-act-1",
+                "candidate_id": "act-koc-10",
+                "category": "activity",
+                "title": "Subhash Bose Park Waterfront Lawn",
+                "destination": "Kochi",
+                "start_time": "10:54",
+                "end_time": "11:54",
+                "lat": 9.9736,
+                "lon": 76.2784,
+                "travel_duration_from_prev_min": 9,
+                "route_method": "estimated_geographic",
+                "cost_item": {
+                  "candidate_id": "act-koc-10",
+                  "label": "Subhash Bose Park Waterfront Lawn",
+                  "category": "activity",
+                  "pricing_unit": "free",
+                  "unit_price_inr": 0,
+                  "quantity": 1,
+                  "subtotal_inr": 0,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Free entry / public access."
+                  ]
+                },
+                "explanation": "Selected for family, relaxation."
+              },
+              {
+                "item_id": "d5-lunch",
+                "candidate_id": "dine-koc-03",
+                "category": "dining",
+                "title": "[Demo Profile] Princess Street Family Bistro",
+                "destination": "Kochi",
+                "start_time": "13:00",
+                "end_time": "14:00",
+                "lat": 9.9669,
+                "lon": 76.2425,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-03",
+                  "label": "[Demo Profile] Princess Street Family Bistro",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 420,
+                  "quantity": 4,
+                  "subtotal_inr": 1680,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Midday meal break."
+              },
+              {
+                "item_id": "d5-dinner",
+                "candidate_id": "dine-koc-05",
+                "category": "dining",
+                "title": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                "destination": "Kochi",
+                "start_time": "19:30",
+                "end_time": "20:30",
+                "lat": 9.9589,
+                "lon": 76.2598,
+                "travel_duration_from_prev_min": null,
+                "route_method": null,
+                "cost_item": {
+                  "candidate_id": "dine-koc-05",
+                  "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+                  "category": "dining",
+                  "pricing_unit": "per_person",
+                  "unit_price_inr": 160,
+                  "quantity": 4,
+                  "subtotal_inr": 640,
+                  "price_confidence": "fixture",
+                  "assumptions": [
+                    "Charged per person \u00d7 4 travelers (children not assumed free)."
+                  ]
+                },
+                "explanation": "Evening dinner."
+              }
+            ],
+            "day_total_inr": 3680
+          }
+        ],
+        "itemized_costs": [
+          {
+            "candidate_id": "dine-koc-01",
+            "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 220,
+            "quantity": 4,
+            "subtotal_inr": 880,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-loc-01",
+            "label": "Kochi Local Full-Day Auto/Cab Loop",
+            "category": "local_transport",
+            "pricing_unit": "per_vehicle",
+            "unit_price_inr": 1200,
+            "quantity": 1,
+            "subtotal_inr": 1200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 vehicle(s) for 4 travelers (capacity=4)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-01",
+            "label": "Fort Kochi Chinese Fishing Nets Promenade",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-03",
+            "label": "[Demo Profile] Princess Street Family Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 420,
+            "quantity": 4,
+            "subtotal_inr": 1680,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-06",
+            "label": "Marine Drive Sunset Ferry Ride",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 150,
+            "quantity": 4,
+            "subtotal_inr": 600,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-koc-06",
+            "label": "[Demo Profile] Vypeen Island Coastal Cottages",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 3500,
+            "quantity": 1,
+            "subtotal_inr": 3500,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-05",
+            "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-03",
+            "label": "Kochi to Munnar KSRTC Express Bus",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 220,
+            "quantity": 4,
+            "subtotal_inr": 880,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-03",
+            "label": "[Demo Profile] Tea Valley Family Kitchen",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 380,
+            "quantity": 4,
+            "subtotal_inr": 1520,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-07",
+            "label": "Pothamedu Tea Plantation Viewpoint",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-04",
+            "label": "[Demo Profile] Chithirapuram Spice Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-mun-03",
+            "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 2900,
+            "quantity": 1,
+            "subtotal_inr": 2900,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-05",
+            "label": "[Demo Profile] Mattupetty Road Bakery & Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-loc-02",
+            "label": "Munnar Local Sightseeing Cab (8 hrs)",
+            "category": "local_transport",
+            "pricing_unit": "per_vehicle",
+            "unit_price_inr": 2200,
+            "quantity": 1,
+            "subtotal_inr": 2200,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 vehicle(s) for 4 travelers (capacity=4)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-10",
+            "label": "Spice Garden Guided Walk",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 200,
+            "quantity": 4,
+            "subtotal_inr": 800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-03",
+            "label": "[Demo Profile] Tea Valley Family Kitchen",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 380,
+            "quantity": 4,
+            "subtotal_inr": 1520,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-mun-02",
+            "label": "Kannan Devan Tea Museum",
+            "category": "activity",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 150,
+            "quantity": 4,
+            "subtotal_inr": 600,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-mun-04",
+            "label": "[Demo Profile] Chithirapuram Spice Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-mun-03",
+            "label": "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 2900,
+            "quantity": 1,
+            "subtotal_inr": 2900,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-05",
+            "label": "[Demo Profile] Marari Coconut Grove Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 320,
+            "quantity": 4,
+            "subtotal_inr": 1280,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-06",
+            "label": "Munnar to Alleppey KSRTC Bus",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 280,
+            "quantity": 4,
+            "subtotal_inr": 1120,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-03",
+            "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-all-03",
+            "label": "Alleppey Beach & Historic Pier Sunset",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-all-03",
+            "label": "[Demo Profile] Punnamada Backwater Family Restaurant",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 450,
+            "quantity": 4,
+            "subtotal_inr": 1800,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "stay-all-03",
+            "label": "[Demo Profile] Vembanad Lakefront Family Rooms",
+            "category": "accommodation",
+            "pricing_unit": "per_room_per_night",
+            "unit_price_inr": 3100,
+            "quantity": 1,
+            "subtotal_inr": 3100,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "1 room(s) \u00d7 1 night(s) (max_occupancy=4)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-01",
+            "label": "[Demo Profile] Fort Kochi Appam & Stew Breakfast Cafe",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 220,
+            "quantity": 4,
+            "subtotal_inr": 880,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "tr-ic-08",
+            "label": "Alleppey to Kochi Express Train (2S/CC)",
+            "category": "intercity_transport",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 120,
+            "quantity": 4,
+            "subtotal_inr": 480,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "act-koc-10",
+            "label": "Subhash Bose Park Waterfront Lawn",
+            "category": "activity",
+            "pricing_unit": "free",
+            "unit_price_inr": 0,
+            "quantity": 1,
+            "subtotal_inr": 0,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Free entry / public access."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-03",
+            "label": "[Demo Profile] Princess Street Family Bistro",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 420,
+            "quantity": 4,
+            "subtotal_inr": 1680,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          },
+          {
+            "candidate_id": "dine-koc-05",
+            "label": "[Demo Profile] Mattancherry Tea & Snacks Corner",
+            "category": "dining",
+            "pricing_unit": "per_person",
+            "unit_price_inr": 160,
+            "quantity": 4,
+            "subtotal_inr": 640,
+            "price_confidence": "fixture",
+            "assumptions": [
+              "Charged per person \u00d7 4 travelers (children not assumed free)."
+            ]
+          }
+        ],
+        "category_totals": {
+          "accommodation_inr": 12400,
+          "transport_inr": 5880,
+          "dining_inr": 19520,
+          "activities_inr": 2000
+        },
+        "contingency_inr": 5970,
+        "total_estimated_inr": 45770,
+        "max_budget_inr": 50000,
+        "remaining_budget_inr": 4230,
+        "validation_status": "valid",
+        "within_budget": true,
+        "feasibility_warnings": [],
+        "explanations": [],
+        "source_attribution": [
+          "Curated Kerala demonstration dataset (illustrative INR estimates)",
+          "Geographic route estimates (Haversine \u00d7 road factor)"
+        ]
+      },
+      "failure": null
+    }
+  }
+}
