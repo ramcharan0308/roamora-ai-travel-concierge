@@ -65,5 +65,15 @@
 
 ---
 
+### Phase 6 — Persistent Chat Sessions, Database, SSE Streaming & Context Summarization *(Complete)*
+- Added async SQLAlchemy (`sqlalchemy==2.0.58`, `aiosqlite==0.22.1`, `greenlet==3.5.6`) and Alembic (`alembic==1.20.1`) with SQLite WAL/FK pragmas and named Docker volume `roamora_db_data:/app/data` on `roamora-backend` (`backend/db/`, `backend/migrations/`, `compose.yaml`).
+- Implemented HMAC-SHA256 signed `HttpOnly` `roamora_owner` cookie ownership, CSRF origin verification, idempotent `client_request_id` turns, and concurrent turn locking (`backend/services/session_ownership.py`, `backend/services/chat_service.py`).
+- Implemented constraint-preserving context summarization (`backend/services/context_manager.py`) and `/api/chat/sessions*` REST + SSE endpoints (`backend/api/chat_sessions.py`).
+- Updated `frontend/app/api/[...path]/route.ts` for unbuffered SSE streaming and cookie/origin forwarding, and added `frontend/lib/chatApi.ts`.
+- Verified 68/68 `pytest` tests (`pip check` clean), `tsc --noEmit`, Playwright E2E regression, `persistence_demo` through `http://frontend:3000` (`docs/demo_persistence_trace.json`), backend restart survival, and live Groq SSE streaming.
+- Created `docs/PERSISTENCE_ARCHITECTURE.md`, `docs/SSE_STREAMING.md`, `docs/CONTEXT_MANAGEMENT.md`, `docs/PHASE_6_REPORT.md`, and `docs/demo_persistence_trace.json`.
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 6 — Persistent Chat Sessions, Database, SSE Streaming & Context Summarization** (SQLAlchemy + Alembic, signed `roamora_owner` cookie, `/api/chat/sessions*` REST + SSE endpoints, and `CONTEXT_SOFT_LIMIT_TOKENS` summarization).
+- **Phase 7 — Roamora Premium UI & Conversational Concierge Workspace** (Next.js chat-first 3-panel workspace, live SSE progress/token rendering, variant switcher, interactive budget donut, and route map).

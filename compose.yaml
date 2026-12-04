@@ -36,10 +36,13 @@ services:
         required: false
     environment:
       - PORT=8000
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/roamora.db
       - MCP_SERVER_URL=http://mcp:8001/mcp
       - MCP_TOOL_TIMEOUT_SECONDS=15
       - MCP_MAX_CONCURRENT_CALLS=5
       - TRAVEL_DATA_MODE=${TRAVEL_DATA_MODE:-auto}
+    volumes:
+      - roamora_db_data:/app/data
     depends_on:
       mcp:
         condition: service_healthy
@@ -72,3 +75,6 @@ services:
       retries: 3
       start_period: 15s
     restart: unless-stopped
+
+volumes:
+  roamora_db_data:

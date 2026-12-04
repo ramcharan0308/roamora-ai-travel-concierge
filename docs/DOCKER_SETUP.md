@@ -25,8 +25,10 @@ This guide explains how to build, configure, and run **Roamora — Intelligent A
    - `GEMINI_MODEL` *(optional)*: Gemini model ID (defaults to `gemini-3.5-flash-lite`).
    - `GEOAPIFY_KEY`: Geoapify API key from [Geoapify](https://www.geoapify.com/) (`GEOAPIFY_API_KEY` is also accepted as a fallback).
    - `GOOGLE_MAPS_API_KEY`: Google Cloud API key with **Places API (New)** and **Routes API** enabled.
+   - `SESSION_SIGNING_SECRET`: Random secret used to sign the `roamora_owner` `HttpOnly` session cookie (never commit to Git).
+   - `DATABASE_URL` *(optional in Docker)*: Defaults to `sqlite+aiosqlite:////app/data/roamora.db` backed by the named volume `roamora_db_data` mounted only on `roamora-backend`.
 
-> **Security Note:** Never commit `backend/.env` or expose backend API keys in `NEXT_PUBLIC_*` frontend variables.
+> **Security & Data Note:** Never commit `backend/.env` or expose backend API keys in `NEXT_PUBLIC_*` frontend variables. Avoid `docker compose down -v` unless you intentionally want to wipe the `roamora_db_data` SQLite volume.
 
 ---
 
