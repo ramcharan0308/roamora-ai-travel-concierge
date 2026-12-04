@@ -1,0 +1,87 @@
+{
+  "mode": "fixture",
+  "mcp_server_url": "http://mcp:8001/mcp",
+  "discovered_tools": [
+    "geocode",
+    "search_places",
+    "search_stays",
+    "search_restaurants",
+    "search_transport",
+    "get_weather",
+    "calculate_route",
+    "estimate_cost",
+    "check_budget",
+    "validate_itinerary",
+    "estimate_route_matrix"
+  ],
+  "retrieved_counts": {
+    "stays": 10,
+    "places": 10,
+    "restaurants": 10,
+    "transport": 3,
+    "weather_available": true
+  },
+  "itinerary_id": "itin-balanced-a7c16f24",
+  "total_estimated_inr": 49611,
+  "remaining_budget_inr": 389,
+  "within_budget": true,
+  "mcp_validation_valid": true,
+  "trace": [
+    {
+      "tool_name": "search_stays",
+      "duration_ms": 59,
+      "status": "ok",
+      "source": "curated_demonstration",
+      "fallback_used": false,
+      "correlation_id": "demo-96628354"
+    },
+    {
+      "tool_name": "search_places",
+      "duration_ms": 19,
+      "status": "ok",
+      "source": "curated_demonstration",
+      "fallback_used": false,
+      "correlation_id": "demo-96628354"
+    },
+    {
+      "tool_name": "search_restaurants",
+      "duration_ms": 19,
+      "status": "ok",
+      "source": "curated_demonstration",
+      "fallback_used": false,
+      "correlation_id": "demo-96628354"
+    },
+    {
+      "tool_name": "search_transport",
+      "duration_ms": 18,
+      "status": "ok",
+      "source": "geographic_estimate",
+      "fallback_used": false,
+      "correlation_id": "demo-96628354"
+    },
+    {
+      "tool_name": "get_weather",
+      "duration_ms": 756,
+      "status": "ok",
+      "source": "open-meteo",
+      "fallback_used": false,
+      "correlation_id": "demo-96628354"
+    },
+    {
+      "tool_name": "validate_itinerary",
+      "duration_ms": 25,
+      "status": "ok",
+      "source": "mcp",
+      "fallback_used": false,
+      "correlation_id": "demo-96628354"
+    },
+    {
+      "tool_name": "check_budget",
+      "duration_ms": 23,
+      "status": "ok",
+      "source": "mcp",
+      "fallback_used": false,
+      "correlation_id": "demo-96628354"
+    }
+  ]
+}
