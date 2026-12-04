@@ -1,0 +1,120 @@
+from __future__ import annotations
+
+from typing import Dict
+
+from backend.schemas.trip import BudgetScope, TravelPace, TripRequest
+
+OFFLINE_SCENARIOS: Dict[str, TripRequest] = {
+    "family_kerala_50k": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=5,
+        adults=2,
+        children=2,
+        child_ages=[8, 11],
+        budget_inr=50000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["nature", "backwaters", "family", "culture"],
+        pace=TravelPace.MODERATE,
+        explicit_assumptions=[
+            "Budget ₹50,000 covers expenses within Kerala (destination_only) starting/ending in Kochi; intercity flights/trains to Kerala excluded.",
+            "Test fixture assumes 2 adults + 2 children (ages 8, 11).",
+        ],
+    ),
+    "couple_kerala": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=5,
+        adults=2,
+        children=0,
+        budget_inr=45000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["backwaters", "relaxation", "tea_gardens", "heritage"],
+        pace=TravelPace.RELAXED,
+        explicit_assumptions=["Budget covers destination expenses starting in Kochi."],
+    ),
+    "solo_traveler": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=4,
+        adults=1,
+        children=0,
+        budget_inr=18000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["culture", "heritage", "nature", "adventure"],
+        pace=TravelPace.PACKED,
+        transport_preferences=["public_bus", "train"],
+        explicit_assumptions=["Solo traveler using public transit where feasible."],
+    ),
+    "family_with_seniors": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=5,
+        adults=2,
+        children=1,
+        child_ages=[10],
+        seniors=2,
+        budget_inr=65000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["culture", "backwaters", "relaxation"],
+        pace=TravelPace.RELAXED,
+        mobility_requirements=["low_walking", "step_free_preferred"],
+        explicit_assumptions=["Multi-generational party of 5 (2 adults, 2 seniors, 1 child)."],
+    ),
+    "tight_budget": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=3,
+        adults=2,
+        children=0,
+        budget_inr=15000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["sightseeing", "beach", "backwaters"],
+        pace=TravelPace.MODERATE,
+        accommodation_preferences=["budget", "homestay"],
+        transport_preferences=["public_bus", "train"],
+    ),
+    "infeasible_budget": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=5,
+        adults=4,
+        children=2,
+        child_ages=[7, 12],
+        budget_inr=5000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["resort", "houseboat"],
+        pace=TravelPace.RELAXED,
+    ),
+    "vegetarian_preference": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=4,
+        adults=2,
+        children=0,
+        budget_inr=35000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["culture", "nature", "food"],
+        dietary_restrictions=["vegetarian"],
+        pace=TravelPace.MODERATE,
+    ),
+    "limited_mobility": TripRequest(
+        destination="Kerala",
+        departure_city="Kochi",
+        duration_days=4,
+        adults=2,
+        children=0,
+        seniors=1,
+        budget_inr=45000,
+        budget_scope=BudgetScope.DESTINATION_ONLY,
+        interests=["sightseeing", "culture", "nature"],
+        mobility_requirements=["wheelchair_accessible", "low_walking"],
+        pace=TravelPace.RELAXED,
+    ),
+}
+
+
+def get_scenario(name: str) -> TripRequest:
+    if name not in OFFLINE_SCENARIOS:
+        raise KeyError(f"Unknown offline scenario '{name}'. Available: {sorted(OFFLINE_SCENARIOS.keys())}")
+    return OFFLINE_SCENARIOS[name]

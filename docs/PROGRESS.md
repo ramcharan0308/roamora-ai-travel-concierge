@@ -28,5 +28,14 @@
 
 ---
 
+### Phase 2 — Structured Schemas & Travel Data *(Complete)*
+- Initialized local Git repository (`main` baseline `c0c02e3`) and `feat/structured-travel-data` branch after clean secret scan.
+- Implemented Pydantic v2 contracts in `backend/schemas/` (`TripRequest`, `TravelCandidate`, `Itinerary`, `TripMemory`, `WeatherData`, `SSEEvent`, etc.).
+- Built curated Kerala dataset (`backend/data/kerala_catalog.py`: 93 validated candidates across Kochi, Munnar, Alleppey) and 8 offline test scenarios (`backend/data/scenarios.py`).
+- Synchronized TypeScript contracts (`frontend/types/roamora.ts`) and fixed `WeatherCard.tsx` + `backend/tools/weather.py` schema mismatch.
+- Added `pytest==8.3.5` and `pytest-asyncio==0.25.3` to `backend/requirements.txt`; 12/12 `pytest` tests, `tsc --noEmit`, Docker build, and Playwright `WeatherCard` regression passed.
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 2 — Structured Schemas & Travel Data** (Pydantic contracts, synchronized TypeScript types, curated Kerala demonstration dataset, and `WeatherCard.tsx` schema fix).
+- **Phase 3 — Deterministic Budget & Feasibility Engine** (`backend/engines/budget.py`, `backend/engines/feasibility.py`, Haversine fallback).
