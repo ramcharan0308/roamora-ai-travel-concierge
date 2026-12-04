@@ -56,5 +56,14 @@
 
 ---
 
+### Phase 5 — LangChain Providers & Conversational LangGraph *(Complete)*
+- Isolated LLM credentials from `roamora-mcp` via `backend/.env.mcp` (`1fe5016`) and merged Phase 4 into `main` (`5f29524`).
+- Added `langchain-groq==1.2.1` + `groq==1.7.0` (`pip check` clean) and verified live `.with_structured_output()` on Groq (`openai/gpt-oss-120b`) and Gemini (`gemini-3.5-flash-lite`).
+- Implemented `ProviderController` (`backend/llm_factory.py`), conversational schemas (`backend/schemas/conversation.py`), 11-node conditional `conversational_graph.py` with MCP candidate grounding, and `backend/conversation_demo.py`.
+- Verified 62/62 `pytest` tests, 6-turn deterministic & live Groq Kerala demos, `tsc --noEmit`, 3-container Docker health, and Playwright E2E regression.
+- Created `docs/LLM_PROVIDERS.md`, `docs/CONVERSATIONAL_PLANNER.md`, `docs/PHASE_5_REPORT.md`, and `docs/demo_conversation_trace.json`.
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 5 — LangChain Providers and Conversational LangGraph Planner** (Groq + Gemini provider abstraction, 11-node conditional conversational graph, repair loop, and variant narration).
+- **Phase 6 — Persistent Chat Sessions, Database, SSE Streaming & Context Summarization** (SQLAlchemy + Alembic, signed `roamora_owner` cookie, `/api/chat/sessions*` REST + SSE endpoints, and `CONTEXT_SOFT_LIMIT_TOKENS` summarization).

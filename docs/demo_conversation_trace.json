@@ -1,0 +1,1053 @@
+{
+  "llm_mode": "deterministic",
+  "travel_data_mode": "fixture",
+  "turns": [
+    {
+      "turn": 1,
+      "user": "Plan a 5-day family trip to Kerala under \u20b950,000.",
+      "intent": "NEW_TRIP",
+      "assistant_response": "How many adults and children (and ages) are traveling? Should \u20b950,000 cover expenses within Kerala only, or door-to-door travel?",
+      "clarification": {
+        "message": "How many adults and children (and ages) are traveling? Should \u20b950,000 cover expenses within Kerala only, or door-to-door travel?",
+        "questions": [
+          {
+            "field_name": "party_size",
+            "question": "How many adults and children (and ages) are traveling?",
+            "suggested_default": null,
+            "options": []
+          },
+          {
+            "field_name": "budget_scope",
+            "question": "Should \u20b950,000 cover expenses within Kerala only, or door-to-door travel?",
+            "suggested_default": null,
+            "options": [
+              "destination_only",
+              "door_to_door"
+            ]
+          }
+        ],
+        "editable_assumptions": {}
+      },
+      "itinerary_version": null,
+      "total_estimated_inr": null,
+      "remaining_budget_inr": null,
+      "edit_summary": null,
+      "rejected_candidates": [],
+      "metadata": {
+        "provider_used": "deterministic",
+        "model_used": "deterministic",
+        "fallback_used": false,
+        "deterministic_fallback": true,
+        "degraded_reason": null,
+        "repair_attempts": 0,
+        "mcp_tool_calls": 0
+      },
+      "mcp_trace": [],
+      "progress_events": [
+        {
+          "node": "parse_intent",
+          "message": "Understanding trip requirements",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "clarify_requirements",
+          "message": "Waiting for clarification",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "update_memory",
+          "message": "Updated structured trip memory",
+          "duration_ms": 0,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "user": "Two adults and two children aged 8 and 11. Start and finish in Kochi. The budget covers expenses within Kerala.",
+      "intent": "CLARIFICATION_RESPONSE",
+      "assistant_response": "Your estimated 5-day Kerala trip costs \u20b948,921 for 4 travelers, including \u20b96,381 contingency (Accommodation \u20b912,100, Transport \u20b910,480, Dining \u20b917,360, Activities \u20b92,600). Remaining budget: \u20b91,079.",
+      "clarification": null,
+      "itinerary_version": 1,
+      "total_estimated_inr": 48921,
+      "remaining_budget_inr": 1079,
+      "edit_summary": null,
+      "rejected_candidates": [],
+      "metadata": {
+        "provider_used": "deterministic",
+        "model_used": "deterministic",
+        "fallback_used": false,
+        "deterministic_fallback": true,
+        "degraded_reason": null,
+        "repair_attempts": 0,
+        "mcp_tool_calls": 18
+      },
+      "mcp_trace": [
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 200,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "76d73c85874e"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 30,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "7a666c494e07"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 27,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "fd3574dd438d"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 25,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "a6cd3d147ee2"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 726,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "b18b439f83b3"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 23,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "194e0e68ceb0"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 23,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "f0e22d9421ab"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 22,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "f4950447120c"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 21,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "952e06cd0f2c"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 864,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "682aa54943a5"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 22,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "129d7fb09143"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 23,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "a239e69832b1"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 22,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "14ebb744d755"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 24,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "c8e17818961f"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 742,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "07bf3d124415"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 39,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "abfd2187af98"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 25,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "42e4eaf0a5bf"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 32,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "77f80fdf7249"
+        }
+      ],
+      "progress_events": [
+        {
+          "node": "parse_intent",
+          "message": "Understanding trip requirements",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "clarify_requirements",
+          "message": "Trip requirements complete",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "gather_candidates",
+          "message": "Retrieved 90 candidates via MCP",
+          "duration_ms": 2906,
+          "status": "completed"
+        },
+        {
+          "node": "rank_candidates",
+          "message": "Ranked 90 eligible candidates",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "propose_itinerary",
+          "message": "Constructed candidate-grounded itinerary",
+          "duration_ms": 30,
+          "status": "completed"
+        },
+        {
+          "node": "validate_itinerary",
+          "message": "Budget and feasibility validated",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "generate_variants",
+          "message": "Generated and validated variants",
+          "duration_ms": 47,
+          "status": "completed"
+        },
+        {
+          "node": "narrate",
+          "message": "Prepared grounded final response",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "update_memory",
+          "message": "Updated structured trip memory",
+          "duration_ms": 0,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "user": "Find a cheaper hotel.",
+      "intent": "EDIT_ITINERARY",
+      "assistant_response": "Updated itinerary (v2): previous \u20b948,921, new \u20b947,196 (delta \u20b9-1,725). Your estimated 5-day Kerala trip costs \u20b947,196 for 4 travelers, including \u20b96,156 contingency (Accommodation \u20b910,600, Transport \u20b910,480, Dining \u20b917,360, Activities \u20b92,600). Remaining budget: \u20b92,804.",
+      "clarification": null,
+      "itinerary_version": 2,
+      "total_estimated_inr": 47196,
+      "remaining_budget_inr": 2804,
+      "edit_summary": {
+        "previous_total_inr": 48921,
+        "updated_total_inr": 47196,
+        "cost_delta_inr": -1725,
+        "changed_items": [
+          "Updated itinerary to v2"
+        ],
+        "preserved_decisions": [
+          "[Demo Profile] Ernakulam Central Family Suites",
+          "[Demo Profile] Pallivasal Cardamom Grove Cottages",
+          "[Demo Profile] Vembanad Lakefront Family Rooms"
+        ],
+        "new_warnings": [
+          "Day 2: Rain risk detected for weather-sensitive 'Pothamedu Tea Plantation Viewpoint'; consider indoor backup.",
+          "Day 3: Rain risk detected for weather-sensitive 'Attukad Waterfalls Viewpoint'; consider indoor backup.",
+          "Day 3: Rain risk detected for weather-sensitive 'Spice Garden Guided Walk'; consider indoor backup."
+        ]
+      },
+      "rejected_candidates": [],
+      "metadata": {
+        "provider_used": "deterministic",
+        "model_used": "deterministic",
+        "fallback_used": false,
+        "deterministic_fallback": true,
+        "degraded_reason": null,
+        "repair_attempts": 0,
+        "mcp_tool_calls": 18
+      },
+      "mcp_trace": [
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 20,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "b64c4006ce90"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 23,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "c31ab77c94cf"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 21,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "8aec88bc3617"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 23,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "4925c288c08d"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 684,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "c31eeb6cb7c1"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 24,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "ec9171b43261"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 22,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "44cb51974636"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 24,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "44ce933eb0ca"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 25,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "fe25ffa29d9d"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 680,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "1ceecb6f42c8"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 26,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "e5167a6022da"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 22,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "3c163b69e307"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 25,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "8a04b08fe89b"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 19,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "623dd22e05ff"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 729,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "573ecac83c93"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "3d8ec32e9de2"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 18,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "bebc01f01238"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 18,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "73913e212f00"
+        }
+      ],
+      "progress_events": [
+        {
+          "node": "parse_intent",
+          "message": "Understanding trip requirements",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "clarify_requirements",
+          "message": "Trip requirements complete",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "gather_candidates",
+          "message": "Retrieved 90 candidates via MCP",
+          "duration_ms": 2432,
+          "status": "completed"
+        },
+        {
+          "node": "rank_candidates",
+          "message": "Ranked 90 eligible candidates",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "propose_itinerary",
+          "message": "Constructed targeted itinerary edit",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "validate_itinerary",
+          "message": "Budget and feasibility validated",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "generate_variants",
+          "message": "Generated and validated variants",
+          "duration_ms": 31,
+          "status": "completed"
+        },
+        {
+          "node": "narrate",
+          "message": "Prepared grounded final response",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "update_memory",
+          "message": "Updated structured trip memory",
+          "duration_ms": 0,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "user": "Make day 3 more relaxed.",
+      "intent": "EDIT_ITINERARY",
+      "assistant_response": "Updated itinerary (v3): previous \u20b947,196, new \u20b945,586 (delta \u20b9-1,610). Your estimated 5-day Kerala trip costs \u20b945,586 for 4 travelers, including \u20b95,946 contingency (Accommodation \u20b910,600, Transport \u20b910,480, Dining \u20b917,360, Activities \u20b91,200). Remaining budget: \u20b94,414.",
+      "clarification": null,
+      "itinerary_version": 3,
+      "total_estimated_inr": 45586,
+      "remaining_budget_inr": 4414,
+      "edit_summary": {
+        "previous_total_inr": 47196,
+        "updated_total_inr": 45586,
+        "cost_delta_inr": -1610,
+        "changed_items": [
+          "Updated itinerary to v3"
+        ],
+        "preserved_decisions": [
+          "[Demo Profile] Chithirapuram Tea Valley Homestay",
+          "[Demo Profile] Ernakulam Central Family Suites",
+          "[Demo Profile] Punnamada Canal View Homestay"
+        ],
+        "new_warnings": [
+          "Day 2: Rain risk detected for weather-sensitive 'Pothamedu Tea Plantation Viewpoint'; consider indoor backup.",
+          "Day 3: Rain risk detected for weather-sensitive 'Attukad Waterfalls Viewpoint'; consider indoor backup."
+        ]
+      },
+      "rejected_candidates": [],
+      "metadata": {
+        "provider_used": "deterministic",
+        "model_used": "deterministic",
+        "fallback_used": false,
+        "deterministic_fallback": true,
+        "degraded_reason": null,
+        "repair_attempts": 0,
+        "mcp_tool_calls": 18
+      },
+      "mcp_trace": [
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "81a39c5df5c3"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "3ea66e98f4e0"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 18,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "d2df2d228d43"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 20,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "1563ba630ddd"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 734,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "f418167c5d3b"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 19,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "cedb8a206519"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "553288aea99d"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "81372b246e21"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 16,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "e46ad9fc04fa"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 706,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "cc0e690c004f"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 21,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "589cfe2c85b3"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 20,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "b39ebb81215a"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 19,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "5215b154dce3"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 19,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "1ff283aea192"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 695,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "d3969f0181b9"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 27,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "fd9181ed3697"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 19,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "c6d4519b6709"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 18,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "a428a3c0bcb8"
+        }
+      ],
+      "progress_events": [
+        {
+          "node": "parse_intent",
+          "message": "Understanding trip requirements",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "clarify_requirements",
+          "message": "Trip requirements complete",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "gather_candidates",
+          "message": "Retrieved 90 candidates via MCP",
+          "duration_ms": 2432,
+          "status": "completed"
+        },
+        {
+          "node": "rank_candidates",
+          "message": "Ranked 90 eligible candidates",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "propose_itinerary",
+          "message": "Constructed targeted itinerary edit",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "validate_itinerary",
+          "message": "Budget and feasibility validated",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "generate_variants",
+          "message": "Generated and validated variants",
+          "duration_ms": 33,
+          "status": "completed"
+        },
+        {
+          "node": "narrate",
+          "message": "Prepared grounded final response",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "update_memory",
+          "message": "Updated structured trip memory",
+          "duration_ms": 0,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "user": "How much are we spending on transport?",
+      "intent": "ASK_ITINERARY_QUESTION",
+      "assistant_response": "Your validated itinerary allocates \u20b910,480 for transportation (total trip estimate \u20b945,586, including \u20b95,946 contingency).",
+      "clarification": null,
+      "itinerary_version": 3,
+      "total_estimated_inr": 45586,
+      "remaining_budget_inr": 4414,
+      "edit_summary": null,
+      "rejected_candidates": [],
+      "metadata": {
+        "provider_used": "deterministic",
+        "model_used": "deterministic",
+        "fallback_used": false,
+        "deterministic_fallback": true,
+        "degraded_reason": null,
+        "repair_attempts": 0,
+        "mcp_tool_calls": 0
+      },
+      "mcp_trace": [],
+      "progress_events": [
+        {
+          "node": "parse_intent",
+          "message": "Understanding trip requirements",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "narrate",
+          "message": "Answered itinerary question",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "update_memory",
+          "message": "Updated structured trip memory",
+          "duration_ms": 0,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "user": "Do not include the houseboat.",
+      "intent": "EDIT_ITINERARY",
+      "assistant_response": "Updated itinerary (v4): previous \u20b945,586, new \u20b945,586 (delta \u20b9+0). Your estimated 5-day Kerala trip costs \u20b945,586 for 4 travelers, including \u20b95,946 contingency (Accommodation \u20b910,600, Transport \u20b910,480, Dining \u20b917,360, Activities \u20b91,200). Remaining budget: \u20b94,414.",
+      "clarification": null,
+      "itinerary_version": 4,
+      "total_estimated_inr": 45586,
+      "remaining_budget_inr": 4414,
+      "edit_summary": {
+        "previous_total_inr": 45586,
+        "updated_total_inr": 45586,
+        "cost_delta_inr": 0,
+        "changed_items": [
+          "Updated itinerary to v4"
+        ],
+        "preserved_decisions": [
+          "[Demo Profile] Chithirapuram Tea Valley Homestay",
+          "[Demo Profile] Ernakulam Central Family Suites",
+          "[Demo Profile] Punnamada Canal View Homestay"
+        ],
+        "new_warnings": [
+          "Day 2: Rain risk detected for weather-sensitive 'Pothamedu Tea Plantation Viewpoint'; consider indoor backup.",
+          "Day 3: Rain risk detected for weather-sensitive 'Attukad Waterfalls Viewpoint'; consider indoor backup."
+        ]
+      },
+      "rejected_candidates": [
+        "houseboat"
+      ],
+      "metadata": {
+        "provider_used": "deterministic",
+        "model_used": "deterministic",
+        "fallback_used": false,
+        "deterministic_fallback": true,
+        "degraded_reason": null,
+        "repair_attempts": 0,
+        "mcp_tool_calls": 18
+      },
+      "mcp_trace": [
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 20,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "6d63908cfb07"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 19,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "0715b5c01871"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "3baa0ef6307f"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "1956e1e73c2b"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 681,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "e72f72cf6404"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 29,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "6269e2bbf98b"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 19,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "40052c969dd1"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 27,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "e42469915f8b"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 30,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "5ee0d4c58797"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 683,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "35ba5710eff8"
+        },
+        {
+          "tool_name": "search_stays",
+          "duration_ms": 22,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "6718d80bdb82"
+        },
+        {
+          "tool_name": "search_places",
+          "duration_ms": 18,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "8e542c9c9aba"
+        },
+        {
+          "tool_name": "search_restaurants",
+          "duration_ms": 17,
+          "status": "ok",
+          "source": "curated_demonstration",
+          "fallback_used": false,
+          "correlation_id": "4eb6a5ccbf53"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 16,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "9608b1bf8cf0"
+        },
+        {
+          "tool_name": "get_weather",
+          "duration_ms": 704,
+          "status": "ok",
+          "source": "open-meteo",
+          "fallback_used": false,
+          "correlation_id": "59ec0819d3c8"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 20,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "c071f0cf68aa"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 18,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "bb19b53625a4"
+        },
+        {
+          "tool_name": "search_transport",
+          "duration_ms": 18,
+          "status": "ok",
+          "source": "geographic_estimate",
+          "fallback_used": false,
+          "correlation_id": "a816357576b5"
+        }
+      ],
+      "progress_events": [
+        {
+          "node": "parse_intent",
+          "message": "Understanding trip requirements",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "clarify_requirements",
+          "message": "Trip requirements complete",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "gather_candidates",
+          "message": "Retrieved 90 candidates via MCP",
+          "duration_ms": 2388,
+          "status": "completed"
+        },
+        {
+          "node": "rank_candidates",
+          "message": "Ranked 89 eligible candidates",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "propose_itinerary",
+          "message": "Constructed targeted itinerary edit",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "validate_itinerary",
+          "message": "Budget and feasibility validated",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "generate_variants",
+          "message": "Generated and validated variants",
+          "duration_ms": 35,
+          "status": "completed"
+        },
+        {
+          "node": "narrate",
+          "message": "Prepared grounded final response",
+          "duration_ms": 0,
+          "status": "completed"
+        },
+        {
+          "node": "update_memory",
+          "message": "Updated structured trip memory",
+          "duration_ms": 0,
+          "status": "completed"
+        }
+      ]
+    }
+  ]
+}
