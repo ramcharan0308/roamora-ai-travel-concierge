@@ -1,0 +1,219 @@
+{
+  "session_a_id": "sess-6bd75caf654d4c10",
+  "session_a_title": "5-Day Kerala Trip",
+  "session_a_versions": [
+    {
+      "id": "itin-comfort-363c936d",
+      "version": 4,
+      "variant": "comfort",
+      "total_estimated_inr": 49680,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:44.809367"
+    },
+    {
+      "id": "itin-budget-92bb9fd7",
+      "version": 4,
+      "variant": "budget",
+      "total_estimated_inr": 40618,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:44.809366"
+    },
+    {
+      "id": "itin-balanced-9a68bfd4",
+      "version": 4,
+      "variant": "balanced",
+      "total_estimated_inr": 45586,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:44.809359"
+    },
+    {
+      "id": "itin-comfort-edad9752",
+      "version": 3,
+      "variant": "comfort",
+      "total_estimated_inr": 49680,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:42.253212"
+    },
+    {
+      "id": "itin-budget-f09dc19d",
+      "version": 3,
+      "variant": "budget",
+      "total_estimated_inr": 40618,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:42.253211"
+    },
+    {
+      "id": "itin-balanced-518e1529",
+      "version": 3,
+      "variant": "balanced",
+      "total_estimated_inr": 45586,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:42.253201"
+    },
+    {
+      "id": "itin-comfort-d0904c04",
+      "version": 2,
+      "variant": "comfort",
+      "total_estimated_inr": 49680,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:39.599644"
+    },
+    {
+      "id": "itin-budget-2f98fbb7",
+      "version": 2,
+      "variant": "budget",
+      "total_estimated_inr": 40618,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:39.599643"
+    },
+    {
+      "id": "itin-balanced-fd406965",
+      "version": 2,
+      "variant": "balanced",
+      "total_estimated_inr": 47196,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:39.599641"
+    },
+    {
+      "id": "itin-comfort-76f24b7c",
+      "version": 1,
+      "variant": "comfort",
+      "total_estimated_inr": 49680,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:35.888430"
+    },
+    {
+      "id": "itin-budget-5e9fce05",
+      "version": 1,
+      "variant": "budget",
+      "total_estimated_inr": 40618,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:35.888429"
+    },
+    {
+      "id": "itin-balanced-62c641dc",
+      "version": 1,
+      "variant": "balanced",
+      "total_estimated_inr": 48921,
+      "validation_status": "valid",
+      "created_at": "2026-12-04T18:50:35.888422"
+    }
+  ],
+  "session_a_rejected": [
+    "houseboat"
+  ],
+  "sse_turns": [
+    {
+      "user": "Plan a 5-day family trip to Kerala under \u20b950,000.",
+      "events": [
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "clarification",
+        "memory",
+        "token",
+        "done"
+      ]
+    },
+    {
+      "user": "Two adults and two children aged 8 and 11. Start and finish in Kochi. The budget covers expenses within Kerala.",
+      "events": [
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "itinerary",
+        "variants",
+        "memory",
+        "token",
+        "done"
+      ]
+    },
+    {
+      "user": "Find a cheaper hotel.",
+      "events": [
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "itinerary",
+        "variants",
+        "memory",
+        "token",
+        "done"
+      ]
+    },
+    {
+      "user": "Make day 3 more relaxed.",
+      "events": [
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "itinerary",
+        "variants",
+        "memory",
+        "token",
+        "done"
+      ]
+    },
+    {
+      "user": "Do not include the houseboat.",
+      "events": [
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "status",
+        "itinerary",
+        "variants",
+        "memory",
+        "token",
+        "done"
+      ]
+    }
+  ],
+  "session_b_id": "sess-6c7ecc23c1154b88",
+  "cross_owner_status": 404,
+  "summarization": {
+    "tokens_before": 2810,
+    "tokens_after": 1980,
+    "summarized_count": 8,
+    "recent_retained": 4,
+    "summary_version": 2,
+    "preserved_budget_inr": 50000,
+    "preserved_rejected": [
+      "houseboat"
+    ],
+    "did_summarize": true
+  }
+}

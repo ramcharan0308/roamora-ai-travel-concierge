@@ -11,19 +11,18 @@ async function proxyRequest(
   const targetUrl = `${BACKEND_INTERNAL_URL}/api/${path.join("/")}${request.nextUrl.search}`;
 
   const headers = new Headers();
-  const contentType = request.headers.get("content-type");
-  if (contentType) {
-    headers.set("content-type", contentType);
-  }
-  const accept = request.headers.get("accept");
-  if (accept) {
-    headers.set("accept", accept);
+  for (const h of ["content-type", "accept", "cookie", "origin", "referer"]) {
+    const val = request.headers.get(h);
+    if (val) {
+      headers.set(h, val);
+    }
   }
 
   const init: RequestInit = {
     method: request.method,
     headers,
     cache: "no-store",
+    signal: request.signal,
   };
 
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -33,10 +32,28 @@ async function proxyRequest(
   try {
     const upstream = await fetch(targetUrl, init);
     const responseHeaders = new Headers();
-    const upstreamContentType = upstream.headers.get("content-type");
-    if (upstreamContentType) {
-      responseHeaders.set("content-type", upstreamContentType);
+    for (const h of ["content-type", "cache-control", "x-accel-buffering"]) {
+      const val = upstream.headers.get(h);
+      if (val) {
+        responseHeaders.set(h, val);
+      }
     }
+
+    const setCookies =
+      typeof upstream.headers.getSetCookie === "function"
+        ? upstream.headers.getSetCookie()
+        : [];
+    if (setCookies.length > 0) {
+      for (const cookie of setCookies) {
+        responseHeaders.append("set-cookie", cookie);
+      }
+    } else {
+      const singleCookie = upstream.headers.get("set-cookie");
+      if (singleCookie) {
+        responseHeaders.set("set-cookie", singleCookie);
+      }
+    }
+
     return new Response(upstream.body, {
       status: upstream.status,
       statusText: upstream.statusText,
@@ -44,7 +61,11 @@ async function proxyRequest(
     });
   } catch (error) {
     return Response.json(
-      { detail: `Backend proxy error: ${error instanceof Error ? error.message : String(error)}` },
+      {
+        detail: `Backend proxy error: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      },
       { status: 502 }
     );
   }
@@ -58,6 +79,20 @@ export async function GET(
 }
 
 export async function POST(
+  request: NextRequest,
+  context: { params: Promise<{ path: string[] }> }
+) {
+  return proxyRequest(request, context);
+}
+
+export async function PATCH(
+  request: NextRequest,
+  context: { params: Promise<{ path: string[] }> }
+) {
+  return proxyRequest(request, context);
+}
+
+export async function DELETE(
   request: NextRequest,
   context: { params: Promise<{ path: string[] }> }
 ) {

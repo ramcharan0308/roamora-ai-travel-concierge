@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import json
 import os
 from typing import Any, Dict
@@ -9,27 +10,43 @@ from pydantic import BaseModel
 import uvicorn
 
 try:
+    from backend.api.chat_sessions import router as chat_sessions_router
+    from backend.db.migrate import run_migrations_on_startup
+    from backend.db.session import close_db
     from backend.graph import app as graph_app
     from backend.llm_factory import extract_text_content, get_llm
     from backend.mcp_server.server import mcp
 except ImportError:
+    from api.chat_sessions import router as chat_sessions_router
+    from db.migrate import run_migrations_on_startup
+    from db.session import close_db
     from graph import app as graph_app
     from llm_factory import extract_text_content, get_llm
     from mcp_server.server import mcp
 
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    run_migrations_on_startup()
+    yield
+    await close_db()
+
+
 app = FastAPI(
     title="Roamora — Intelligent AI Travel Concierge",
     description="Less planning. More exploring.",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(chat_sessions_router)
 
 
 class TripRequest(BaseModel):
