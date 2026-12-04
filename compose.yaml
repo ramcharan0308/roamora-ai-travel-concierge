@@ -10,7 +10,7 @@ services:
     expose:
       - "8001"
     env_file:
-      - path: ./backend/.env
+      - path: ./backend/.env.mcp
         required: false
     environment:
       - MCP_HOST=0.0.0.0
