@@ -94,3 +94,33 @@ def test_limited_mobility_and_vegetarian_and_exclusions():
         for item in day.items:
             if item.category == CandidateCategory.DINING:
                 assert any(d.value == "vegetarian_available" for d in catalog[item.candidate_id].dietary_attributes)
+
+
+def test_location_continuity_and_local_transport_completeness():
+    req = get_scenario("family_kerala_50k")
+    itin, fail = solve_itinerary(req, variant=TripVariant.BALANCED)
+    assert fail is None and itin is not None
+
+    # Verify Day 2, 4, 5 breakfast is in departure city before intercity transfer
+    for d_idx, dep_city, arr_city in [(2, "Kochi", "Munnar"), (4, "Munnar", "Alleppey"), (5, "Alleppey", "Kochi")]:
+        day = itin.days[d_idx - 1]
+        bfast = next(i for i in day.items if i.item_id.endswith("-bfast"))
+        ic = next(i for i in day.items if i.category == CandidateCategory.INTERCITY_TRANSPORT)
+        assert bfast.destination == dep_city
+        assert bfast.end_time <= ic.start_time
+        assert ic.destination == arr_city
+        assert any(i.category == CandidateCategory.LOCAL_TRANSPORT for i in day.items)
+
+    # Inject a location continuity violation (Day 2 breakfast in Munnar before transfer)
+    bad_itin = itin.model_copy(deep=True)
+    bad_itin.days[1].items[0].destination = "Munnar"
+    res = validate_feasibility(bad_itin)
+    assert res.feasible is False
+    assert any("Location continuity violation" in e for e in res.errors)
+
+    # Inject missing local transport on Day 1 (>1.5 km span)
+    no_tr_itin = itin.model_copy(deep=True)
+    no_tr_itin.days[0].items = [i for i in no_tr_itin.days[0].items if i.category != CandidateCategory.LOCAL_TRANSPORT]
+    res_tr = validate_feasibility(no_tr_itin)
+    assert res_tr.feasible is False
+    assert any("without local transport" in e for e in res_tr.errors)

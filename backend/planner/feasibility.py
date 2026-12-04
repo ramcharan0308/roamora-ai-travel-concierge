@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
+from backend.planner.geography import haversine_km
 from backend.schemas.memory import FeasibilityResult, WeatherData
 from backend.schemas.trip import (
     CandidateCategory,
@@ -82,6 +83,8 @@ def validate_feasibility(
     warnings: List[str] = []
     checked_rules = [
         "time_ordering_and_non_overlap",
+        "chronological_location_continuity",
+        "local_transport_completeness",
         "companion_activity_and_travel_limits",
         "overnight_accommodation_coverage",
         "daily_meal_coverage",
@@ -100,13 +103,33 @@ def validate_feasibility(
 
     scheduled_names_lower: List[str] = []
     scheduled_ids: List[str] = []
+    expected_city = itinerary.days[0].primary_destination if itinerary.days else None
 
     for day in itinerary.days:
         daytime_items: List[ScheduledItem] = []
         activities_count = 0
         meals_count = 0
         stays_count = 0
+        local_trans_count = 0
         daily_travel_min = 0
+
+        # Chronological location continuity & local transport completeness
+        sorted_all = sorted(day.items, key=lambda x: (_to_minutes(x.start_time), _to_minutes(x.end_time)))
+        current_city = expected_city or day.primary_destination
+        day_coords: List[tuple[float, float]] = []
+
+        for item in sorted_all:
+            if item.category == CandidateCategory.INTERCITY_TRANSPORT:
+                current_city = day.primary_destination
+            elif item.destination.lower() != current_city.lower():
+                errors.append(
+                    f"Day {day.day_number}: Location continuity violation — '{item.title}' is in {item.destination}, "
+                    f"but traveler is in {current_city} at {item.start_time}."
+                )
+            if item.category != CandidateCategory.INTERCITY_TRANSPORT:
+                day_coords.append((item.lat, item.lon))
+
+        expected_city = day.primary_destination
 
         for item in day.items:
             scheduled_names_lower.append(item.title.lower())
@@ -129,6 +152,8 @@ def validate_feasibility(
                 activities_count += 1
             elif item.category == CandidateCategory.DINING:
                 meals_count += 1
+            elif item.category == CandidateCategory.LOCAL_TRANSPORT:
+                local_trans_count += 1
 
             if item.travel_duration_from_prev_min:
                 daily_travel_min += item.travel_duration_from_prev_min
@@ -186,6 +211,20 @@ def validate_feasibility(
             )
         if day.day_number < duration and stays_count == 0:
             errors.append(f"Day {day.day_number}: Missing overnight accommodation for night {day.day_number}.")
+
+        # Local transport completeness: if intra-day stops span > 1.5 km, local transport must be present
+        max_span_km = 0.0
+        for i in range(len(day_coords)):
+            for j in range(i + 1, len(day_coords)):
+                d_km = haversine_km(day_coords[i][0], day_coords[i][1], day_coords[j][0], day_coords[j][1])
+                if d_km > max_span_km:
+                    max_span_km = d_km
+        if max_span_km > 1.5 and local_trans_count == 0:
+            errors.append(
+                f"Day {day.day_number}: Intra-day stops span {max_span_km:.1f} km (>1.5 km) without local transport."
+            )
+        if local_trans_count > 1:
+            errors.append(f"Day {day.day_number}: Duplicate local transport items ({local_trans_count}) detected.")
 
     for mv in req.must_visit:
         mv_low = mv.strip().lower()

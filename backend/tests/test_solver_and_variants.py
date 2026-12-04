@@ -81,7 +81,7 @@ def test_infeasible_budget_and_missing_essentials_and_unsupported():
     itin, fail = solve_itinerary(inf_req)
     assert itin is None
     assert fail is not None
-    assert fail.reason_code == "BUDGET_INFEASIBLE"
+    assert fail.reason_code == "PROVEN_BUDGET_INFEASIBLE"
     assert len(fail.alternatives) >= 1
 
     # Missing essentials -> MISSING_ESSENTIALS

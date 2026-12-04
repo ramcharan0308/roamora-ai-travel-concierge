@@ -114,13 +114,20 @@ def calculate_itinerary_cost(
     max_budget_inr: Optional[int],
     *,
     contingency_pct: float = 0.15,
+    contingency_bps: Optional[int] = None,
 ) -> Tuple[CategoryTotals, int, int, Optional[int], List[str]]:
     """
-    Independently recalculate category totals, single contingency, grand total,
-    remaining budget, and any unknown-price candidate IDs.
+    Independently recalculate category totals, single integer-bps contingency,
+    grand total, remaining budget, and any unknown-price candidate IDs.
     """
-    if not (0.0 <= contingency_pct <= 0.5):
-        raise ValueError("contingency_pct must be between 0.0 and 0.5")
+    if contingency_bps is None:
+        if not (0.0 <= contingency_pct <= 0.5):
+            raise ValueError("contingency_pct must be between 0.0 and 0.5")
+        margin_bps = int(round(contingency_pct * 10000))
+    else:
+        if not (0 <= contingency_bps <= 5000):
+            raise ValueError("contingency_bps must be between 0 and 5000")
+        margin_bps = contingency_bps
 
     acc = 0
     trans = 0
@@ -152,7 +159,7 @@ def calculate_itinerary_cost(
         dining_inr=dine,
         activities_inr=act,
     )
-    contingency_inr = math.ceil(uncertain_subtotal * contingency_pct)
+    contingency_inr = (uncertain_subtotal * margin_bps + 9999) // 10000
     total_inr = acc + trans + dine + act + contingency_inr
     remaining_inr = (max_budget_inr - total_inr) if max_budget_inr is not None else None
     return totals, contingency_inr, total_inr, remaining_inr, unknown_ids

@@ -148,7 +148,7 @@ def solve_itinerary(
             ic_opts = _pick_intercity_candidates(ic_pool, dest_seq[day_idx - 2], d)
             if ic_opts:
                 intercity_by_day[day_idx] = ic_opts[0]
-        elif local_tr_pool.get(d):
+        if local_tr_pool.get(d):
             local_trans_by_day[day_idx] = local_tr_pool[d][0]
 
     # Select non-repeating activities per day respecting policy & must_visit
@@ -173,9 +173,11 @@ def solve_itinerary(
                         break
         activities_by_day[day_idx] = chosen
 
-        # Pick breakfast, lunch, dinner from destination dining pool
+        # Pick breakfast from departure city on transfer days, arrival city otherwise
+        prev_d = dest_seq[day_idx - 2] if day_idx > 1 else d
+        bfast_pool = meals_pool.get(prev_d, []) if is_transfer_day else meals_pool.get(d, [])
         d_meals = meals_pool.get(d, [])
-        bfast = next((m for m in d_meals if "breakfast" in m.meal_types), d_meals[0])
+        bfast = next((m for m in bfast_pool if "breakfast" in m.meal_types), bfast_pool[0])
         lunch = next((m for m in d_meals if "lunch" in m.meal_types), d_meals[0])
         dinner = next((m for m in d_meals if "dinner" in m.meal_types), d_meals[-1])
         meals_by_day[day_idx] = [bfast, lunch, dinner]
@@ -291,29 +293,82 @@ def solve_itinerary(
         moves[0][1]()
         best_itin, is_valid, last_errors = _build_and_validate()
 
-    # Build structured failure with actionable alternatives
-    min_cost = best_itin.total_estimated_inr
+    # Compute defensible lower-bound cost across cheapest eligible candidates
+    lb_items = []
+    for night in range(1, duration):
+        d = dest_seq[night - 1]
+        cheapest_s = min(stays_pool[d], key=lambda s: calculate_item_cost(s, req, nights=1).subtotal_inr or 0)
+        lb_items.append(calculate_item_cost(cheapest_s, req, nights=1))
+    for day_idx in range(1, duration + 1):
+        d = dest_seq[day_idx - 1]
+        prev_d = dest_seq[day_idx - 2] if day_idx > 1 else d
+        if day_idx in intercity_by_day:
+            ic_opts = _pick_intercity_candidates(ic_pool, prev_d, d)
+            if ic_opts:
+                lb_items.append(calculate_item_cost(min(ic_opts, key=lambda o: calculate_item_cost(o, req).subtotal_inr or 0), req))
+        if local_tr_pool.get(d):
+            lb_items.append(calculate_item_cost(min(local_tr_pool[d], key=lambda o: calculate_item_cost(o, req).subtotal_inr or 0), req))
+        bfast_c = min(meals_pool[prev_d] if day_idx in intercity_by_day else meals_pool[d], key=lambda m: calculate_item_cost(m, req).subtotal_inr or 0)
+        dest_c = min(meals_pool[d], key=lambda m: calculate_item_cost(m, req).subtotal_inr or 0)
+        lb_items.extend([calculate_item_cost(bfast_c, req), calculate_item_cost(dest_c, req), calculate_item_cost(dest_c, req)])
+
+    from .pricing import calculate_itinerary_cost
+    _, _, lb_total, _, _ = calculate_itinerary_cost(lb_items, req.budget_inr, contingency_pct=contingency_pct)
+
     budget = req.budget_inr or 0
-    shortfall = max(0, min_cost - budget)
+    lowest_found = best_itin.total_estimated_inr
+    if lb_total > budget:
+        reason_code = "PROVEN_BUDGET_INFEASIBLE"
+        shortfall = lb_total - budget
+        summary = (
+            f"Budget ₹{budget:,} is below the defensible minimum cost (₹{lb_total:,}, shortfall ₹{shortfall:,}) "
+            f"for {duration} days in {req.destination} with your party size and constraints."
+        )
+    elif best_itin.total_estimated_inr > budget:
+        reason_code = "SEARCH_LIMIT_EXHAUSTED"
+        summary = (
+            f"No validated {duration}-day {req.destination} plan found within ₹{budget:,} within {MAX_REPAIR_ITERATIONS} repair steps "
+            f"(lowest-cost candidate plan evaluated: ₹{lowest_found:,})."
+        )
+    else:
+        reason_code = "SCHEDULING_INFEASIBLE"
+        summary = (
+            f"Unable to satisfy all scheduling/feasibility constraints for {duration} days in {req.destination} "
+            f"(lowest-cost candidate plan evaluated: ₹{lowest_found:,})."
+        )
+
+    alternatives: List[TradeOffAlternative] = [
+        TradeOffAlternative(
+            title=f"Increase budget to at least ₹{max(lb_total, lowest_found):,}",
+            description="Covers minimum validated stays, transfers, meals, and 15% contingency.",
+            suggested_budget_inr=max(lb_total, lowest_found),
+        )
+    ]
+    # Only suggest a shorter duration if actually verified feasible by solve_itinerary()
+    if duration > 2 and version == 1:
+        shorter_days = max(2, duration - 2)
+        shorter_req = req.model_copy(update={"duration_days": shorter_days})
+        shorter_itin, _ = solve_itinerary(
+            shorter_req,
+            variant=variant,
+            weather_by_dest=weather_by_dest,
+            contingency_pct=contingency_pct,
+            version=2,
+            catalog_override=catalog,
+        )
+        if shorter_itin is not None:
+            alternatives.append(
+                TradeOffAlternative(
+                    title=f"Reduce duration to {shorter_days} days (verified ₹{shorter_itin.total_estimated_inr:,})",
+                    description=f"Verified feasible {shorter_days}-day itinerary within ₹{budget:,}.",
+                    suggested_duration_days=shorter_days,
+                    estimated_savings_inr=max(0, lowest_found - shorter_itin.total_estimated_inr),
+                )
+            )
 
     return None, StructuredPlanningFailure(
-        reason_code="BUDGET_INFEASIBLE" if best_itin.total_estimated_inr > budget else "SCHEDULING_INFEASIBLE",
-        summary=(
-            f"Unable to build a validated {duration}-day {req.destination} itinerary within ₹{budget:,}. "
-            f"Minimum feasible estimate with current constraints is ₹{min_cost:,} (shortfall ₹{shortfall:,})."
-        ),
+        reason_code=reason_code,
+        summary=summary,
         violations=last_errors,
-        alternatives=[
-            TradeOffAlternative(
-                title=f"Increase budget to ₹{min_cost:,}",
-                description="Covers minimum validated stays, transfers, meals, and 15% contingency.",
-                suggested_budget_inr=min_cost,
-            ),
-            TradeOffAlternative(
-                title=f"Reduce duration to {max(2, duration - 2)} days",
-                description="Reduces accommodation nights and intercity transfers.",
-                suggested_duration_days=max(2, duration - 2),
-                estimated_savings_inr=int(min_cost * 0.35),
-            ),
-        ],
+        alternatives=alternatives,
     )

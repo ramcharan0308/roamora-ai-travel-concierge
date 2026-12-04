@@ -29,15 +29,15 @@ Implemented a pure-Python, LLM-free, API-free deterministic planning engine in `
 - **Scenario:** 5 days (4 nights), 2 adults + 2 children (ages 8, 11), Kochi start/end, `destination_only` budget `₹50,000`.
 - **Balanced Result (`validation_status="valid"`, `within_budget=True`):**
   - Accommodation: `₹12,100`
-  - Transport: `₹5,880`
-  - Dining: `₹19,520`
+  - Transport: `₹10,480`
+  - Dining: `₹17,360`
   - Activities: `₹3,200`
-  - Contingency (15%): `₹6,105`
-  - **Total Estimated:** `₹46,805` | **Remaining:** `₹3,195`
+  - Contingency (15%, integer bps): `₹6,471`
+  - **Total Estimated:** `₹49,611` | **Remaining:** `₹389`
 - **Variant Comparison:**
-  - `budget`: **AVAILABLE** — Total `₹42,573`, Remaining `₹7,427`
-  - `balanced`: **AVAILABLE** — Total `₹46,805`, Remaining `₹3,195`
-  - `comfort`: **AVAILABLE** — Total `₹45,770`, Remaining `₹4,230`
+  - `budget`: **AVAILABLE** — Total `₹47,863`, Remaining `₹2,137`
+  - `balanced`: **AVAILABLE** — Total `₹49,611`, Remaining `₹389`
+  - `comfort`: **AVAILABLE** — Total `₹48,530`, Remaining `₹1,470` (fewer daily activities for relaxed pacing while fitting under `₹50,000`)
 - **Machine-Readable Output:** Saved to `docs/demo_kerala_50k.json`.
 
 ---
@@ -53,7 +53,7 @@ Implemented a pure-Python, LLM-free, API-free deterministic planning engine in `
 
 | Check | Command | Result |
 |---|---|---|
-| Full Backend Suite | `docker exec roamora-backend pytest -p no:cacheprovider -v backend/tests` | **43 passed in 1.70s** |
+| Full Backend Suite | `docker exec roamora-backend pytest -p no:cacheprovider -v backend/tests` | **44 passed in 2.02s** |
 | Demo Runner (50k + Infeasible) | `docker exec roamora-backend python -m backend.planner.demo --scenario ...` | **PASS** |
 | Frontend TypeScript Check | `cd frontend && npx tsc --noEmit` | **PASS** (0 errors) |
 | Docker Stack Health | `docker compose ps` | **PASS** (`roamora-backend` & `roamora-frontend` healthy) |

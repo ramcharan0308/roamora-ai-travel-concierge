@@ -134,17 +134,25 @@ def score_candidate(
     price = candidate.estimated_price_inr
     if price is not None:
         if variant == TripVariant.BUDGET:
-            score += max(0.0, 20.0 - (price / 500.0))
+            score += max(0.0, 25.0 - (price / 400.0))
         elif variant == TripVariant.COMFORT:
             if candidate.category == CandidateCategory.ACCOMMODATION:
-                score += min(25.0, price / 350.0)
+                score += min(35.0, price / 220.0)
+                if candidate.stay_type in ("resort", "houseboat"):
+                    score += 15.0
             elif candidate.category in (CandidateCategory.INTERCITY_TRANSPORT, CandidateCategory.LOCAL_TRANSPORT):
                 if candidate.transport_mode in ("private_suv", "private_cab"):
-                    score += 20.0
+                    score += 30.0
+                elif candidate.transport_mode in ("public_bus", "train"):
+                    score -= 15.0
             else:
-                score += min(12.0, price / 200.0)
+                score += min(15.0, price / 180.0)
         else:
-            # BALANCED: sweet spot
+            # BALANCED: mid-range value & convenience
+            if candidate.category == CandidateCategory.ACCOMMODATION and candidate.stay_type in ("mid_range", "family_hotel"):
+                score += 10.0
+            if candidate.category == CandidateCategory.INTERCITY_TRANSPORT and candidate.transport_mode == "private_cab":
+                score += 10.0
             score += max(0.0, 12.0 - abs(price - 3000) / 1000.0)
 
     return round(score, 4)

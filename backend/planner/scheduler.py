@@ -48,6 +48,9 @@ def build_schedule(
 
     for day_idx in range(1, duration + 1):
         dest = destination_seq[day_idx - 1]
+        prev_dest = destination_seq[day_idx - 2] if day_idx > 1 else dest
+        transfer = intercity_by_day.get(day_idx)
+        is_transfer_day = transfer is not None
         items: List[ScheduledItem] = []
         day_costs: List[CostItem] = []
 
@@ -60,7 +63,7 @@ def build_schedule(
         lunch = meals[1] if len(meals) > 1 else (meals[0] if meals else None)
         dinner = meals[2] if len(meals) > 2 else (meals[-1] if meals else None)
 
-        # 08:00 - 09:00 Breakfast
+        # 08:00 - 09:00 Breakfast in departure city (prev_dest on transfer days, dest otherwise)
         if breakfast:
             c_cost = calculate_item_cost(breakfast, req)
             day_costs.append(c_cost)
@@ -70,20 +73,21 @@ def build_schedule(
                     candidate_id=breakfast.candidate_id,
                     category=breakfast.category,
                     title=breakfast.name,
-                    destination=dest,
+                    destination=prev_dest if is_transfer_day else dest,
                     start_time="08:00",
                     end_time="09:00",
                     lat=breakfast.lat,
                     lon=breakfast.lon,
                     cost_item=c_cost,
-                    explanation="Morning meal near stay.",
+                    explanation=f"Morning meal in {prev_dest if is_transfer_day else dest} prior to departure."
+                    if is_transfer_day
+                    else "Morning meal near stay.",
                 )
             )
 
         cursor_min = 9 * 60 + 15  # 09:15
 
         # Intercity transfer if moving between destinations
-        transfer = intercity_by_day.get(day_idx)
         if transfer:
             dur = min(285, transfer.estimated_duration_min or 180)
             t_cost = calculate_item_cost(transfer, req)
@@ -107,9 +111,10 @@ def build_schedule(
             )
             cursor_min += dur + 15
 
-        # Local transport for sightseeing days
+        # Local transport for intra-city movement (included on all days needing local transfers)
         local_tr = local_trans_by_day.get(day_idx)
-        if local_tr and not transfer:
+        if local_tr:
+            l_start_min = cursor_min if is_transfer_day else 9 * 60
             l_cost = calculate_item_cost(local_tr, req)
             day_costs.append(l_cost)
             items.append(
@@ -119,14 +124,16 @@ def build_schedule(
                     category=local_tr.category,
                     title=local_tr.name,
                     destination=dest,
-                    start_time="09:00",
-                    end_time="09:15",
+                    start_time=_fmt_time(l_start_min),
+                    end_time=_fmt_time(l_start_min + 10),
                     lat=local_tr.lat,
                     lon=local_tr.lon,
                     cost_item=l_cost,
-                    explanation="Daily local transport allocation.",
+                    explanation=f"Local transport coverage in {dest}.",
                 )
             )
+            if is_transfer_day:
+                cursor_min = l_start_min + 15
 
         # Order activities via nearest-neighbor heuristic
         day_acts = nearest_neighbor_order(anchor_lat, anchor_lon, activities_by_day.get(day_idx, []))
