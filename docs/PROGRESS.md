@@ -37,5 +37,14 @@
 
 ---
 
+### Phase 3 — Deterministic Budget & Feasibility Engine *(Complete)*
+- Merged Phase 2 (`feat/structured-travel-data`) into `main` (`80b17eb`) and created `feat/budget-feasibility-engine`.
+- Implemented pure-Python deterministic engine in `backend/planner/` (`pricing.py`, `budget.py`, `geography.py`, `ranking.py`, `feasibility.py`, `scheduler.py`, `solver.py`, `variants.py`, `demo.py`).
+- Added HTTP `403` circuit-breaker + Haversine geographic fallback in `backend/tools/costs.py` and `backend/tools/routing.py`.
+- Verified `family_kerala_50k` (`₹46,805` balanced total, `₹3,195` remaining), `infeasible_budget` (`BUDGET_INFEASIBLE`), and all 43 `pytest` tests (`43 passed in 1.70s`).
+- Created `docs/BUDGET_ENGINE.md`, `docs/FEASIBILITY_ENGINE.md`, `docs/PHASE_3_REPORT.md`, and `docs/demo_kerala_50k.json`.
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 3 — Deterministic Budget & Feasibility Engine** (`backend/engines/budget.py`, `backend/engines/feasibility.py`, Haversine fallback).
+- **Phase 4 — MCP Tools and Protocol Integration** (Extend `FastMCP("Roamora")` with typed travel tools, genuine MCP client in `backend/mcp_client.py`, and protocol integration tests).
