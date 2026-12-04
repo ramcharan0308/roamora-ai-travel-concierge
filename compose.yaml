@@ -1,6 +1,29 @@
 name: roamora-ai-travel-concierge
 
 services:
+  mcp:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: roamora-mcp
+    command: ["python", "-m", "backend.mcp_server"]
+    expose:
+      - "8001"
+    env_file:
+      - path: ./backend/.env.mcp
+        required: false
+    environment:
+      - MCP_HOST=0.0.0.0
+      - MCP_PORT=8001
+      - TRAVEL_DATA_MODE=${TRAVEL_DATA_MODE:-auto}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
   backend:
     build:
       context: ./backend
@@ -13,6 +36,13 @@ services:
         required: false
     environment:
       - PORT=8000
+      - MCP_SERVER_URL=http://mcp:8001/mcp
+      - MCP_TOOL_TIMEOUT_SECONDS=15
+      - MCP_MAX_CONCURRENT_CALLS=5
+      - TRAVEL_DATA_MODE=${TRAVEL_DATA_MODE:-auto}
+    depends_on:
+      mcp:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 15s

@@ -62,6 +62,7 @@ docker compose down
 | **Backend API (FastAPI)** | `http://localhost:8000` | Exposed locally for direct testing |
 | **Backend OpenAPI Docs** | `http://localhost:8000/docs` | Swagger UI |
 | **Backend Health Check** | `http://localhost:8000/health` | Returns `{"status": "healthy"}` |
+| **MCP Server (Streamable HTTP)** | `http://mcp:8001/mcp` *(internal only)* | Private Docker network (`roamora-mcp`), not exposed to host |
 
 ---
 

@@ -46,5 +46,15 @@
 
 ---
 
+### Phase 4 — MCP Tools and Protocol Integration *(Complete)*
+- Completed Phase 3 corrective checkpoint (`816e5bb`: chronological location continuity, local transport completeness, integer bps contingency, defensible infeasibility bounds) and merged into `main` (`36a50b8`).
+- Implemented independent `roamora-mcp` Streamable HTTP service (`backend/mcp_server/`) with 10 typed travel/validation tools + `estimate_route_matrix` and `TRAVEL_DATA_MODE=auto|live|fixture`.
+- Implemented `RoamoraMCPClient` (`backend/mcp_client.py`) and wired `backend/graph.py` retrieval nodes across the MCP protocol boundary.
+- Updated `compose.yaml` with `roamora-mcp`, `roamora-backend`, and `roamora-frontend` (all healthy).
+- Verified 48/48 `pytest` tests (`48 passed in 2.86s`), `backend.mcp_demo`, Playwright E2E regression, and MCP restart recovery.
+- Created `docs/MCP_ARCHITECTURE.md`, `docs/MCP_TOOLS.md`, `docs/PHASE_4_REPORT.md`, and `docs/demo_mcp_trace.json`.
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 4 — MCP Tools and Protocol Integration** (Extend `FastMCP("Roamora")` with typed travel tools, genuine MCP client in `backend/mcp_client.py`, and protocol integration tests).
+- **Phase 5 — LangChain Providers and Conversational LangGraph Planner** (Groq + Gemini provider abstraction, 11-node conditional conversational graph, repair loop, and variant narration).

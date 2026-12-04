@@ -11,7 +11,7 @@
 | **R07** | Budget, balanced & comfort feasible variants | Phase 3 ✅, 5, 8 | `planner/variants.py`, `variants/select` API | `pytest` + UI variant switch |
 | **R08** | Deterministic feasibility & Haversine fallback | Phase 3 ✅ | `planner/{feasibility,geography}.py`, `tools/costs.py` | `pytest` valid/invalid cases |
 | **R09** | Structured Pydantic & synchronized TS contracts | Phase 2 ✅ | `backend/schemas/*`, `frontend/types/roamora.ts` | `pytest` + `tsc --noEmit` |
-| **R10** | Genuine LangGraph-to-MCP tool invocation | Phase 4 | `backend/server.py`, `backend/mcp_client.py` | MCP protocol integration tests |
+| **R10** | Genuine LangGraph-to-MCP tool invocation | Phase 4 ✅ | `backend/mcp_server/*`, `backend/mcp_client.py`, `graph.py` | MCP protocol integration tests |
 | **R11** | Multi-provider LLM (Gemini + Groq + fallbacks) | Phase 5 | `backend/llm_factory.py` | Unit + live provider test |
 | **R12** | Conversational edits & versioned itineraries | Phase 5, 6, 9 | `graph.py`, `itineraries` table, `POST .../messages` | 2-edit E2E test |
 | **R13** | SSE streaming via Next.js proxy | Phase 6, 8 | `server.py` SSE, `frontend/app/api/[...path]/route.ts` | Stream integration test |
