@@ -3,48 +3,50 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  /* Contemporary Travel Editorial Palette (HSL channels for Tailwind compatibility) */
+  --background: 45 33% 95%;         /* Warm Ivory #F6F4EE */
+  --foreground: 168 24% 12%;        /* Charcoal #172522 */
+  --card: 0 0% 100%;                /* Elevated Paper #FFFFFF */
+  --card-foreground: 168 24% 12%;   /* Charcoal #172522 */
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 221.2 83.2% 53.3%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221.2 83.2% 53.3%;
-  --radius: 0.5rem;
-}
+  --popover-foreground: 168 24% 12%;
+  --primary: 168 44% 13%;           /* Deep Forest #122F29 */
+  --primary-foreground: 45 33% 95%; /* Warm Ivory #F6F4EE */
+  --secondary: 120 20% 89%;         /* Soft Sage #DCE8DC */
+  --secondary-foreground: 168 44% 13%;
+  --muted: 43 22% 90%;              /* Warm Linen #EAE6DC */
+  --muted-foreground: 162 10% 34%;  /* Muted Slate-Forest #4E5F5A (AA contrast >= 5.8:1) */
+  --accent: 18 53% 56%;             /* Terracotta #C97652 */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 168 18% 84%;
+  --input: 45 20% 97%;
+  --ring: 168 56% 20%;              /* Pine Green #164E43 */
+  --radius: 1rem;
 
-.dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 217.2 91.2% 59.8%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 224.3 76.3% 48%;
+  /* Named Roamora Semantic Tokens */
+  --roamora-forest: #122f29;
+  --roamora-pine: #164e43;
+  --roamora-ivory: #f6f4ee;
+  --roamora-surface: #ffffff;
+  --roamora-linen: #efece3;
+  --roamora-terracotta: #c97652;
+  --roamora-sage: #dce8dc;
+  --roamora-charcoal: #172522;
+  --roamora-muted: #4e5f5a;
+  --roamora-success: #164e43;
+  --roamora-warning: #b45309;
+  --roamora-error: #b91c1c;
+
+  /* Chart & Map Tokens */
+  --chart-stay: #122f29;
+  --chart-transport: #c97652;
+  --chart-activities: #164e43;
+  --chart-meals: #8ba88e;
+  --chart-contingency: #d8cfc0;
+  --map-route-primary: #164e43;
+  --map-route-secondary: #c97652;
 }
 
 @theme inline {
@@ -67,13 +69,43 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--roamora-ivory);
+  color: var(--roamora-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
