@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif">
+  <rect width="980" height="460" rx="16" fill="#F6F4EE"/>
+  <rect x="20" y="18" width="940" height="424" rx="12" fill="#FFFFFF" stroke="#DCE8DC" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="54" font-size="20" font-weight="700" fill="#122F29">Roamora B2B Integration Architecture</text>
+  <text x="44" y="76" font-size="12.5" fill="#164E43">Separating Conversational UX, Deterministic Solver Core, and Protocol-Isolated Supplier MCP Tools</text>
+  <rect x="705" y="34" width="232" height="28" rx="14" fill="#FDF2EE" stroke="#C97652" stroke-width="1.5"/>
+  <text x="821" y="52" font-size="11.5" font-weight="700" fill="#C97652" text-anchor="middle">PROPOSED FUTURE INTEGRATION</text>
+
+  <!-- Column 1: B2B Channels -->
+  <rect x="44" y="106" width="225" height="310" rx="12" fill="#F6F4EE" stroke="#DCE8DC" stroke-width="1.5"/>
+  <text x="156" y="132" font-size="13" font-weight="700" fill="#122F29" text-anchor="middle">1. B2B &amp; Consumer Channels</text>
+
+  <rect x="62" y="150" width="189" height="54" rx="8" fill="#FFFFFF" stroke="#164E43" stroke-width="1.5"/>
+  <text x="156" y="173" font-size="12" font-weight="700" fill="#122F29" text-anchor="middle">Travel Agency Copilot</text>
+  <text x="156" y="190" font-size="10.5" fill="#164E43" text-anchor="middle">Verified UI + A4 /print PDF</text>
+
+  <rect x="62" y="218" width="189" height="54" rx="8" fill="#FFFFFF" stroke="#C97652" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="156" y="241" font-size="12" font-weight="700" fill="#122F29" text-anchor="middle">White-Label OTA / Hotel</text>
+  <text x="156" y="258" font-size="10.5" fill="#C97652" text-anchor="middle">Proposed Embeddable Widget</text>
+
+  <rect x="62" y="286" width="189" height="54" rx="8" fill="#FFFFFF" stroke="#C97652" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="156" y="309" font-size="12" font-weight="700" fill="#122F29" text-anchor="middle">Partner Planning API</text>
+  <text x="156" y="326" font-size="10.5" fill="#C97652" text-anchor="middle">Proposed Multi-Tenant REST/SSE</text>
+
+  <rect x="62" y="354" width="189" height="44" rx="8" fill="#DCE8DC"/>
+  <text x="156" y="380" font-size="11" font-weight="700" fill="#122F29" text-anchor="middle">Same-Origin SSE + HMAC Auth</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="269" y1="260" x2="318" y2="260" stroke="#164E43" stroke-width="2.5"/>
+  <polygon points="318,254 330,260 318,266" fill="#164E43"/>
+
+  <!-- Column 2: Verified Core Engine -->
+  <rect x="332" y="106" width="305" height="310" rx="12" fill="#122F29"/>
+  <text x="484" y="132" font-size="13" font-weight="700" fill="#F6F4EE" text-anchor="middle">2. Roamora Deterministic Core (Verified)</text>
+
+  <rect x="352" y="150" width="265" height="60" rx="8" fill="#164E43"/>
+  <text x="484" y="174" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">11-Node Conditional LangGraph</text>
+  <text x="484" y="193" font-size="10.5" fill="#DCE8DC" text-anchor="middle">Groq / Gemini ProviderController + Edit Scoping</text>
+
+  <rect x="352" y="224" width="265" height="66" rx="8" fill="#164E43"/>
+  <text x="484" y="248" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Deterministic Budget &amp; Feasibility</text>
+  <text x="484" y="266" font-size="10.5" fill="#DCE8DC" text-anchor="middle">Integer INR Cap · Haversine · Weather Indoor Rules</text>
+  <text x="484" y="280" font-size="10.5" fill="#DCE8DC" text-anchor="middle">Budget / Balanced / Comfort Variants</text>
+
+  <rect x="352" y="304" width="265" height="46" rx="8" fill="#1C3D36" stroke="#DCE8DC" stroke-width="1"/>
+  <text x="484" y="324" font-size="11.5" font-weight="700" fill="#F6F4EE" text-anchor="middle">PostgreSQL + Alembic + Lease Lock</text>
+  <text x="484" y="340" font-size="10" fill="#DCE8DC" text-anchor="middle">TURN_LEASE_SECONDS=120 · Context Summary</text>
+
+  <rect x="352" y="362" width="265" height="36" rx="8" fill="#C97652"/>
+  <text x="484" y="384" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Credential-Isolated FastMCP Client Boundary</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="637" y1="260" x2="686" y2="260" stroke="#164E43" stroke-width="2.5"/>
+  <polygon points="686,254 698,260 686,266" fill="#164E43"/>
+
+  <!-- Column 3: MCP Tools & Suppliers -->
+  <rect x="700" y="106" width="236" height="310" rx="12" fill="#F6F4EE" stroke="#DCE8DC" stroke-width="1.5"/>
+  <text x="818" y="132" font-size="13" font-weight="700" fill="#122F29" text-anchor="middle">3. MCP Tools &amp; Supply</text>
+
+  <rect x="718" y="150" width="200" height="62" rx="8" fill="#FFFFFF" stroke="#164E43" stroke-width="1.5"/>
+  <text x="818" y="173" font-size="12" font-weight="700" fill="#122F29" text-anchor="middle">roamora-mcp (Verified)</text>
+  <text x="818" y="190" font-size="10.5" fill="#164E43" text-anchor="middle">11 Typed Tools · 93 Kerala Items</text>
+  <text x="818" y="204" font-size="10" fill="#164E43" text-anchor="middle">Open-Meteo · Geoapify · Routes</text>
+
+  <rect x="718" y="226" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#C97652" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="818" y="249" font-size="12" font-weight="700" fill="#122F29" text-anchor="middle">DMC / Hotel PMS Adapter</text>
+  <text x="818" y="266" font-size="10.5" fill="#C97652" text-anchor="middle">Proposed Private Net-Rate Feed</text>
+
+  <rect x="718" y="298" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#C97652" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="818" y="321" font-size="12" font-weight="700" fill="#122F29" text-anchor="middle">Live OTA / GDS Checkout</text>
+  <text x="818" y="338" font-size="10.5" fill="#C97652" text-anchor="middle">Proposed Booking &amp; Policy Rules</text>
+
+  <rect x="718" y="368" width="200" height="32" rx="8" fill="#DCE8DC"/>
+  <text x="818" y="388" font-size="10.5" font-weight="700" fill="#122F29" text-anchor="middle">Zero LLM Key Exposure to Supply</text>
+</svg>

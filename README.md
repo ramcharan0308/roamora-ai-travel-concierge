@@ -358,6 +358,16 @@ The Next.js frontend:
 
 ---
 
+## 📊 Business Value & Market Research
+
+Roamora is designed both as a consumer AI travel concierge and as a **B2B-first Agent Copilot & MCP-grounded Planning API** for travel agencies, DMCs, regional OTAs, and hospitality brands:
+
+- **Consolidated Business Assessment:** [`docs/ROAMORA_BUSINESS_ASSESSMENT.md`](./docs/ROAMORA_BUSINESS_ASSESSMENT.md)
+- **Executive Summary:** [`docs/EXECUTIVE_SUMMARY.md`](./docs/EXECUTIVE_SUMMARY.md)
+- **Research Suite (`docs/research/`):** [`MARKET_RESEARCH.md`](./docs/research/MARKET_RESEARCH.md) · [`COMPETITOR_ANALYSIS.md`](./docs/research/COMPETITOR_ANALYSIS.md) · [`BUSINESS_BENEFITS.md`](./docs/research/BUSINESS_BENEFITS.md) · [`BUSINESS_MODEL.md`](./docs/research/BUSINESS_MODEL.md) · [`PRODUCT_ROADMAP.md`](./docs/research/PRODUCT_ROADMAP.md) · [`PROTOTYPE_CASE_STUDY.md`](./docs/research/PROTOTYPE_CASE_STUDY.md) · [`SOURCE_REGISTER.md`](./docs/research/SOURCE_REGISTER.md)
+
+---
+
 ## 🔮 Future Enhancements
 
 - [ ] **Hotel Search** - Integrate Amadeus or Google Hotels API
