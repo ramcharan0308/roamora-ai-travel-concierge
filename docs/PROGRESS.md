@@ -84,5 +84,14 @@
 
 ---
 
+### Phase 8 — Complete Conversational AI Workspace & Interactive Travel Dashboard *(Complete)*
+- Merged Phase 7 into `main` (`9bee7ca`) and created branch `feat/conversational-travel-workspace`.
+- Upgraded `/chat` new-trip hub and `frontend/lib/chatApi.ts` SSE parser (`parseSSEBlock`, partial-chunk decoding, `ApiHttpError`, ambiguous stream recovery) + pure `frontend/lib/workspaceHelpers.ts`.
+- Implemented complete 3-panel desktop & responsive mobile workspace on `/chat/[sessionId]` (`WorkspaceHeader`, collapsible `SessionSidebar`, keyboard/mouse-resizable `ConversationPanel`, `PlanningProgress`, `TravelDashboardPanel` with Overview, Itinerary, Stays, Transport, SVG Budget Donut, Variants, Leaflet Map, and `HistoryDialog`).
+- Verified 6/6 frontend unit tests (`node --test`), `tsc --noEmit`, ESLint (0 errors on Phase 8 files), 68/68 backend `pytest` tests, 3 healthy Docker services, and complete 6-turn Playwright E2E Kerala demonstration (`₹48,921` → `₹47,196` → `₹49,243`, variant persistence, session isolation, desktop & 390px mobile screenshots).
+- Created `docs/WORKSPACE_ARCHITECTURE.md` and `docs/PHASE_8_REPORT.md`.
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 8 — Complete Conversational AI Workspace and Interactive Travel Dashboard** (Full 3-panel workspace on `/chat/[sessionId]`, persistent session sidebar, variant switcher, interactive budget donut, day-by-day timeline, and redesigned Leaflet route map).
+- **Phase 9 — Advanced Features, User Experience Refinements and Product Polish** (Enhanced trip comparisons, export/share polish, UX refinements, and live-provider E2E polish).
