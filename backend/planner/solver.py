@@ -21,7 +21,22 @@ from .ranking import rank_candidates
 from .scheduler import build_schedule
 
 SUPPORTED_DESTINATIONS = {"kerala", "kochi", "fort kochi", "ernakulam", "munnar", "alleppey", "alappuzha"}
-MAX_REPAIR_ITERATIONS = 16
+MAX_REPAIR_ITERATIONS = 48
+
+
+def _build_reduced_sequences(dest_seq: List[str]) -> List[List[str]]:
+    """Build generalizable fewer-hub destination sequences when multi-hub budgets are tight."""
+    unique = list(dict.fromkeys(dest_seq))
+    duration = len(dest_seq)
+    variants: List[List[str]] = [dest_seq]
+    if len(unique) >= 3 and duration >= 3:
+        # 2-hub loop: origin -> primary second hub -> origin
+        two_hub = [unique[0]] + [unique[1]] * max(1, duration - 2) + [unique[0]]
+        variants.append(two_hub[:duration])
+    if len(unique) >= 2:
+        # 1-hub base stay: zero intercity transfer costs
+        variants.append([unique[0]] * duration)
+    return variants
 
 
 def _pick_intercity_candidates(
@@ -42,6 +57,7 @@ def solve_itinerary(
     version: int = 1,
     session_id: Optional[str] = None,
     catalog_override: Optional[List[TravelCandidate]] = None,
+    dest_seq_override: Optional[List[str]] = None,
 ) -> Tuple[Optional[Itinerary], Optional[StructuredPlanningFailure]]:
     """
     Deterministic, bounded solver that builds, costs, validates, and repairs
@@ -88,7 +104,7 @@ def solve_itinerary(
     policy = get_pacing_policy(req)
 
     duration = req.duration_days or 5
-    dest_seq = plan_destination_sequence(duration, req.destination, req.departure_city)
+    dest_seq = dest_seq_override or plan_destination_sequence(duration, req.destination, req.departure_city)
 
     # Group ranked candidates by destination & category
     stays_pool: Dict[str, List[TravelCandidate]] = {}
@@ -268,6 +284,17 @@ def solve_itinerary(
                 if savings > 0:
                     moves.append((savings, lambda di=d_idx, o=best_cheaper: intercity_by_day.__setitem__(di, o)))
 
+        # Move B2: Downgrade local transport
+        for d_idx, cur_ltr in local_trans_by_day.items():
+            d = dest_seq[d_idx - 1]
+            cur_cost = calculate_item_cost(cur_ltr, req).subtotal_inr or 0
+            cheaper = [o for o in local_tr_pool.get(d, []) if (calculate_item_cost(o, req).subtotal_inr or 0) < cur_cost]
+            if cheaper:
+                cheapest_ltr = min(cheaper, key=lambda o: calculate_item_cost(o, req).subtotal_inr or 0)
+                savings = cur_cost - (calculate_item_cost(cheapest_ltr, req).subtotal_inr or 0)
+                if savings > 0:
+                    moves.append((savings, lambda di=d_idx, o=cheapest_ltr: local_trans_by_day.__setitem__(di, o)))
+
         # Move C: Swap paid non-must-visit activity for cheaper/free alternative in same destination
         for d_idx, acts in activities_by_day.items():
             d = dest_seq[d_idx - 1]
@@ -358,6 +385,23 @@ def solve_itinerary(
 
     budget = req.budget_inr or 0
     lowest_found = best_itin.total_estimated_inr
+
+    # Before declaring infeasibility, try fewer-hub sequences to eliminate intercity transfer overhead
+    if dest_seq_override is None and lowest_found > budget:
+        for alt_seq in _build_reduced_sequences(dest_seq)[1:]:
+            alt_itin, _ = solve_itinerary(
+                req,
+                variant=variant,
+                weather_by_dest=weather_by_dest,
+                contingency_pct=contingency_pct,
+                version=version,
+                session_id=session_id,
+                catalog_override=catalog,
+                dest_seq_override=alt_seq,
+            )
+            if alt_itin is not None:
+                return alt_itin, None
+
     if lb_total > budget:
         reason_code = "PROVEN_BUDGET_INFEASIBLE"
         shortfall = lb_total - budget

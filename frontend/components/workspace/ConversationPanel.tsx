@@ -216,38 +216,51 @@ export function ConversationPanel({
 
         {failure && (
           <div
-            role="alert"
-            className="rounded-2xl border border-[#B91C1C]/25 bg-[#FEF2F2] p-4 text-xs text-[#7F1D1D]"
+            role="status"
+            className="rounded-2xl border border-[#C97652]/35 bg-[#FDF2EE] p-4 text-xs text-[#6B2D16]"
           >
-            <div className="flex items-center gap-2 font-semibold text-[#991B1B]">
-              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-2 font-semibold text-[#9A3412]">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[#C97652]" aria-hidden="true" />
               <span>{failure.summary}</span>
             </div>
             {failure.violations && failure.violations.length > 0 && (
-              <ul className="mt-2 list-disc pl-4 space-y-0.5">
+              <ul className="mt-2 list-disc pl-4 space-y-0.5 text-[#7C2D12]">
                 {failure.violations.map((v) => (
                   <li key={v}>{v}</li>
                 ))}
               </ul>
             )}
-            {failure.alternatives && failure.alternatives.length > 0 && (
-              <div className="mt-3 space-y-1.5">
-                <p className="font-semibold text-[#7F1D1D]">Supported alternatives:</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {failure.alternatives.map((alt) => (
+            <div className="mt-3 space-y-1.5">
+              <p className="font-semibold text-[#9A3412]">Try an adjusted option:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {failure.alternatives?.map((alt) => {
+                  const prompt = alt.suggested_budget_inr
+                    ? `Increase the budget to ₹${alt.suggested_budget_inr}.`
+                    : alt.suggested_duration_days
+                      ? `Reduce the trip duration to ${alt.suggested_duration_days} days.`
+                      : alt.title;
+                  return (
                     <button
                       key={alt.title}
                       type="button"
                       disabled={streaming}
-                      onClick={() => onSendMessage(alt.description)}
-                      className="rounded-full border border-[#B91C1C]/25 bg-white px-3 py-1 text-[11px] font-medium text-[#7F1D1D] hover:bg-[#FEE2E2] cursor-pointer"
+                      onClick={() => onSendMessage(prompt)}
+                      className="rounded-full border border-[#C97652]/35 bg-white px-3 py-1 text-[11px] font-medium text-[#9A3412] hover:bg-[#FDE8E0] cursor-pointer"
                     >
                       {alt.title}
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
+                <button
+                  type="button"
+                  disabled={streaming}
+                  onClick={() => onSendMessage("Use budget accommodation and public transport to fit my budget.")}
+                  className="rounded-full border border-[#164E43]/30 bg-white px-3 py-1 text-[11px] font-medium text-[#164E43] hover:bg-[#DCE8DC]/50 cursor-pointer"
+                >
+                  Try budget stays &amp; transport
+                </button>
               </div>
-            )}
+            </div>
           </div>
         )}
 

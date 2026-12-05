@@ -93,6 +93,7 @@ class WeatherDailyDay(BaseModel):
 class WeatherData(BaseModel):
     available: bool = False
     source: str = "open-meteo"
+    data_status: str = Field(default="unavailable", description="live | cached | unavailable")
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     timezone: Optional[str] = None

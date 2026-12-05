@@ -3,9 +3,13 @@ from __future__ import annotations
 import asyncio
 from datetime import timedelta, timezone
 import json
+import logging
 import os
+import time
 from typing import Any, AsyncGenerator, Dict, List, Optional
 import uuid
+
+logger = logging.getLogger("roamora.sse")
 
 from fastapi import HTTPException
 from sqlalchemy import delete, func, or_, select, update
@@ -296,6 +300,8 @@ async def stream_chat_turn(
                 current_itin = Itinerary(**itin_row.itinerary_json)
 
     # 2. Prepare bounded context & summarize older messages if needed (outside DB lock)
+    turn_t0 = time.perf_counter()
+    terminal_event = "unknown"
     try:
         yield _format_sse(SSEEventType.STATUS, {"step": "context", "message": "Understanding your trip context..."})
         ctx = await prepare_context_and_summarize(
@@ -495,9 +501,18 @@ async def stream_chat_turn(
                 "edit_summary": result.edit_summary.model_dump(mode="json") if result.edit_summary else None,
             },
         )
+        terminal_event = "failure" if result.failure else ("itinerary" if result.validated_itinerary else "done")
     except Exception as e:
+        terminal_event = f"error:{type(e).__name__}"
         yield _format_sse(SSEEventType.ERROR, {"code": "TURN_FAILED", "message": f"Planning turn failed ({type(e).__name__})."})
     finally:
+        logger.info(
+            "sse_turn_end session_id=%s request_id=%s duration_ms=%.1f terminal=%s",
+            session_id,
+            client_request_id,
+            (time.perf_counter() - turn_t0) * 1000,
+            terminal_event,
+        )
         # Release turn lock ONLY if our reservation_token still owns it (fencing)
         async with factory() as db_cleanup:
             await db_cleanup.execute(

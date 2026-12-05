@@ -225,12 +225,15 @@ export default function ChatSessionWorkspacePage() {
               if (activeSessionRef.current !== targetSessionId) return;
               if (payload.failure) {
                 setFailure(payload.failure);
+                setProgressSteps((prev) =>
+                  prev.map((s) => (s.status === "active" ? { ...s, status: "completed" } : s))
+                );
               } else {
                 setSendError(payload.message || "Planning encountered an error.");
+                setProgressSteps((prev) =>
+                  prev.map((s) => (s.status === "active" ? { ...s, status: "failed" } : s))
+                );
               }
-              setProgressSteps((prev) =>
-                prev.map((s) => (s.status === "active" ? { ...s, status: "failed" } : s))
-              );
             },
             onDone: async (payload) => {
               if (activeSessionRef.current !== targetSessionId) return;
@@ -268,14 +271,36 @@ export default function ChatSessionWorkspacePage() {
         }
       } catch (err) {
         if (!controller.signal.aborted && activeSessionRef.current === targetSessionId) {
-          setSendError(
-            err instanceof Error
-              ? err.message
-              : "Unable to complete your request. Please try again."
-          );
-          setProgressSteps((prev) =>
-            prev.map((s) => (s.status === "active" ? { ...s, status: "failed" } : s))
-          );
+          // Attempt state recovery in case the backend persisted the turn before stream drop
+          let recovered = false;
+          try {
+            const refreshed = await getSession(targetSessionId);
+            const lastMsg = refreshed.messages[refreshed.messages.length - 1];
+            if (activeSessionRef.current === targetSessionId && lastMsg?.role === "assistant") {
+              setSession(refreshed);
+              setMessages(refreshed.messages);
+              setItinerary(refreshed.selected_itinerary);
+              setMemory(refreshed.memory);
+              setVariants(refreshed.variants ?? {});
+              setSelectedVariant(refreshed.selected_variant);
+              setProgressSteps((prev) =>
+                prev.map((s) => (s.status === "active" ? { ...s, status: "completed" } : s))
+              );
+              recovered = true;
+            }
+          } catch {
+            // Ignore recovery fetch error and show retryable message below
+          }
+          if (!recovered) {
+            setSendError(
+              err instanceof Error
+                ? `${err.message}. Click Retry to resume safely without duplicating your message.`
+                : "Stream interrupted before completion. Click Retry to resume safely."
+            );
+            setProgressSteps((prev) =>
+              prev.map((s) => (s.status === "active" ? { ...s, status: "failed" } : s))
+            );
+          }
         }
       } finally {
         if (activeSessionRef.current === targetSessionId) {

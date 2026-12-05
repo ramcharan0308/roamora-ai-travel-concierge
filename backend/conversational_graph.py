@@ -418,6 +418,18 @@ async def gather_candidates_node(state: ConvState) -> Dict[str, Any]:
     dest_seq = plan_destination_sequence(req.duration_days or 5, req.destination, req.departure_city)
     unique_dests = list(dict.fromkeys(dest_seq))
 
+    existing_cands = list(state.get("retrieved_candidates") or [])
+    existing_weather = dict(state.get("weather_by_dest") or {})
+    if existing_cands and all(d in existing_weather for d in unique_dests):
+        return {
+            "retrieved_candidates": existing_cands,
+            "weather_by_dest": existing_weather,
+            "mcp_trace": trace,
+            "mcp_degraded": bool(state.get("mcp_degraded", False)),
+            "degraded_reason": reason,
+            "progress_events": _add_progress(state, "gather_candidates", f"Reused {len(existing_cands)} cached session candidates", t0),
+        }
+
     try:
         travelers_count = (req.adults or 2) + req.children
         dest_tasks = [
@@ -807,6 +819,18 @@ async def fallback_plan_node(state: ConvState) -> Dict[str, Any]:
         version=(current_itin.version + 1) if current_itin else 1,
         catalog_override=ranked,
     )
+    if itin is None and variant != TripVariant.BUDGET:
+        budget_ranked = rank_candidates(ranked, req, TripVariant.BUDGET)
+        budget_itin, _ = solve_itinerary(
+            req,
+            variant=TripVariant.BUDGET,
+            weather_by_dest=weather_by_dest,
+            version=(current_itin.version + 1) if current_itin else 1,
+            catalog_override=budget_ranked,
+        )
+        if budget_itin is not None:
+            itin = budget_itin
+            failure = None
     return {
         "validated_itinerary": itin,
         "failure": failure,
