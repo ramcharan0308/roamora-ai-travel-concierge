@@ -170,7 +170,7 @@ Use `backend/.env.example` and `backend/.env.mcp.example` as templates. **Never 
 ## Testing & Verification
 
 ```bash
-# Backend unit & integration tests (79 tests)
+# Backend unit & integration tests (91 tests)
 docker exec roamora-backend pytest -p no:cacheprovider -v backend/tests
 
 # Frontend unit tests, typecheck, lint & production build
