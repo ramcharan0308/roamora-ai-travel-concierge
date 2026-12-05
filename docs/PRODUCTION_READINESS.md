@@ -2,7 +2,7 @@
 
 | Category | Requirement | Status | Evidence |
 |---|---|---|---|
-| **Correctness & Solver** | Deterministic budget & travel-duration repair (`Move E` for Day `N` travel duration overflow) | Verified | `75/75` backend `pytest` passing |
+| **Correctness & Solver** | Deterministic budget & travel-duration repair (`Move E`), 48-step repair + local transport downgrade + fewer-hub fallback | Verified | `91/91` backend `pytest` passing; live 4-adult ₹40k solved at `₹39,606` |
 | **Database & Persistence** | Alembic `0001` + `0002` migrations, SQLite volume persistence across `--force-recreate`, PostgreSQL runtime compatibility | Verified | `POSTGRESQL_RUNTIME_VERIFIED`; `RECREATE_PERSIST_OK` (`msgs=2, variant=budget, days=5`) |
 | **Concurrency & Locking** | Atomic lease reservation (`TURN_LEASE_SECONDS=120`), fencing tokens, `409 SESSION_BUSY`, `REQUEST_ID_CONFLICT` | Verified | `test_stale_lock_recovery_and_request_id_conflict`, `test_concurrent_same_session_contention_and_incremental_sse` |
 | **Streaming & Responsiveness** | Incremental LangGraph `astream` SSE status events (`~27–37 ms` time-to-first-status) | Verified | `docs/PERFORMANCE_REPORT.md` |

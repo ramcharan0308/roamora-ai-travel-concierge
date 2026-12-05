@@ -5,7 +5,7 @@
 **Backend API URL (Render Free, proxy-protected):** https://roamora-backend.onrender.com (`GET /health` public; `/api/*` requires `X-Roamora-Proxy-Secret`)  
 **Database:** Neon Free PostgreSQL (TLS/SSL `require`, `pool_size=3`, `pool_pre_ping=True`)  
 **GitHub Repository:** https://github.com/ramcharan0308/roamora-ai-travel-concierge  
-**Deployed Commit Baseline:** `5684c69` (CI fix `test_phase12_release.py` queued in final release commit)
+**Deployed Commit Baseline:** `bb77238` (Phase 12.1 stabilization; tagged `v1.0.1`)
 
 ---
 
@@ -54,9 +54,20 @@ Executed end-to-end via Playwright (`PROD_E2E_ALL_PASSED`, **exit code 0**, `con
 
 ---
 
-## 4. Known Free-Tier Limitations
+## 4. Phase 12.1 Post-Release Stabilization Verification (`bb77238`)
+
+| Scenario / Check | Observed Production Result |
+|---|---|
+| **4 Adults, 5-Day Kerala under ₹40,000** | Solved feasibly via SSE (`itinerary` + `variants` + `done`): **₹39,606** (`<= ₹40,000`) |
+| **4 Adults, 5-Day Kerala under ₹12,000 (Infeasible)** | Clean SSE completion: `['status', ..., 'memory', 'error', 'token', 'done']`, `code = PROVEN_BUDGET_INFEASIBLE` (no connection drop) |
+| **6-Turn ₹50,000 Kerala E2E (`e2e_prod_live.py`)** | **Exit code 0** (`PROD_E2E_ALL_PASSED`): `v1` **₹48,921** → `v2` **₹47,196** → `v3` **₹46,506** (`Budget` **₹40,618**), `console_errors: []`, `failed_api_requests: []` |
+| **Open-Meteo HTTP 429 & Cache** | 30-min TTL cache, in-flight deduplication, `Retry-After` / cooldown (`data_status: live \| cached \| unavailable`), MCP candidate reuse |
 
 - **Render 15-Min Sleep:** Render Free Web Services spin down after 15 minutes of inactivity (~30–50s wake-up on next request, handled by `"Connecting to your travel concierge..."` + idempotent retry).
 - **Neon 5-Min Auto-Suspend:** Neon Free suspends compute after 5 minutes of inactivity (~1–2s wake-up; `pool_pre_ping=True` recovers cleanly).
 - **Single-Instance Limiter:** `SlidingWindowLimiter` is process-local (`1` Render instance / `1` uvicorn worker).
 - **Curated Demo Data:** Indicative INR pricing across 93 Kerala candidates (`Kochi–Munnar–Alleppey`), not live supplier booking inventory.
+
+---
+
+## 5. Known Free-Tier Limitations

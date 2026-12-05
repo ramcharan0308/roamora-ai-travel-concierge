@@ -31,3 +31,13 @@ See [docs/LIVE_VERIFICATION.md](./LIVE_VERIFICATION.md) for full timings, securi
 
 - CI run `47526390082` flagged `test_proxy_secret_middleware_blocks_direct_access` on a fresh runner because `TestClient(app)` was not entered as a `with` context manager (skipping `lifespan` migrations). Fixed in `backend/tests/test_phase12_release.py` using `tmp_path` + `with TestClient(app) as client:`.
 - Ready for Phase 13 (Final Technical Design PDF, Business Assessment PDF, Presentation & Demo Video) upon human approval.
+
+---
+
+## 4. Phase 12.1 Post-Release Stabilization (`v1.0.1`)
+
+- **Issue 1 — Open-Meteo HTTP 429 & Repeated MCP Calls:** Added 30-min TTL cache, in-flight request deduplication, `Retry-After` + cooldown handling, explicit `data_status` (`live | cached | unavailable`), and session candidate/weather reuse in `backend/tools/weather.py`, `backend/schemas/memory.py`, `frontend/types/roamora.ts`, and `backend/conversational_graph.py`.
+- **Issue 2 — SSE Interruption & Logging:** Added structured SSE turn logging (`session_id`, `request_id`, `duration_ms`, `terminal`) in `backend/services/chat_service.py` and automatic `getSession()` state recovery on mid-stream drops in `frontend/app/chat/[sessionId]/page.tsx`.
+- **Issue 3 — 4-Adult ₹40,000 Budget Optimization:** Increased `MAX_REPAIR_ITERATIONS` from `16` to `48`, added local transport downgrade (`Move B2`) and generalizable fewer-hub sequence fallback in `backend/planner/solver.py`, plus `BUDGET`-tier fallback in `conversational_graph.py`. Live 4-adult ₹40,000 Kerala request now solves feasibly at **₹39,606**.
+- **Issue 4 — Infeasibility UX:** Treated `StructuredPlanningFailure` as a completed turn in `page.tsx` and fixed `ConversationPanel.tsx` alternative buttons to send actionable budget/duration/tier prompts.
+- **Verification:** **91/91** backend `pytest` tests (`10` new stabilization tests in `backend/tests/test_phase12_1_stabilization.py`), **7/7** frontend unit tests, GitHub Actions CI `47537422682` green, live `₹39,606` (4-adult ₹40k) & `PROVEN_BUDGET_INFEASIBLE` (₹12k) SSE verified, and live 6-turn ₹50k E2E passed (`PROD_E2E_ALL_PASSED`).
