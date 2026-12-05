@@ -123,13 +123,13 @@
 ---
 
 ## Next Phase (Ready for Manual Submission)
-- **Human Review & Manual Submission:** Review `submission/Roamora_Bandhan_Tech_Assessment.zip`, record optional personal demo walkthrough using `submission/Demo_Script.md`, and send `submission/Submission_Email.md`.
+- **Human Review & Manual Submission:** Review `submission/Roamora_Bandhan_Tech_Assessment.zip` and send `submission/Submission_Email.md` manually.
 
 ---
 
 ### Phase 13 — Final Technical Documentation, Business Assessment, Presentation & Submission Package *(Complete)*
-- Generated 10 vector SVG technical diagrams (`submission/assets/`), 3 A4 PDFs (`Roamora_Technical_Design_Document.pdf`, `Roamora_Market_Research_and_Business_Assessment.pdf`, `Roamora_Executive_Summary.pdf`), 15-slide editable `Roamora_Presentation.pptx` + `Roamora_Presentation.pdf`, `Demo_Script.md`, `Interview_Preparation.md`, `Submission_Email.md` (draft), `Submission_Checklist.md`, `SUBMISSION_README.md`, and `Roamora_Bandhan_Tech_Assessment.zip`.
-- Documented `v1.0.1` release baseline (`91` backend + `7` frontend = `98` passing tests, CI run `47538097676` green, live ₹50k & 4-adult ₹40k/₹12k case studies).
+- Generated 10 vector SVG technical diagrams (`submission/assets/`), 3 A4 PDFs (`Roamora_Technical_Design_Document.pdf` 9p, `Roamora_Market_Research_and_Business_Assessment.pdf` 5p, `Roamora_Executive_Summary.pdf` 1p), 15-slide editable `Roamora_Presentation.pptx` + 15-page `Roamora_Presentation.pdf`, `Interview_Preparation.md`, `Submission_Email.md` (draft), `Submission_Checklist.md`, `SUBMISSION_README.md`, and `Roamora_Bandhan_Tech_Assessment.zip`.
+- Completed Phase 13.1 visual & factual QA: fixed cover contrast, replaced loading-skeleton clarification screenshot with completed clarification capture, corrected LangGraph node names & MCP arrows, fixed Slide 2 overlap, and visually inspected rendered PDF pages & slides.
 
 ---
 
