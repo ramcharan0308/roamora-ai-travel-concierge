@@ -304,6 +304,28 @@ def solve_itinerary(
                 if new_cost < cur_cost:
                     moves.append((cur_cost - new_cost, lambda di=d_idx, mi=m_idx, nm=cheapest_meal: meals_by_day[di].__setitem__(mi, nm)))
 
+        # Move E: If daily travel duration exceeds policy limit on Day N, drop an optional non-must-visit activity on Day N
+        for err in last_errors:
+            if "Travel duration" in err and err.startswith("Day "):
+                try:
+                    err_day = int(err.split(":", 1)[0].split()[1])
+                except (IndexError, ValueError):
+                    continue
+                acts = activities_by_day.get(err_day, [])
+                rem_idx = next(
+                    (
+                        i
+                        for i in range(len(acts) - 1, -1, -1)
+                        if not any(m in acts[i].name.lower() or m == acts[i].candidate_id.lower() for m in must_visit_lower)
+                    ),
+                    None,
+                )
+                if rem_idx is not None:
+                    def _drop_act(di=err_day, i=rem_idx):
+                        removed = activities_by_day[di].pop(i)
+                        used_act_ids.discard(removed.candidate_id)
+                    moves.append((10_000_000, _drop_act))
+
         if not moves:
             break
 

@@ -3,7 +3,7 @@ import json
 import os
 from typing import Any, Dict
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
@@ -16,6 +16,7 @@ try:
     from backend.graph import app as graph_app
     from backend.llm_factory import extract_text_content, get_llm
     from backend.mcp_server.server import mcp
+    from backend.services.rate_limit import enforce_rate_limit
 except ImportError:
     from api.chat_sessions import router as chat_sessions_router
     from db.migrate import run_migrations_on_startup
@@ -23,6 +24,7 @@ except ImportError:
     from graph import app as graph_app
     from llm_factory import extract_text_content, get_llm
     from mcp_server.server import mcp
+    from services.rate_limit import enforce_rate_limit
 
 
 @asynccontextmanager
@@ -38,12 +40,18 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_cors_origins = [
+    o.strip()
+    for o in os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    if o.strip() and o.strip() != "*"
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=_cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept", "Origin"],
 )
 
 app.include_router(chat_sessions_router)
@@ -58,13 +66,23 @@ class ChatRequest(BaseModel):
     context: Dict[str, Any]
 
 
+@app.get("/")
+async def root_info():
+    return {
+        "service": "Roamora API",
+        "status": "running",
+        "health": "/health",
+    }
+
+
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}
 
 
 @app.post("/api/chat")
-async def chat(request: ChatRequest):
+async def chat(request: ChatRequest, raw_request: Request):
+    enforce_rate_limit(raw_request, "legacy_ai", default_limit=20)
     try:
         llm = get_llm()
         context_str = json.dumps(request.context, default=str)
@@ -87,7 +105,8 @@ async def chat(request: ChatRequest):
 
 
 @app.post("/api/plan_trip")
-async def api_plan_trip(request: TripRequest):
+async def api_plan_trip(request: TripRequest, raw_request: Request):
+    enforce_rate_limit(raw_request, "legacy_ai", default_limit=20)
     try:
         initial_state = {"destination": request.destination}
         result = await graph_app.ainvoke(initial_state)

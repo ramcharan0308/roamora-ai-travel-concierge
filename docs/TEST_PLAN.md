@@ -13,7 +13,7 @@
 | `test_llm_factory.py` | LLM abstraction | Gemini/Groq config, content-block normalization, bounded retries/timeouts, fallback to deterministic planner when LLM unavailable. |
 | `test_sessions_api.py` | DB persistence & isolation | Session CRUD, owner cookie isolation (`404` on cross-owner access), idempotent message persistence, variant switching, SSE event sequence. |
 | `test_memory_summarization.py` | Context management | `CONTEXT_SOFT_LIMIT_TOKENS` trigger, retention of accepted/rejected decisions, recovery from invalid summary output. |
-| `test_security.py` | Security & injection | Prompt injection sanitization on external place text, input size limits, no secret leakage in logs/responses. |
+| `test_phase10_hardening.py` | Security, concurrency & SSE | CSRF origin checks, rate limiting (`429`), `Cache-Control: no-store`, stale lease recovery, `REQUEST_ID_CONFLICT`, concurrent `409 SESSION_BUSY`, incremental SSE events, prompt-injection & secret isolation. |
 
 ---
 
@@ -33,6 +33,6 @@
 
 ## 3. Security & Secret Scan
 
-- Verify `npm audit --omit=dev` (document build-time-only `source-map-js@1.2.1` in `@tailwindcss/postcss`).
-- Run secret scan across all tracked files before initializing/pushing `ramcharan0308/roamora-ai-travel-concierge`.
-- Rebuild and verify full stack with `docker compose up --build -d`.
+- `npm audit --omit=dev` verified **0 production vulnerabilities** (`source-map-js` remediated via `npm audit fix`).
+- Full Git history (19 commits, 339 blobs) and working-tree secret scan verified **0 secrets** and **0 tracked `.env`/`.db` files**.
+- Automated via `.github/workflows/ci.yml` and verified with `docker compose up --build -d`.

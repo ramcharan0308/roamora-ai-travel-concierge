@@ -20,6 +20,7 @@ from backend.services.chat_service import (
     select_session_variant,
     stream_chat_turn,
 )
+from backend.services.rate_limit import enforce_rate_limit
 from backend.services.session_ownership import (
     attach_owner_cookie,
     resolve_owner,
@@ -57,6 +58,8 @@ async def create_session_endpoint(
 ) -> Dict[str, Any]:
     verify_csrf_origin(request)
     owner_id, is_new = resolve_owner(request)
+    enforce_rate_limit(request, "create_session", owner_id=owner_id, default_limit=30)
+    response.headers["Cache-Control"] = "no-store"
     if is_new:
         attach_owner_cookie(response, owner_id)
 
@@ -80,6 +83,7 @@ async def list_sessions_endpoint(
     db: AsyncSession = Depends(get_db_session),
 ) -> List[Dict[str, Any]]:
     owner_id, is_new = resolve_owner(request)
+    response.headers["Cache-Control"] = "no-store"
     if is_new:
         attach_owner_cookie(response, owner_id)
     sessions = await list_chat_sessions(db, owner_id, limit=limit, offset=offset)
@@ -101,10 +105,12 @@ async def list_sessions_endpoint(
 async def get_session_endpoint(
     session_id: str,
     request: Request,
+    response: Response,
     msg_limit: int = 100,
     db: AsyncSession = Depends(get_db_session),
 ) -> Dict[str, Any]:
     owner_id, _ = resolve_owner(request)
+    response.headers["Cache-Control"] = "no-store"
     data = await get_session_detail_data(db, session_id, owner_id, msg_limit=msg_limit)
     sess = data["session"]
     return {
@@ -171,9 +177,14 @@ async def send_message_sse_endpoint(
 ) -> StreamingResponse:
     verify_csrf_origin(request)
     owner_id, _ = resolve_owner(request)
+    enforce_rate_limit(request, "chat_message", owner_id=owner_id, default_limit=40)
     # Pre-check ownership so 404 returns cleanly before opening SSE stream
     from backend.services.chat_service import get_owned_session
     await get_owned_session(db, session_id, owner_id)
+
+    allow_override = os.getenv("ALLOW_CLIENT_MODE_OVERRIDE", "true").lower() == "true"
+    eff_llm_mode = body.llm_mode if allow_override else None
+    eff_data_mode = body.travel_data_mode if allow_override else None
 
     req_id = body.client_request_id or f"req-{uuid.uuid4().hex[:16]}"
     generator = stream_chat_turn(
@@ -181,14 +192,14 @@ async def send_message_sse_endpoint(
         owner_id=owner_id,
         content=body.content,
         client_request_id=req_id,
-        llm_mode=body.llm_mode,
-        travel_data_mode=body.travel_data_mode,
+        llm_mode=eff_llm_mode,
+        travel_data_mode=eff_data_mode,
     )
     return StreamingResponse(
         generator,
         media_type="text/event-stream",
         headers={
-            "Cache-Control": "no-cache",
+            "Cache-Control": "no-store, no-cache",
             "X-Accel-Buffering": "no",
         },
     )

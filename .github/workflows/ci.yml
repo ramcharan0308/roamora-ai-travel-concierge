@@ -1,0 +1,85 @@
+name: Roamora CI
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend:
+    name: Backend Tests & Dependency Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip check
+      - name: Run pytest suite
+        env:
+          ROAMORA_ENV: test
+          LLM_MODE: mock
+          TRAVEL_DATA_MODE: fixture
+        run: |
+          pytest -p no:cacheprovider -v backend/tests
+
+  frontend:
+    name: Frontend Tests, Typecheck, Lint & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run unit tests
+        run: node --test tests/workspace.test.ts
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+      - name: ESLint check
+        run: npx eslint app/page.tsx app/layout.tsx app/chat components/landing components/workspace lib/chatApi.ts lib/workspaceHelpers.ts lib/landingNav.ts tests/workspace.test.ts
+      - name: Production Next.js build
+        run: npm run build
+
+  secret-hygiene:
+    name: Secret & Artifact Hygiene Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked files for sensitive artifacts or hardcoded keys
+        run: |
+          python -c "
+          import subprocess, re, sys
+          files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+          bad_files = [f for f in files if f == '.env' or f.endswith(('.db', '.sqlite', '.sqlite3'))]
+          assert not bad_files, f'Sensitive files tracked: {bad_files}'
+          patterns = [
+              re.compile(r'gsk_[A-Za-z0-9]{20,}'),
+              re.compile(r'AIzaSy[A-Za-z0-9_-]{20,}'),
+              re.compile(r'sk-[A-Za-z0-9]{20,}'),
+          ]
+          hits = []
+          for f in files:
+              try:
+                  txt = open(f, 'r', encoding='utf-8', errors='ignore').read()
+              except OSError:
+                  continue
+              for p in patterns:
+                  if p.search(txt):
+                      hits.append((f, p.pattern))
+          assert not hits, f'Potential secrets found: {hits}'
+          print(f'Scanned {len(files)} tracked files: 0 secrets, 0 forbidden artifacts.')
+          "
