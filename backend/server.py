@@ -80,8 +80,16 @@ async def health_check():
     return {"status": "healthy"}
 
 
+def _legacy_endpoints_enabled() -> bool:
+    if os.getenv("ROAMORA_ENV", "").strip().lower() == "production":
+        return os.getenv("ENABLE_LEGACY_ENDPOINTS", "false").strip().lower() == "true"
+    return True
+
+
 @app.post("/api/chat")
 async def chat(request: ChatRequest, raw_request: Request):
+    if not _legacy_endpoints_enabled():
+        raise HTTPException(status_code=404, detail="Legacy endpoint is disabled in production.")
     enforce_rate_limit(raw_request, "legacy_ai", default_limit=20)
     try:
         llm = get_llm()
@@ -106,6 +114,8 @@ async def chat(request: ChatRequest, raw_request: Request):
 
 @app.post("/api/plan_trip")
 async def api_plan_trip(request: TripRequest, raw_request: Request):
+    if not _legacy_endpoints_enabled():
+        raise HTTPException(status_code=404, detail="Legacy endpoint is disabled in production.")
     enforce_rate_limit(raw_request, "legacy_ai", default_limit=20)
     try:
         initial_state = {"destination": request.destination}

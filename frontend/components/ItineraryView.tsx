@@ -3,8 +3,26 @@
 import { motion } from 'framer-motion';
 import { Cloud, MapPin, Utensils, DollarSign, Navigation } from 'lucide-react';
 
+interface LegacyPlaceItem {
+    name?: string;
+    address?: string;
+    categories?: string[];
+    rating?: number | string;
+}
+
+interface LegacyItineraryViewData {
+    weather?: {
+        current?: { temperature_2m?: number; wind_speed_10m?: number };
+        daily?: { temperature_2m_max?: number[] };
+    };
+    places?: LegacyPlaceItem[];
+    restaurants?: LegacyPlaceItem[];
+    costs?: { transport_estimate?: string; total_estimate?: string };
+    final_itinerary?: string;
+}
+
 interface ItineraryViewProps {
-    data: any;
+    data: LegacyItineraryViewData | null;
 }
 
 export default function ItineraryView({ data }: ItineraryViewProps) {
@@ -67,7 +85,7 @@ export default function ItineraryView({ data }: ItineraryViewProps) {
                     <MapPin className="w-5 h-5 text-red-500" /> Top Attractions
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {places?.map((place: any, i: number) => (
+                    {places?.map((place: LegacyPlaceItem, i: number) => (
                         <motion.div
                             key={i}
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -95,7 +113,7 @@ export default function ItineraryView({ data }: ItineraryViewProps) {
                     <Utensils className="w-5 h-5 text-orange-500" /> Nearby Dining
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {restaurants?.map((place: any, i: number) => (
+                    {restaurants?.map((place: LegacyPlaceItem, i: number) => (
                         <motion.div
                             key={i}
                             initial={{ opacity: 0, scale: 0.9 }}

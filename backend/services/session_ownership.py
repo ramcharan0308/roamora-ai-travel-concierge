@@ -58,6 +58,12 @@ def verify_csrf_origin(request: Request) -> None:
     origin_host = parsed.netloc.lower()
     req_host = (request.headers.get("host") or "").lower()
     allowed_hosts = {req_host, "localhost:3000", "127.0.0.1:3000", "localhost:8000", "127.0.0.1:8000", "backend:8000"}
+    for allowed_origin in os.getenv("CORS_ALLOWED_ORIGINS", "").split(","):
+        cleaned = allowed_origin.strip()
+        if cleaned and cleaned != "*":
+            parsed_allowed = urlparse(cleaned)
+            if parsed_allowed.netloc:
+                allowed_hosts.add(parsed_allowed.netloc.lower())
     if origin_host not in allowed_hosts:
         raise HTTPException(status_code=403, detail="Cross-origin state-changing request rejected.")
 

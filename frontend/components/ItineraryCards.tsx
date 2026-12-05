@@ -1,5 +1,6 @@
 'use client';
 
+import type { ComponentProps } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { WeatherCard } from "./WeatherCard";
@@ -8,9 +9,29 @@ import { DiningCard } from "./DiningCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, DollarSign, Map, Utensils } from "lucide-react";
 
+type LegacyAttraction = ComponentProps<typeof AttractionCard>["attraction"];
+type LegacyDining = ComponentProps<typeof DiningCard>["place"];
+
+interface LegacyDailyPlan {
+    day: number | string;
+    activities?: string[];
+}
+
+interface LegacyItineraryData {
+    trip_title?: string;
+    weather_summary?: string;
+    attractions?: LegacyAttraction[];
+    dining?: LegacyDining[];
+    costs?: {
+        transport_estimate?: string;
+        total_estimate?: string;
+    };
+    daily_plan?: LegacyDailyPlan[];
+}
+
 interface ItineraryCardsProps {
-    data: any;
-    weather: any;
+    data: LegacyItineraryData | null;
+    weather: ComponentProps<typeof WeatherCard>["weather"];
 }
 
 export function ItineraryCards({ data, weather }: ItineraryCardsProps) {
@@ -46,7 +67,7 @@ export function ItineraryCards({ data, weather }: ItineraryCardsProps) {
                 <ScrollArea className="flex-1 pr-4 -mr-4">
                     <TabsContent value="attractions" className="space-y-4 mt-0">
                         <div className="grid gap-4">
-                            {data.attractions?.map((place: any, idx: number) => (
+                            {data.attractions?.map((place: LegacyAttraction, idx: number) => (
                                 <AttractionCard key={idx} attraction={place} />
                             ))}
                         </div>
@@ -54,7 +75,7 @@ export function ItineraryCards({ data, weather }: ItineraryCardsProps) {
 
                     <TabsContent value="dining" className="space-y-4 mt-0">
                         <div className="grid gap-4">
-                            {data.dining?.map((place: any, idx: number) => (
+                            {data.dining?.map((place: LegacyDining, idx: number) => (
                                 <DiningCard key={idx} place={place} />
                             ))}
                         </div>
@@ -84,7 +105,7 @@ export function ItineraryCards({ data, weather }: ItineraryCardsProps) {
 
                         {/* Daily Plan */}
                         <div className="space-y-4">
-                            {data.daily_plan?.map((day: any, idx: number) => (
+                            {data.daily_plan?.map((day: LegacyDailyPlan, idx: number) => (
                                 <Card key={idx}>
                                     <CardHeader className="pb-2">
                                         <CardTitle className="text-base">Day {day.day}</CardTitle>
