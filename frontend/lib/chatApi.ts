@@ -110,15 +110,38 @@ export function parseSSEBlock(
   };
 }
 
-export async function createSession(title?: string): Promise<ChatSessionSummary> {
-  const res = await fetch("/api/chat/sessions", {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(title ? { title } : {}),
+const TRANSIENT_WAKEUP_STATUSES = new Set([502, 503, 504]);
+
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const t = setTimeout(resolve, ms);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(t);
+      reject(new DOMException("Aborted", "AbortError"));
+    }, { once: true });
   });
-  if (!res.ok) throw new ApiHttpError(`Failed to create session (${res.status})`, res.status);
-  return res.json();
+}
+
+export async function createSession(title?: string): Promise<ChatSessionSummary> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch("/api/chat/sessions", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(title ? { title } : {}),
+    });
+    if (res.ok) return res.json();
+    if (attempt === 0 && TRANSIENT_WAKEUP_STATUSES.has(res.status)) {
+      await sleep(2500);
+      continue;
+    }
+    throw new ApiHttpError(`Failed to create session (${res.status})`, res.status);
+  }
+  throw new ApiHttpError("Failed to create session after retry", 503);
 }
 
 export async function listSessions(): Promise<ChatSessionSummary[]> {
@@ -192,16 +215,43 @@ export async function sendSessionMessageStream(
   if (opts.llmMode) body.llm_mode = opts.llmMode;
   if (opts.travelDataMode) body.travel_data_mode = opts.travelDataMode;
 
-  const res = await fetch(`/api/chat/sessions/${encodeURIComponent(sessionId)}/messages`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-    body: JSON.stringify(body),
-    signal: opts.signal,
-  });
+  let res: Response | null = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const coldStartTimer = setTimeout(() => {
+      handlers.onStatus?.({
+        step: "wakeup",
+        message: "Connecting to your travel concierge...",
+      });
+    }, 2500);
 
-  if (!res.ok || !res.body) {
+    try {
+      res = await fetch(`/api/chat/sessions/${encodeURIComponent(sessionId)}/messages`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+        body: JSON.stringify(body),
+        signal: opts.signal,
+      });
+    } finally {
+      clearTimeout(coldStartTimer);
+    }
+
+    if (res.ok && res.body) {
+      break;
+    }
+    if (attempt === 0 && TRANSIENT_WAKEUP_STATUSES.has(res.status)) {
+      handlers.onStatus?.({
+        step: "wakeup",
+        message: "Connecting to your travel concierge...",
+      });
+      await sleep(2500, opts.signal);
+      continue;
+    }
     throw new ApiHttpError(`SSE request failed (${res.status})`, res.status);
+  }
+
+  if (!res || !res.ok || !res.body) {
+    throw new ApiHttpError(`SSE request failed (${res?.status ?? 503})`, res?.status ?? 503);
   }
 
   const reader = res.body.getReader();

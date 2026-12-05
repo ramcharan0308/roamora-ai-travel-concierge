@@ -1,39 +1,38 @@
-# Roamora — Hosting Platform Evaluation & Decision (`Phase 12`)
+# Roamora — Hosting Platform Evaluation & Free-Tier Decision (`Phase 12`)
 
-**Decision:** **Railway (Single Project, 4 Services)** — `frontend` (public HTTPS), `backend` (private), `mcp` (private), and managed `PostgreSQL` (private), pending user account login (`railway login`) and credit/plan confirmation.
+**Decision:** **₹0 Free-Tier Stack (`Vercel Hobby` + `Render Free Web Service` + `Neon Free PostgreSQL`)** — replacing the earlier Railway 4-service proposal after Railway trial credits expired.
 
 ---
 
-## 1. Platform Comparison
+## 1. Platform Comparison & Official Free-Tier Limits
 
-| Criterion | **Railway (Recommended)** | **Vercel (Frontend) + Render (Backend/MCP/DB)** | **Render (All-in-One)** |
+| Component | Chosen Free Platform | Verified Official Limits | Key Trade-Offs & Mitigations |
 |---|---|---|---|
-| **Architecture Fit** | Single project with 4 services (`frontend`, `backend`, `mcp`, `PostgreSQL`) | Split control plane; public backend URL needed for Vercel proxy | Supports private services only on paid plans |
-| **Private Networking** | Native `*.railway.internal` private DNS between `frontend ↔ backend ↔ mcp ↔ PostgreSQL` | Cross-cloud call requires public `backend` HTTPS endpoint + shared secret | Private services require paid Starter+ tier (\$7+/mo per service) |
-| **Dockerfile Support** | Native multi-stage `backend/Dockerfile` & `frontend/Dockerfile` with distinct start commands | Vercel uses Next.js build; Render uses Dockerfiles | Native Dockerfiles |
-| **SSE Streaming** | Long-lived HTTP/SSE streams supported without 10s–60s serverless timeouts | Vercel Hobby serverless functions have strict execution limits for long-lived SSE | Supported on paid web services; free tier sleeps |
-| **Sleep / Cold Start** | No sleep on active Hobby/usage plan (serverless sleep optional) | Render Free web services spin down after **15 min** inactivity (30–60s cold start) | Free tier sleeps after 15 min; free PostgreSQL expires after 30 days |
-| **PostgreSQL Persistence** | Managed PostgreSQL volume persistence | Managed PostgreSQL (Render Free expires after 30 days) | Managed PostgreSQL (Free expires after 30 days) |
-| **Pricing / Credits** | Trial credits (limited window) → **Hobby Plan \$5/mo** (includes \$5 usage credit) + pay-as-you-go CPU/RAM | Vercel Hobby free (non-commercial) + Render paid services \$7+/service | \$7/mo per web/private service + \$7/mo DB (~$28/mo for 4 services) |
+| **Source & CI** | **GitHub (`ramcharan0308/roamora-ai-travel-concierge`)** | Public repo + GitHub Actions CI (`2,000` free mins/mo) | Already live and passing (`Roamora CI`) |
+| **Frontend (Public HTTPS)** | **Vercel Hobby** *(personal/non-commercial assessment)* | Node.js runtime; **`maxDuration = 300`** with Fluid Compute; SSE streaming supported; built-in HTTPS | No commercial SaaS traffic on Hobby; `BACKEND_INTERNAL_URL` & `ROAMORA_PROXY_SECRET` stay server-side only |
+| **Backend + MCP** | **Render Free Web Service** | **512 MB RAM**, **750 free instance hrs/mo**, **15-min idle spin-down** (30–50s cold-start wake-up) | Single Docker container (`backend/render_entrypoint.py`) runs FastAPI (`0.0.0.0:$PORT`, 1 worker) + credential-isolated loopback FastMCP (`127.0.0.1:8001`). Measured RAM: **239.9 MiB idle / 252.7 MiB post-planning** (**49.35%** of 512 MiB). |
+| **Database** | **Neon Free PostgreSQL** | **1 GB storage/project**, **100 CU-hrs/mo**, **auto-suspend after 5 min** inactivity, 104+ connections at 0.25 CU | `backend/db/config.py` & `session.py` strip `asyncpg`-incompatible `sslmode`/`channel_binding` query params, pass `ssl="require"`, and use `pool_size=3, max_overflow=2, pool_pre_ping=True, pool_recycle=300` |
 
 ---
 
-## 2. Recommended Production Topology on Railway
+## 2. Revised Free-Tier Production Topology
 
 ```text
 Browser (HTTPS)
    │
    ▼
-[frontend]  Next.js 16.4.6 (ONLY public HTTPS domain)
-   │  (Private network: http://backend.railway.internal:8000)
+[Vercel Hobby]  Next.js 16.4.6 (ONLY public user-facing app)
+   │  Server-side proxy (/api/*, runtime=nodejs, maxDuration=300)
+   │  Injects X-Roamora-Proxy-Secret (strips client-supplied value)
    ▼
-[backend]   FastAPI + LangGraph (1 replica, 1 uvicorn worker)
-   ├──▶ (Private network: http://mcp.railway.internal:8001/mcp) ──▶ [mcp] FastMCP (11 tools)
-   ├──▶ (Private network: PostgreSQL) ──▶ [Postgres] Managed PostgreSQL 16
-   └──▶ (External HTTPS) ──▶ Groq / Google Gemini APIs
+[Render Free Web Service]  Single Docker Container (512 MB RAM, 1 worker)
+   ├── FastAPI + 11-Node LangGraph (0.0.0.0:$PORT)
+   ├── Loopback FastMCP Child Process (127.0.0.1:8001/mcp, allowlisted env only)
+   ├──▶ [Neon Free PostgreSQL] (TLS/SSL, pool_size=3, pool_pre_ping=True)
+   └──▶ External Groq / Google Gemini APIs
 ```
 
-### Cost & Resource Protection Guardrails
-- **Single Replica / Single Worker:** Required while `SlidingWindowLimiter` is process-local (`backend/services/rate_limit.py`), keeping RAM footprint minimal (~512 MB–1 GB total across services).
-- **Rate Limits & Lease Cap:** `RATE_LIMIT_CHAT_MESSAGE`, `RATE_LIMIT_CREATE_SESSION`, `MAX_MESSAGE_LENGTH=2000`, and `TURN_LEASE_SECONDS=120` protect Groq/Gemini API quotas and compute.
-- **No Paid Purchases Without Approval:** Deployment will pause if the Railway account requires upgrading from trial credits to a paid Hobby plan (\$5/mo).
+### Security & Cost Protection
+- **No Direct Unauthorized Backend Access:** `verify_proxy_secret_middleware` in `backend/server.py` validates `X-Roamora-Proxy-Secret` via `hmac.compare_digest` on all `/api/*` routes (returning `403` otherwise), while `/health` remains minimal (`{"status": "healthy"}`).
+- **MCP Credential Isolation:** `backend/render_entrypoint.py` launches `backend.mcp_server` with an explicit env allowlist (`GEOAPIFY_KEY`, `GOOGLE_MAPS_API_KEY`, `TRAVEL_DATA_MODE`)—never passing `GROQ_API_KEY`, `GOOGLE_API_KEY`, `DATABASE_URL`, `SESSION_SIGNING_SECRET`, or `ROAMORA_PROXY_SECRET`.
+- **Cold-Start UX:** `frontend/lib/chatApi.ts` surfaces `"Connecting to your travel concierge..."` after 2.5s and performs one idempotent retry on `502/503/504` wake-up errors without duplicating user messages.
