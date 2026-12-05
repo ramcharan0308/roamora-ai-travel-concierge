@@ -83,23 +83,28 @@ def test_neon_ssl_query_param_stripping_and_sync_url(monkeypatch: pytest.MonkeyP
     assert "sslmode=require" in sync_url
 
 
-def test_proxy_secret_middleware_blocks_direct_access(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_proxy_secret_middleware_blocks_direct_access(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
     monkeypatch.setenv("ROAMORA_PROXY_SECRET", "super-secret-proxy-token-123456")
-    client = TestClient(app)
+    monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{(tmp_path / 'proxy_test.db').as_posix()}")
 
-    # Health remains public and minimal
-    h = client.get("/health")
-    assert h.status_code == 200
-    assert h.json() == {"status": "healthy"}
+    import backend.db.session as db_session
+    db_session._engine = None
+    db_session._session_factory = None
 
-    # Direct /api/* without proxy secret is rejected
-    denied = client.get("/api/chat/sessions")
-    assert denied.status_code == 403
+    with TestClient(app) as client:
+        # Health remains public and minimal
+        h = client.get("/health")
+        assert h.status_code == 200
+        assert h.json() == {"status": "healthy"}
 
-    # Wrong proxy secret is rejected
-    wrong = client.get("/api/chat/sessions", headers={"x-roamora-proxy-secret": "wrong"})
-    assert wrong.status_code == 403
+        # Direct /api/* without proxy secret is rejected
+        denied = client.get("/api/chat/sessions")
+        assert denied.status_code == 403
 
-    # Valid proxy secret passes middleware
-    allowed = client.get("/api/chat/sessions", headers={"x-roamora-proxy-secret": "super-secret-proxy-token-123456"})
-    assert allowed.status_code == 200
+        # Wrong proxy secret is rejected
+        wrong = client.get("/api/chat/sessions", headers={"x-roamora-proxy-secret": "wrong"})
+        assert wrong.status_code == 403
+
+        # Valid proxy secret passes middleware
+        allowed = client.get("/api/chat/sessions", headers={"x-roamora-proxy-secret": "super-secret-proxy-token-123456"})
+        assert allowed.status_code == 200

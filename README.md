@@ -2,10 +2,12 @@
 
 **Less planning. More exploring.**
 
+> **Live Application:** [https://roamora-ai-travel-concierge.vercel.app](https://roamora-ai-travel-concierge.vercel.app) *(Free-tier deployment: Vercel Hobby + Render Free + Neon Free; initial request may take ~30–50s if the backend is waking from 15-minute idle sleep.)*
+
 Roamora is a constraint-first, MCP-grounded conversational AI travel concierge that transforms natural-language trip requests into **budget-validated, route-feasible, multi-variant itineraries** (`Budget`, `Balanced`, and `Comfort`) with real-time SSE streaming, persistent session memory, and interactive maps.
 
-![Roamora Conversational Workspace](docs/screenshots/phase8-workspace-overview.png)
-*Roamora 3-panel conversational workspace showing a validated 5-day Kerala family itinerary under ₹50,000, SVG budget breakdown, and interactive map.*
+![Roamora Conversational Workspace](docs/screenshots/production/desktop-workspace.png)
+*Live Roamora 3-panel conversational workspace showing a validated 5-day Kerala family itinerary under ₹50,000, SVG budget breakdown, and interactive map.*
 
 [![Python](https://img.shields.io/badge/Python-3.11+-164E43)](https://www.python.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4.6-122F29)](https://nextjs.org/)
@@ -216,7 +218,9 @@ Roamora is architected for **B2B-first commercialization** (Travel Agency Copilo
 
 ## Production Deployment
 
-See [docs/HOSTING_DECISION.md](./docs/HOSTING_DECISION.md) and [docs/PRODUCTION_READINESS.md](./docs/PRODUCTION_READINESS.md) for the multi-service production topology (`Next.js` public frontend → private `FastAPI` backend → private `FastMCP` + `PostgreSQL`), environment requirements, and release checklist ([docs/RELEASE_CHECKLIST.md](./docs/RELEASE_CHECKLIST.md)).
+Live production deployment uses a **₹0 free-tier stack**: **Vercel Hobby** (`frontend`), **Render Free Web Service** (`backend` + loopback `mcp` in one 512 MB container), and **Neon Free** (`PostgreSQL` with TLS).
+
+See [docs/HOSTING_DECISION.md](./docs/HOSTING_DECISION.md), [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md), [docs/LIVE_VERIFICATION.md](./docs/LIVE_VERIFICATION.md), and [docs/RELEASE_CHECKLIST.md](./docs/RELEASE_CHECKLIST.md).
 
 ---
 

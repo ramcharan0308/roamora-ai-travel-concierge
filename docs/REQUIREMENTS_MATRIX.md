@@ -18,4 +18,4 @@
 | **R14** | Context summarization & `TripMemory` persistence | Phase 6 ✅, 9 | `services/context_manager.py`, `schemas/memory.py` | Summary trigger & recovery tests |
 | **R15** | Premium editorial UI, map, donut chart, `WeatherCard` fix | Phase 7 ✅, 8 ✅, 9 | `frontend/components/*`, `DESIGN_SYSTEM.md` | Playwright desktop + mobile |
 | **R16** | Business research & commercial KPIs | Phase 11 ✅ | `docs/ROAMORA_BUSINESS_ASSESSMENT.md`, `docs/research/*`, `docs/EXECUTIVE_SUMMARY.md` | Sourced market/competitor review & ROI sensitivity |
-| **R17** | Security, secret scan, Docker & GitHub publication | Phase 10 ✅, 12 | `.gitignore`, `compose.yaml`, `backend/tests/test_phase10_hardening.py` | `docker compose up --build -d` + CI |
+| **R17** | Security, secret scan, Docker & GitHub publication | Phase 10 ✅, 12 ✅ | `.gitignore`, `compose.yaml`, `render.yaml`, `backend/render_entrypoint.py`, `docs/LIVE_VERIFICATION.md` | `docker compose up --build -d`, CI, & live Vercel/Render/Neon E2E |

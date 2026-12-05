@@ -123,4 +123,12 @@
 ---
 
 ## Next Phase (Awaiting Human Approval)
-- **Phase 12 — Public GitHub Repository & Cloud Deployment** (resolve Phase 10 carry-over blockers: Redis distributed rate limiter, `pip-audit` CI step, 23 legacy ESLint errors, and production cloud deployment).
+- **Phase 13 — Final Technical Design PDF, Business Assessment PDF, Presentation, Product Demonstration & Final Submission.**
+
+---
+
+### Phase 12 — Public GitHub Repository, Free-Tier Cloud Deployment & Live Verification *(Complete)*
+- Closed all Phase 10 release gates (`docs/RELEASE_CHECKLIST.md`): resolved `e2e_phase9.py` navigation race, upgraded `pytest==9.0.3` + `pytest-asyncio==1.5.0` (`pip-audit` = `0` CVEs), fixed all 20 legacy ESLint errors, gated legacy `/api/chat` & `/api/plan_trip` to `404` in production, and fixed proxy `CORS_ALLOWED_ORIGINS` CSRF + PostgreSQL URL normalization.
+- Created public GitHub repository [`ramcharan0308/roamora-ai-travel-concierge`](https://github.com/ramcharan0308/roamora-ai-travel-concierge) with 14 topics and GitHub Actions CI (`Roamora CI`).
+- Implemented ₹0 free-tier cloud topology (`docs/HOSTING_DECISION.md`, `docs/DEPLOYMENT.md`): **Vercel Hobby** (`https://roamora-ai-travel-concierge.vercel.app`) + **Render Free Web Service** (`backend/render_entrypoint.py` running FastAPI + loopback FastMCP in 239.9 MiB idle / 252.7 MiB active RAM, protected by `ROAMORA_PROXY_SECRET`) + **Neon Free PostgreSQL** (TLS/SSL `require`, `pool_size=3`, `pool_pre_ping=True`).
+- Verified live production end-to-end (`docs/LIVE_VERIFICATION.md`, `docs/PHASE_12_REPORT.md`): 6-turn Kerala demo (`v1 ₹48,921 → v2 ₹47,196 → v3 ₹46,506`, `Budget` variant `₹40,618` persisted across reload), `0` console errors, `0` failed API requests, `81/81` backend `pytest`, `7/7` frontend unit tests, and 14 production screenshots in `docs/screenshots/production/`.
