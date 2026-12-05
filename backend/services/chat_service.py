@@ -436,6 +436,7 @@ async def stream_chat_turn(
                 "itinerary_id": new_selected_itin_id,
                 "itinerary_version": result.validated_itinerary.version if result.validated_itinerary else None,
                 "revision": final_rev,
+                "edit_summary": result.edit_summary.model_dump(mode="json") if result.edit_summary else None,
             },
         )
     except Exception as e:

@@ -301,3 +301,52 @@ export function deriveContextualActions(
 
   return actions;
 }
+
+export function formatTripSummaryText(
+  itinerary: Itinerary,
+  title: string
+): string {
+  const req = itinerary.trip_request;
+  const totalTravelers = (req.adults ?? 0) + req.children + req.seniors;
+  const stays = extractStayGroups(itinerary);
+  const transports = extractTransportSegments(itinerary);
+
+  const lines: string[] = [
+    `${title} — Roamora Travel Plan (v${itinerary.version}, ${itinerary.variant})`,
+    `Destination: ${req.destination} | Duration: ${itinerary.days.length} days | Travelers: ${totalTravelers}`,
+    `Estimated Total: ${formatInr(itinerary.total_estimated_inr)} | Remaining Buffer: ${formatInr(itinerary.remaining_budget_inr)}`,
+    "",
+    "Day-by-Day Highlights:",
+  ];
+
+  for (const day of itinerary.days) {
+    const acts = day.items
+      .filter((i) => i.category === "activity")
+      .map((i) => i.title)
+      .join(", ");
+    lines.push(
+      `- Day ${day.day_number} (${day.primary_destination}): ${acts || "Travel & rest"} (${formatInr(day.day_total_inr)})`
+    );
+  }
+
+  if (stays.length > 0) {
+    lines.push("", "Stays:");
+    for (const s of stays) {
+      lines.push(`- ${s.title} (${s.destination}, ${s.nightCount} nights, ${s.rooms} rooms): ${formatInr(s.totalInr)}`);
+    }
+  }
+
+  if (transports.length > 0) {
+    lines.push("", "Transport:");
+    for (const t of transports) {
+      lines.push(`- Day ${t.dayNumber}: ${t.title} (${formatInr(t.subtotalInr)})`);
+    }
+  }
+
+  lines.push(
+    "",
+    "Disclaimer: Prices are indicative planning estimates in INR (including contingency), not live booking quotes."
+  );
+
+  return lines.join("\n");
+}

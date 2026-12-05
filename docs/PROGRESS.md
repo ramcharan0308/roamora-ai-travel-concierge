@@ -93,5 +93,14 @@
 
 ---
 
+### Phase 9 — Advanced Features, UX Refinements & Product Polish *(Complete)*
+- Merged Phase 8 into `main` (`5148640`) and created branch `feat/product-polish-and-advanced-features`.
+- Fixed landing-page navigation order (`Explore → Features → How it works`) and `Start planning` sticky-navbar scroll bug across `320px–1920px` (`frontend/lib/landingNav.ts`, `Navbar.tsx`, `globals.css`).
+- Fixed conversational edit-scoping regression in `backend/conversational_graph.py` so `Make day 3 more relaxed.` preserves accepted cheaper stays (`₹48,921` → `₹47,196` → `₹46,506`), and added deterministic `EditSummary` category deltas + `ChangeSummaryCard.tsx`.
+- Added weather-adaptive indoor prioritization (`backend/planner/solver.py`), parallelized MCP retrieval (`1,427.4 ms` for 18 calls), `PreferencesDialog.tsx`, `Copy summary`, and A4 printable `/chat/[sessionId]/print` export.
+- Verified 71/71 backend `pytest` tests, 7/7 frontend unit tests, `tsc --noEmit`, ESLint, 3 healthy Docker services, and Playwright E2E (`docs/PHASE_9_REPORT.md`).
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 9 — Advanced Features, User Experience Refinements and Product Polish** (Enhanced trip comparisons, export/share polish, UX refinements, and live-provider E2E polish).
+- **Phase 10 — Comprehensive Testing, Performance and Security Hardening** (Atomic DB concurrency, stale lock recovery, PostgreSQL compatibility, `source-map-js` remediation, and full security/load hardening).

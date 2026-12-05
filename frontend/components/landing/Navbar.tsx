@@ -6,11 +6,7 @@ import { Menu, X, Compass } from "lucide-react";
 import { RoamoraLogo } from "@/components/brand/RoamoraLogo";
 import { Button } from "@/components/ui/button";
 
-const NAV_LINKS = [
-  { href: "#explore", label: "Explore" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#features", label: "Features" },
-];
+import { LANDING_NAV_LINKS, scrollToPlanComposer } from "@/lib/landingNav";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -27,7 +23,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
+          {LANDING_NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -50,7 +46,15 @@ export function Navbar() {
             asChild
             className="h-10 rounded-full bg-[#122F29] px-5 text-sm font-medium text-[#F6F4EE] hover:bg-[#164E43]"
           >
-            <a href="#plan-composer">Start planning</a>
+            <a
+              href="#plan-composer"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToPlanComposer();
+              }}
+            >
+              Start planning
+            </a>
           </Button>
         </div>
 
@@ -73,10 +77,10 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-panel"
-          className="border-t border-[#122F29]/10 bg-[#F6F4EE] px-4 py-5 md:hidden"
+          className="absolute inset-x-0 top-full border-t border-[#122F29]/10 bg-[#F6F4EE] px-4 py-5 shadow-lg md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
-            {NAV_LINKS.map((link) => (
+            {LANDING_NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -98,7 +102,14 @@ export function Navbar() {
               asChild
               className="mt-2 h-11 w-full rounded-full bg-[#122F29] text-[#F6F4EE] hover:bg-[#164E43]"
             >
-              <a href="#plan-composer" onClick={() => setMobileOpen(false)}>
+              <a
+                href="#plan-composer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileOpen(false);
+                  window.requestAnimationFrame(() => scrollToPlanComposer());
+                }}
+              >
                 Start planning
               </a>
             </Button>

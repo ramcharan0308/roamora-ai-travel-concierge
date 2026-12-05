@@ -2,36 +2,47 @@
 
 import Link from "next/link";
 import {
+  Copy,
   History,
   MessageSquare,
   PanelLeft,
   Compass,
   Home,
+  Printer,
+  SlidersHorizontal,
 } from "lucide-react";
 import { RoamoraLogo } from "@/components/brand/RoamoraLogo";
 import type { TripVariant } from "@/types/roamora";
 import { cn } from "@/lib/utils";
 
 interface WorkspaceHeaderProps {
+  sessionId: string;
   title: string;
   selectedVariant: TripVariant;
   versionCount: number;
+  hasItinerary: boolean;
   sidebarOpen: boolean;
   onToggleSidebar: () => void;
   mobilePane: "chat" | "dashboard";
   onChangeMobilePane: (pane: "chat" | "dashboard") => void;
   onOpenHistory: () => void;
+  onOpenPreferences: () => void;
+  onCopySummary: () => void;
 }
 
 export function WorkspaceHeader({
+  sessionId,
   title,
   selectedVariant,
   versionCount,
+  hasItinerary,
   sidebarOpen,
   onToggleSidebar,
   mobilePane,
   onChangeMobilePane,
   onOpenHistory,
+  onOpenPreferences,
+  onCopySummary,
 }: WorkspaceHeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#122F29]/12 bg-[#F6F4EE]/95 px-3 backdrop-blur-md sm:px-4">
@@ -104,6 +115,35 @@ export function WorkspaceHeader({
       </div>
 
       <div className="hidden lg:flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={onOpenPreferences}
+          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#122F29]/15 bg-white px-3 text-xs font-medium text-[#122F29] hover:bg-[#EAE6DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164E43] cursor-pointer"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#164E43]" aria-hidden="true" />
+          <span>Preferences</span>
+        </button>
+
+        {hasItinerary && (
+          <>
+            <button
+              type="button"
+              onClick={onCopySummary}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#122F29]/15 bg-white px-3 text-xs font-medium text-[#122F29] hover:bg-[#EAE6DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164E43] cursor-pointer"
+            >
+              <Copy className="h-3.5 w-3.5 text-[#164E43]" aria-hidden="true" />
+              <span>Copy summary</span>
+            </button>
+            <Link
+              href={`/chat/${encodeURIComponent(sessionId)}/print`}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#122F29]/15 bg-white px-3 text-xs font-medium text-[#122F29] hover:bg-[#EAE6DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164E43]"
+            >
+              <Printer className="h-3.5 w-3.5 text-[#164E43]" aria-hidden="true" />
+              <span>Print / Save as PDF</span>
+            </Link>
+          </>
+        )}
+
         {versionCount > 0 && (
           <button
             type="button"

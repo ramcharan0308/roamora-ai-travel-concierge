@@ -10,7 +10,8 @@ import {
   Sparkles,
   Square,
 } from "lucide-react";
-import type { PersistedMessage } from "@/lib/chatApi";
+import type { EditSummary, PersistedMessage } from "@/lib/chatApi";
+import { ChangeSummaryCard } from "@/components/workspace/ChangeSummaryCard";
 import type {
   ClarificationRequest,
   Itinerary,
@@ -32,6 +33,7 @@ interface ConversationPanelProps {
   failure: StructuredPlanningFailure | null;
   progressSteps: ProgressStep[];
   elapsedMs: number | null;
+  editSummary: EditSummary | null;
   streaming: boolean;
   streamingReply: string;
   summarizedNotice: string | null;
@@ -51,6 +53,7 @@ export function ConversationPanel({
   failure,
   progressSteps,
   elapsedMs,
+  editSummary,
   streaming,
   streamingReply,
   summarizedNotice,
@@ -247,6 +250,8 @@ export function ConversationPanel({
             )}
           </div>
         )}
+
+        {editSummary && !streaming && <ChangeSummaryCard summary={editSummary} />}
 
         {progressSteps.length > 0 && (
           <PlanningProgress

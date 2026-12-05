@@ -46,6 +46,19 @@ export interface ChatSessionDetail extends ChatSessionSummary {
   itinerary_versions: ItineraryVersionEntry[];
 }
 
+export interface EditSummary {
+  previous_version?: number | null;
+  updated_version?: number | null;
+  previous_total_inr?: number | null;
+  updated_total_inr?: number | null;
+  cost_delta_inr?: number | null;
+  affected_days?: number[];
+  category_deltas_inr?: Record<string, number>;
+  changed_items?: string[];
+  preserved_decisions?: string[];
+  new_warnings?: string[];
+}
+
 export interface SSEHandlers {
   onStatus?: (payload: { step: string; message: string }) => void;
   onClarification?: (payload: ClarificationRequest) => void;
@@ -59,6 +72,7 @@ export interface SSEHandlers {
     itinerary_id?: string | null;
     itinerary_version?: number | null;
     revision?: number;
+    edit_summary?: EditSummary | null;
   }) => void;
 }
 
@@ -234,6 +248,7 @@ export async function sendSessionMessageStream(
             itinerary_id?: string | null;
             itinerary_version?: number | null;
             revision?: number;
+            edit_summary?: EditSummary | null;
           }
         );
         break;

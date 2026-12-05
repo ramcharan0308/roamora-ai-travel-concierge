@@ -10,6 +10,8 @@ import { HowItWorks } from "@/components/landing/HowItWorks";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Footer } from "@/components/landing/Footer";
 
+import { scrollToPlanComposer } from "@/lib/landingNav";
+
 export function LandingShell() {
   const [promptValue, setPromptValue] = React.useState("");
   const composerRef = React.useRef<HTMLTextAreaElement | null>(null);
@@ -18,11 +20,7 @@ export function LandingShell() {
     if (nextPrompt !== undefined) {
       setPromptValue(nextPrompt);
     }
-    const el = composerRef.current;
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      window.setTimeout(() => el.focus(), 180);
-    }
+    scrollToPlanComposer(composerRef.current);
   };
 
   return (
