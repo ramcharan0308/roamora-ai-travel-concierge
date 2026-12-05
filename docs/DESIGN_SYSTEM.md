@@ -1,70 +1,49 @@
-# Roamora Design System & UI Wireframes
+# Roamora Design System & UI Specification
 
-**Direction:** Contemporary Travel Editorial — tactile, serene, destination-focused, and transparent.  
-**Visual Reference:** Inspired by the uploaded 3-column bento travel workspace (`media_1796406793367_8b455e65.jpg`) — clean white/ivory rounded cards, top segmented navigation pills, prominent visual map/destination showcase, donut budget breakdown with category legend and dark pill CTA, numbered day-selector pills, and time-stamped itinerary rows — adapted to Roamora's editorial palette and Indian Rupee (₹) travel concierge workflow.
-
----
-
-## 1. Design Tokens
-
-### Color Palette
-| Token | Hex | Usage |
-|---|---|---|
-| `--bg-canvas` | `#F6F4EE` | Warm Ivory page background |
-| `--bg-surface` | `#FFFFFF` | Elevated bento cards & chat bubbles |
-| `--brand-forest` | `#122F29` | Deep Forest primary CTAs, active nav pills, dark headings |
-| `--brand-pine` | `#164E43` | Pine Green secondary accents & active states |
-| `--accent-terracotta` | `#C97652` | Terracotta active day ring, highlights, budget alert accents |
-| `--surface-sage` | `#DCE8DC` | Soft Sage chips, verified-within-budget badges |
-| `--text-primary` | `#172522` | Charcoal body & heading text (high contrast on `#F6F4EE` / `#FFFFFF`) |
-| `--text-muted` | `#52635E` | Secondary metadata & timestamps |
-
-### Typography & Elevation
-- **Editorial Display:** `Fraunces` or `Playfair Display` (via `next/font/google`) for hero headlines and destination titles.
-- **UI & Data Sans:** `Plus Jakarta Sans` or `Geist` with `tabular-nums` for INR (`₹`) figures, budgets, and timelines.
-- **Radii & Borders:** `rounded-2xl` (`16px`) / `rounded-3xl` (`24px`) bento cards with subtle `1px solid rgba(23, 37, 34, 0.08)` borders; minimal shadows; `prefers-reduced-motion` respected on all Framer Motion transitions.
+**Direction:** Contemporary Travel Editorial — serene, destination-focused, warm, and transparent.  
+**Brand Identity:** **Roamora — Intelligent AI Travel Concierge** (*Less planning. More exploring.*)  
+**Visual Reference:** Landing page establishes an editorial travel presence; workspace preview and Phase 8 workspace adapt the 3-column bento reference (`media_1796406793367_8b455e65.jpg`).
 
 ---
 
-## 2. Landing Page (`/`) Wireframe
-
-```text
-+-----------------------------------------------------------------------+
-| [Roamora Logo]   Destinations   How It Works   [Start Planning ->]    |
-+-----------------------------------------------------------------------+
-|  "Less planning. More exploring." (Editorial Serif Hero)              |
-|  Natural-language input: ["Plan a 5-day family trip to Kerala..."]    |
-|  Quick chips: [Kerala ₹50k] [Goa Weekend] [Jaipur Heritage]           |
-+-----------------------------------------------------------------------+
-|  3-Card Interactive Preview: Budget Solver | Map & Route | MCP Tools  |
-+-----------------------------------------------------------------------+
-|  Featured Destinations (Kochi · Munnar · Alleppey) & Trust Provenance |
-+-----------------------------------------------------------------------+
-```
+## 1. Color Tokens (`frontend/app/globals.css`)
+| Semantic Token | Hex | CSS Variable | Usage |
+|---|---|---|---|
+| **Warm Ivory** | `#F6F4EE` | `--roamora-ivory` (`--background`) | Primary page canvas |
+| **Elevated Paper** | `#FFFFFF` | `--roamora-surface` (`--card`) | Bento cards, composer, chat surface |
+| **Warm Linen** | `#EFECE3` | `--roamora-linen` (`--muted`) | Subtle alternating section bands, skeletons |
+| **Deep Forest** | `#122F29` | `--roamora-forest` (`--primary`) | Primary CTAs, hero backdrop, dark contrast panels |
+| **Pine Green** | `#164E43` | `--roamora-pine` (`--ring`) | Hover states, focus rings, route primary line |
+| **Terracotta** | `#C97652` | `--roamora-terracotta` (`--accent`) | Eyebrow labels, active day ring, secondary accents |
+| **Soft Sage** | `#DCE8DC` | `--roamora-sage` (`--secondary`) | Verified-within-budget badges, tinted bento tiles |
+| **Charcoal** | `#172522` | `--roamora-charcoal` (`--foreground`) | Primary body text (> 13:1 contrast on Ivory/White) |
+| **Muted Slate-Forest** | `#4E5F5A` | `--roamora-muted` | Supporting metadata (> 5.8:1 contrast on Ivory/White) |
+| **Error** | `#B91C1C` | `--roamora-error` (`--destructive`) | Validation & unavailable-backend alerts |
 
 ---
 
-## 3. Chat Workspace (`/chat/[sessionId]`) Wireframe
+## 2. Typography (`frontend/app/layout.tsx`)
+Loaded via `next/font/google` (self-hosted at build time for reproducible offline/Docker builds):
+- **Display Serif (`--font-fraunces`):** `Fraunces` — Hero H1 (`36px` mobile → `68px` desktop, `-0.02em`), section H2s (`30px` → `36px`), destination/card titles (`20px` → `24px`).
+- **Interface Sans (`--font-jakarta`):** `Plus Jakarta Sans` — Body (`14px`–`16px`), navigation, forms, buttons, badges.
+- **Numeric & Mono (`--font-jetbrains-mono`):** `JetBrains Mono` + `.tabular-nums` — Timestamps, step numbers, and INR (`₹`) financial figures.
 
-### Desktop (`>= 1280px` 3-Panel Layout)
-```text
-+------------------+----------------------------+------------------------------+
-| LEFT SIDEBAR     | CENTRAL CONVERSATION       | RIGHT TRAVEL DASHBOARD       |
-| (Collapsible)    |                            | [Overview|Itinerary|Stays|   |
-|                  | [Header: Trip Title/Badge] |  Transport|Budget|Map]       |
-| [+ New Trip]     |                            |                              |
-| [Search trips..] | User: "Plan 5-day Kerala   | +--------------------------+ |
-|                  |  family trip under ₹50k"   | | Variant: [Budget|Bal|Com]| |
-| Recent Trips:    |                            | | Budget Donut (₹46,800)   | |
-| > Kerala Family  | Roamora: [Tool status]     | | Remaining: ₹3,200 (Sage) | |
-|   Goa Weekend    |  Clarification / Editable  | +--------------------------+ |
-|                  |  Assumptions Card          | | Day Pills: (1) 2 3 4 5   | |
-| [Rename][Delete] |  Grounded Narrative        | | 09:00 Fort Kochi Walk    | |
-|                  |                            | | 13:00 Malabar Kitchen    | |
-|                  | [Quick edit chips]         | +--------------------------+ |
-|                  | [Ask or edit itinerary...] | | Interactive Leaflet Map  | |
-+------------------+----------------------------+------------------------------+
-```
+---
 
-### Mobile (`< 1024px`)
-- Sticky top bar with session drawer toggle + segmented **`Chat` | `Dashboard`** switcher so users can toggle seamlessly between conversation and the full itinerary/budget/map dashboard without cramped horizontal scrolling.
+## 3. Spacing, Radius, Elevation & Motion
+- **Radii:** `rounded-xl` (`12px`) for inputs/dropdowns, `rounded-2xl` (`16px`) for dialogs/list rows, `rounded-3xl` (`24px`) for editorial bento cards and composer, `rounded-full` for buttons, pills, and starter chips.
+- **Borders & Elevation:** Subtle `1px solid rgba(18, 47, 41, 0.12)` borders over heavy drop shadows; elevated shadow reserved for the hero prompt composer and modal dialogs.
+- **Motion Rules:** Wrapped in `<MotionConfig reducedMotion="user">` (`MotionProvider.tsx`) plus `@media (prefers-reduced-motion: reduce)` CSS fallback in `globals.css`. No scroll-hijacking, WebGL, or decorative continuous animations.
+
+---
+
+## 4. Shared Components (`frontend/components/`)
+- **Brand:** `RoamoraLogo` (`dark` / `light` / icon-only), `roamora-mark.svg`, `roamora-wordmark.svg`, `app/icon.svg`.
+- **UI Primitives (`ui/`):** `Button`, `Badge`, `Card`, `Tabs`, `Separator`, `ScrollArea`, `Input`, `Textarea`, `Skeleton`, `Dialog`, `DropdownMenu`, `Tooltip`, `ToastProvider` (`useToast`).
+- **Shared (`shared/`):** `SectionHeading`, `EmptyState`, `ErrorState`, `MotionProvider`.
+
+---
+
+## 5. Accessibility & Responsive Breakpoints
+- **WCAG 2.2 AA Principles:** Single `<h1>` per page, semantic `<header>`/`<nav>`/`<main>`/`<footer>` landmarks, native `<button>`/`<a>` with `aria-pressed` on chips/day-pills, `focus-visible` ring on all interactive controls, `aria-live="polite"` on SSE status & toasts.
+- **Verified Viewports:** `320px`, `375px`, `390px`, `768px`, `1024px`, `1440px`, `1920px` — zero horizontal overflow (`scrollWidth <= clientWidth`).
