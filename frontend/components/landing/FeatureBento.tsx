@@ -82,7 +82,7 @@ export function FeatureBento() {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
       <SectionHeading
         eyebrow="BUILT FOR REAL TRIPS"

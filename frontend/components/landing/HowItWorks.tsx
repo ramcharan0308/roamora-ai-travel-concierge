@@ -26,7 +26,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-heading"
-      className="border-t border-[#122F29]/10 bg-white py-16 sm:py-24"
+      className="scroll-mt-20 border-t border-[#122F29]/10 bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

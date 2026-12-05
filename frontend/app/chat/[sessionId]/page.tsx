@@ -12,10 +12,11 @@ import {
   sendSessionMessageStream,
   type ChatSessionDetail,
   type ChatSessionSummary,
+  type EditSummary,
   type PersistedMessage,
 } from "@/lib/chatApi";
 import { consumePendingPrompt, generateClientRequestId } from "@/lib/sessionHandoff";
-import { mapStatusStepToLabel } from "@/lib/workspaceHelpers";
+import { formatTripSummaryText, mapStatusStepToLabel } from "@/lib/workspaceHelpers";
 import type {
   ClarificationRequest,
   Itinerary,
@@ -32,6 +33,7 @@ import {
   type DashboardTabId,
 } from "@/components/workspace/TravelDashboardPanel";
 import { HistoryDialog } from "@/components/workspace/HistoryDialog";
+import { PreferencesDialog } from "@/components/workspace/PreferencesDialog";
 import type { ProgressStep } from "@/components/workspace/PlanningProgress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/shared/StateViews";
@@ -52,6 +54,7 @@ export default function ChatSessionWorkspacePage() {
   const [mobilePane, setMobilePane] = React.useState<"chat" | "dashboard">("chat");
   const [chatWidthPx, setChatWidthPx] = React.useState(400);
   const [historyOpen, setHistoryOpen] = React.useState(false);
+  const [preferencesOpen, setPreferencesOpen] = React.useState(false);
 
   // Server-persisted session state
   const [session, setSession] = React.useState<ChatSessionDetail | null>(null);
@@ -76,6 +79,7 @@ export default function ChatSessionWorkspacePage() {
   const [failure, setFailure] = React.useState<StructuredPlanningFailure | null>(null);
   const [progressSteps, setProgressSteps] = React.useState<ProgressStep[]>([]);
   const [elapsedMs, setElapsedMs] = React.useState<number | null>(null);
+  const [editSummary, setEditSummary] = React.useState<EditSummary | null>(null);
   const [summarizedNotice, setSummarizedNotice] = React.useState<string | null>(null);
   const [sendError, setSendError] = React.useState<string | null>(null);
 
@@ -132,6 +136,7 @@ export default function ChatSessionWorkspacePage() {
       setSendError(null);
       setClarification(null);
       setFailure(null);
+      setEditSummary(null);
       setStreamingReply("");
       setElapsedMs(null);
       setProgressSteps([
@@ -227,9 +232,10 @@ export default function ChatSessionWorkspacePage() {
                 prev.map((s) => (s.status === "active" ? { ...s, status: "failed" } : s))
               );
             },
-            onDone: async () => {
+            onDone: async (payload) => {
               if (activeSessionRef.current !== targetSessionId) return;
               setElapsedMs(performance.now() - startedAt);
+              setEditSummary(payload.edit_summary ?? null);
               setProgressSteps((prev) =>
                 prev.map((s) => (s.status === "active" ? { ...s, status: "completed" } : s))
               );
@@ -297,6 +303,7 @@ export default function ChatSessionWorkspacePage() {
         setStreaming(false);
         setStreamingReply("");
         setProgressSteps([]);
+        setEditSummary(null);
         setSummarizedNotice(null);
 
         setSession(detail);
@@ -413,12 +420,33 @@ export default function ChatSessionWorkspacePage() {
     window.addEventListener("mouseup", onUp);
   };
 
+  const handleCopySummary = async () => {
+    if (!itinerary) return;
+    const text = formatTripSummaryText(itinerary, session?.title || "Roamora Trip");
+    try {
+      await navigator.clipboard.writeText(text);
+      pushToast({
+        title: "Trip summary copied",
+        description: "Ready to paste into messages or notes.",
+        variant: "success",
+      });
+    } catch {
+      pushToast({
+        title: "Clipboard unavailable",
+        description: "Use Print / Save as PDF to export your itinerary.",
+        variant: "error",
+      });
+    }
+  };
+
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#F6F4EE] text-[#172522]">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#F6F4EE] text-[#172522]">
       <WorkspaceHeader
+        sessionId={sessionId}
         title={session?.title || "Trip Concierge"}
         selectedVariant={selectedVariant}
         versionCount={session?.itinerary_versions?.length ?? 0}
+        hasItinerary={Boolean(itinerary)}
         sidebarOpen={sidebarOpenDesktop}
         onToggleSidebar={() => {
           if (window.innerWidth < 1024) setSidebarOpenMobile((p) => !p);
@@ -427,6 +455,8 @@ export default function ChatSessionWorkspacePage() {
         mobilePane={mobilePane}
         onChangeMobilePane={setMobilePane}
         onOpenHistory={() => setHistoryOpen(true)}
+        onOpenPreferences={() => setPreferencesOpen(true)}
+        onCopySummary={() => void handleCopySummary()}
       />
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
@@ -473,6 +503,7 @@ export default function ChatSessionWorkspacePage() {
                 failure={failure}
                 progressSteps={progressSteps}
                 elapsedMs={elapsedMs}
+                editSummary={editSummary}
                 streaming={streaming}
                 streamingReply={streamingReply}
                 summarizedNotice={summarizedNotice}
@@ -536,6 +567,15 @@ export default function ChatSessionWorkspacePage() {
         onOpenChange={setHistoryOpen}
         versions={session?.itinerary_versions ?? []}
         activeItineraryId={itinerary?.itinerary_id}
+      />
+
+      <PreferencesDialog
+        open={preferencesOpen}
+        onOpenChange={setPreferencesOpen}
+        tripRequest={itinerary?.trip_request ?? memory?.trip_request ?? null}
+        memory={memory}
+        streaming={streaming}
+        onApplyPreferences={(msg) => void sendMessage(msg)}
       />
     </div>
   );

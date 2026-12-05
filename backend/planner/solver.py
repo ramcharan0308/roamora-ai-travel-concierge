@@ -156,6 +156,16 @@ def solve_itinerary(
     activities_by_day: Dict[int, List[TravelCandidate]] = {}
     meals_by_day: Dict[int, List[TravelCandidate]] = {}
 
+    rainy_dests: set[str] = set()
+    if weather_by_dest:
+        for dest_name, w in weather_by_dest.items():
+            if w and w.available and w.within_forecast_horizon:
+                rain_high = any((df.precipitation_probability_max or 0) >= 60 for df in w.daily) or (
+                    w.current is not None and (w.current.precipitation or 0) >= 2.0
+                )
+                if rain_high:
+                    rainy_dests.add(dest_name)
+
     for day_idx in range(1, duration + 1):
         d = dest_seq[day_idx - 1]
         is_transfer_day = day_idx in intercity_by_day
@@ -165,7 +175,16 @@ def solve_itinerary(
             target_acts = 1 if is_transfer_day else min(policy.max_activities_per_day, 2 if variant == TripVariant.COMFORT else 3)
         chosen: List[TravelCandidate] = []
         if target_acts > 0:
-            for a in acts_pool.get(d, []):
+            day_acts = list(acts_pool.get(d, []))
+            if d in rainy_dests:
+                must_lower = {m.lower() for m in req.must_visit}
+                day_acts.sort(
+                    key=lambda a: (
+                        0 if a.name.lower() in must_lower else 1,
+                        0 if not a.weather_sensitive else 1,
+                    )
+                )
+            for a in day_acts:
                 if a.candidate_id not in used_act_ids:
                     chosen.append(a)
                     used_act_ids.add(a.candidate_id)

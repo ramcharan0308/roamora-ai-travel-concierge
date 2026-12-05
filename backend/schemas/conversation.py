@@ -80,9 +80,13 @@ class ProgressEvent(BaseModel):
 
 
 class EditSummary(BaseModel):
+    previous_version: Optional[int] = None
+    updated_version: Optional[int] = None
     previous_total_inr: Optional[int] = None
     updated_total_inr: Optional[int] = None
     cost_delta_inr: Optional[int] = None
+    affected_days: List[int] = Field(default_factory=list)
+    category_deltas_inr: Dict[str, int] = Field(default_factory=dict)
     changed_items: List[str] = Field(default_factory=list)
     preserved_decisions: List[str] = Field(default_factory=list)
     new_warnings: List[str] = Field(default_factory=list)

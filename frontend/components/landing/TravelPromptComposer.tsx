@@ -94,7 +94,7 @@ export function TravelPromptComposer({
   };
 
   return (
-    <div id="plan-composer" className={cn("w-full", className)}>
+    <div id="plan-composer" className={cn("w-full scroll-mt-24", className)}>
       <form
         onSubmit={handleSubmit}
         noValidate

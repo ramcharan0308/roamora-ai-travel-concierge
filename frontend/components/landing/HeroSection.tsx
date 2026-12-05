@@ -34,7 +34,7 @@ export function HeroSection({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#122F29]/80 via-[#122F29]/65 to-[#122F29]/92"
+          className="absolute inset-0 bg-gradient-to-b from-[#122F29]/70 via-[#122F29]/55 to-[#122F29]/88"
         />
       </div>
 

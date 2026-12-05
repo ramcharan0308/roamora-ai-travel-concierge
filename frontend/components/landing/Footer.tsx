@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RoamoraLogo } from "@/components/brand/RoamoraLogo";
+import { LANDING_NAV_LINKS } from "@/lib/landingNav";
 
 export function Footer() {
   return (
@@ -19,21 +20,13 @@ export function Footer() {
               Navigation
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-[#4E5F5A]">
-              <li>
-                <a href="#explore" className="hover:text-[#122F29]">
-                  Explore
-                </a>
-              </li>
-              <li>
-                <a href="#how-it-works" className="hover:text-[#122F29]">
-                  How it works
-                </a>
-              </li>
-              <li>
-                <a href="#features" className="hover:text-[#122F29]">
-                  Features
-                </a>
-              </li>
+              {LANDING_NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="hover:text-[#122F29]">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <Link href="/chat" className="hover:text-[#122F29]">
                   My trips

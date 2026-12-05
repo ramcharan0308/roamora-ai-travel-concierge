@@ -67,7 +67,7 @@ export function SuggestedJourneys({ onSelectPrompt }: SuggestedJourneysProps) {
     <section
       id="explore"
       aria-labelledby="explore-heading"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-22 lg:px-8"
     >
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading

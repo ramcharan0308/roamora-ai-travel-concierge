@@ -318,6 +318,18 @@ async def parse_intent_node(state: ConvState) -> Dict[str, Any]:
             parsed.edit_type = rule_parsed.edit_type
         if parsed.target_day is None and rule_parsed.target_day is not None:
             parsed.target_day = rule_parsed.target_day
+        # Ensure targeted edits on an existing itinerary are never downgraded to full regeneration
+        if (
+            current_itin is not None
+            and rule_parsed.intent == IntentType.EDIT_ITINERARY
+            and rule_parsed.edit_type in {"cheaper_hotel", "relax_day", "avoid_candidate"}
+        ):
+            parsed.intent = IntentType.EDIT_ITINERARY
+            parsed.edit_type = rule_parsed.edit_type
+            if rule_parsed.edit_type == "relax_day":
+                parsed.pace = None
+            if parsed.target_day is None:
+                parsed.target_day = rule_parsed.target_day
 
     merged_req = _merge_trip_request(memory.trip_request, parsed)
     return {
@@ -407,27 +419,43 @@ async def gather_candidates_node(state: ConvState) -> Dict[str, Any]:
     unique_dests = list(dict.fromkeys(dest_seq))
 
     try:
-        for d in unique_dests:
-            stays_res = await client.search_stays(d, travelers=(req.adults or 2) + req.children, limit=15, trace_sink=trace)
-            places_res = await client.search_places(d, limit=15, trace_sink=trace)
-            rest_res = await client.search_restaurants(d, limit=10, trace_sink=trace)
-            local_tr_res = await client.search_transport(d, d, limit=5, trace_sink=trace)
+        travelers_count = (req.adults or 2) + req.children
+        dest_tasks = [
+            asyncio.gather(
+                client.search_stays(d, travelers=travelers_count, limit=15, trace_sink=trace),
+                client.search_places(d, limit=15, trace_sink=trace),
+                client.search_restaurants(d, limit=10, trace_sink=trace),
+                client.search_transport(d, d, limit=5, trace_sink=trace),
+                client.get_weather(destination=d, trace_sink=trace),
+            )
+            for d in unique_dests
+        ]
+        dest_results = await asyncio.gather(*dest_tasks)
+        ic_pairs = [
+            (dest_seq[idx - 1], dest_seq[idx])
+            for idx in range(1, len(dest_seq))
+            if dest_seq[idx] != dest_seq[idx - 1]
+        ]
+        ic_results = (
+            await asyncio.gather(
+                *[client.search_transport(orig, dst, limit=5, trace_sink=trace) for orig, dst in ic_pairs]
+            )
+            if ic_pairs
+            else []
+        )
 
+        for d, (stays_res, places_res, rest_res, local_tr_res, w_res) in zip(unique_dests, dest_results):
             for block in (stays_res, places_res, rest_res, local_tr_res):
                 for raw_c in block.get("candidates") or []:
                     cand = TravelCandidate(**raw_c)
                     pool_by_id[cand.candidate_id] = cand
-
-            w_res = await client.get_weather(destination=d, trace_sink=trace)
             w_clean = {k: v for k, v in w_res.items() if k != "raw"}
             weather_by_dest[d] = WeatherData(**w_clean)
 
-        for idx in range(1, len(dest_seq)):
-            if dest_seq[idx] != dest_seq[idx - 1]:
-                ic_res = await client.search_transport(dest_seq[idx - 1], dest_seq[idx], limit=5, trace_sink=trace)
-                for raw_c in ic_res.get("candidates") or []:
-                    cand = TravelCandidate(**raw_c)
-                    pool_by_id[cand.candidate_id] = cand
+        for ic_res in ic_results:
+            for raw_c in ic_res.get("candidates") or []:
+                cand = TravelCandidate(**raw_c)
+                pool_by_id[cand.candidate_id] = cand
 
     except MCPClientError as e:
         degraded = True
@@ -620,9 +648,14 @@ def _apply_targeted_edit(
                 stays_by_night[night] = min(cheaper, key=lambda c: calculate_item_cost(c, req, nights=1).subtotal_inr or 0)
 
     elif parsed.edit_type == "relax_day":
-        td = parsed.target_day or 3
+        td = parsed.target_day or (3 if 3 in acts_by_day else (len(dest_seq) if dest_seq else 1))
         if td in acts_by_day and len(acts_by_day[td]) > 1:
-            acts_by_day[td] = acts_by_day[td][:1]
+            intensity_rank = {"low": 0, "moderate": 1, "high": 2, "unknown": 1}
+            sorted_acts = sorted(
+                acts_by_day[td],
+                key=lambda c: intensity_rank.get(c.walking_intensity.value, 1),
+            )
+            acts_by_day[td] = sorted_acts[:1]
 
     elif parsed.edit_type == "avoid_candidate":
         # Any rejected stay/activity already excluded from `ranked`; swap any excluded item still present
@@ -679,12 +712,48 @@ async def validate_itinerary_node(state: ConvState) -> Dict[str, Any]:
         edit_summary = None
         prev = state.get("current_itinerary")
         if prev is not None:
+            p_ct = prev.category_totals
+            n_ct = valid_itin.category_totals
+            cat_deltas = {
+                "accommodation_inr": n_ct.accommodation_inr - p_ct.accommodation_inr,
+                "transport_inr": n_ct.transport_inr - p_ct.transport_inr,
+                "dining_inr": n_ct.dining_inr - p_ct.dining_inr,
+                "activities_inr": n_ct.activities_inr - p_ct.activities_inr,
+                "contingency_inr": valid_itin.contingency_inr - prev.contingency_inr,
+            }
+            changed_items: List[str] = []
+            for label, key in [
+                ("Accommodation", "accommodation_inr"),
+                ("Transport", "transport_inr"),
+                ("Dining", "dining_inr"),
+                ("Activities", "activities_inr"),
+                ("Contingency", "contingency_inr"),
+            ]:
+                if cat_deltas[key] != 0:
+                    changed_items.append(f"{label}: ₹{cat_deltas[key]:+,}")
+            prev_days_map = {
+                d.day_number: [i.candidate_id for i in d.items] for d in prev.days
+            }
+            affected_days = [
+                d.day_number
+                for d in valid_itin.days
+                if prev_days_map.get(d.day_number) != [i.candidate_id for i in d.items]
+            ]
+            if not changed_items and affected_days:
+                changed_items.append(f"Schedule updated on Day {', '.join(str(d) for d in affected_days)}")
+            preserved = list((state.get("memory") or TripMemory()).accepted_decisions)
+            if cat_deltas["accommodation_inr"] == 0:
+                preserved.append("Accepted accommodation selections preserved")
             edit_summary = EditSummary(
+                previous_version=prev.version,
+                updated_version=valid_itin.version,
                 previous_total_inr=prev.total_estimated_inr,
                 updated_total_inr=valid_itin.total_estimated_inr,
                 cost_delta_inr=valid_itin.total_estimated_inr - prev.total_estimated_inr,
-                changed_items=[f"Updated itinerary to v{valid_itin.version}"],
-                preserved_decisions=(state.get("memory") or TripMemory()).accepted_decisions,
+                affected_days=affected_days,
+                category_deltas_inr=cat_deltas,
+                changed_items=changed_items or [f"Updated itinerary to v{valid_itin.version}"],
+                preserved_decisions=preserved,
                 new_warnings=f_res.warnings,
             )
         return {
@@ -841,9 +910,19 @@ async def narrate_node(state: ConvState) -> Dict[str, Any]:
         )
         edit_sum = state.get("edit_summary")
         if edit_sum and edit_sum.cost_delta_inr is not None:
+            delta_label = (
+                f"savings of ₹{abs(edit_sum.cost_delta_inr):,}"
+                if edit_sum.cost_delta_inr < 0
+                else (
+                    f"increase of ₹{edit_sum.cost_delta_inr:,}"
+                    if edit_sum.cost_delta_inr > 0
+                    else "no cost change"
+                )
+            )
+            diff_detail = f" ({'; '.join(edit_sum.changed_items)})" if edit_sum.changed_items else ""
             base_summary = (
                 f"Updated itinerary (v{itin.version}): previous ₹{edit_sum.previous_total_inr:,}, "
-                f"new ₹{edit_sum.updated_total_inr:,} (delta ₹{edit_sum.cost_delta_inr:+,}). " + base_summary
+                f"new ₹{edit_sum.updated_total_inr:,} ({delta_label}){diff_detail}. " + base_summary
             )
         return {
             "assistant_response": base_summary,

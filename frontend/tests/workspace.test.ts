@@ -6,6 +6,7 @@ import {
   extractMapMarkers,
   extractStayGroups,
   extractTransportSegments,
+  formatTripSummaryText,
   mapStatusStepToLabel,
   reconcileBudget,
 } from "../lib/workspaceHelpers.ts";
@@ -205,4 +206,12 @@ test("deriveContextualActions and mapStatusStepToLabel return grounded labels", 
   const actions = deriveContextualActions(SAMPLE_ITINERARY, null);
   assert.ok(actions.includes("Make day 2 more relaxed."));
   assert.equal(mapStatusStepToLabel("solve_budget"), "Validating estimated expenses");
+});
+
+test("formatTripSummaryText formats itinerary totals and disclaimers without secrets", () => {
+  const summary = formatTripSummaryText(SAMPLE_ITINERARY, "Kerala Family Trip");
+  assert.match(summary, /Kerala Family Trip/);
+  assert.match(summary, /₹15,000/);
+  assert.match(summary, /Fort Kochi Courtyard Stay/);
+  assert.match(summary, /indicative planning estimates/);
 });
