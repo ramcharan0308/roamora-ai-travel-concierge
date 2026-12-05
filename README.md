@@ -1,410 +1,226 @@
-# 🌍 Roamora — Intelligent AI Travel Concierge
+# Roamora — Intelligent AI Travel Concierge
 
 **Less planning. More exploring.**
 
-An intelligent travel planning application that generates personalized trip itineraries using AI agents, real-time data, and interactive maps.
+Roamora is a constraint-first, MCP-grounded conversational AI travel concierge that transforms natural-language trip requests into **budget-validated, route-feasible, multi-variant itineraries** (`Budget`, `Balanced`, and `Comfort`) with real-time SSE streaming, persistent session memory, and interactive maps.
 
-## 📸 Preview
+![Roamora Conversational Workspace](docs/screenshots/phase8-workspace-overview.png)
+*Roamora 3-panel conversational workspace showing a validated 5-day Kerala family itinerary under ₹50,000, SVG budget breakdown, and interactive map.*
 
-![Roamora App - Paris Itinerary](./screenshots/Screenshot%202025-11-23%20at%203.12.20%20AM.png)
-
-*AI-generated 3-day Paris itinerary with interactive map, weather forecasts, and optimized routes*
-
----
-
-![Project Banner](https://img.shields.io/badge/Status-Active-success) ![Python](https://img.shields.io/badge/Python-3.11+-blue) ![Next.js](https://img.shields.io/badge/Next.js-16.0-black) ![License](https://img.shields.io/badge/License-MIT-green)
-
-## 📋 Table of Contents
-
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Architecture](#-architecture)
-- [Prerequisites](#-prerequisites)
-- [Installation](#-installation)
-- [API Keys Setup](#-api-keys-setup)
-- [Running the Application](#-running-the-application)
-- [Project Structure](#-project-structure)
-- [How It Works](#-how-it-works)
-- [Future Enhancements](#-future-enhancements)
+[![Python](https://img.shields.io/badge/Python-3.11+-164E43)](https://www.python.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-122F29)](https://nextjs.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.165.1-164E43)](https://fastapi.tiangolo.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-C97652)](./LICENSE)
 
 ---
 
-## ✨ Features
+## Table of Contents
 
-- 🤖 **AI-Powered Itinerary Generation** - Uses Google Gemini to create personalized travel plans
-- 🗺️ **Interactive Map** - Visualize attractions, restaurants, and optimized routes
-- 🌤️ **Real-Time Weather** - Get weather forecasts for your destination
-- 🍽️ **Restaurant Recommendations** - Discover top-rated dining options
-- 🚗 **Route Optimization** - Optimized travel routes using Google Routes API
-- 💬 **AI Chatbot** - Ask questions about your itinerary
-- 📱 **Responsive UI** - Beautiful, modern interface built with Next.js and Tailwind CSS
-
----
-
-## 🛠️ Tech Stack
-
-### **Backend**
-| Technology | Purpose | Version |
-|-----------|---------|---------|
-| **Python** | Core language | 3.11+ |
-| **FastAPI** | Web framework for HTTP endpoints | Latest |
-| **FastMCP** | Model Context Protocol server | Latest |
-| **LangGraph** | Agent orchestration framework | Latest |
-| **LangChain** | LLM integration | Latest |
-| **Google Gemini** | Large Language Model | gemini-3.5-flash-lite |
-| **Uvicorn** | ASGI server | Latest |
-
-### **Frontend**
-| Technology | Purpose | Version |
-|-----------|---------|---------|
-| **Next.js** | React framework | 16.4.6 |
-| **React** | UI library | 19.2.0 |
-| **TypeScript** | Type safety | 5.x |
-| **Tailwind CSS** | Styling | 4.x |
-| **Shadcn UI** | Component library | Latest |
-| **Leaflet** | Interactive maps | 1.9.4 |
-| **Framer Motion** | Animations | 12.23.24 |
-| **Lucide React** | Icons | Latest |
-
-### **APIs Used**
-- **Geoapify** - Geocoding and place search
-- **Open-Meteo** - Weather forecasts
-- **Foursquare** - Attraction and restaurant data
-- **Google Routes API** - Route optimization
-- **Google Gemini API** - AI-powered content generation
+- [Problem Statement](#problem-statement)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [LangGraph Conversational Workflow](#langgraph-conversational-workflow)
+- [MCP Tool Architecture](#mcp-tool-architecture)
+- [Deterministic Budget & Feasibility Validation](#deterministic-budget--feasibility-validation)
+- [Database & Memory Architecture](#database--memory-architecture)
+- [Local Docker Setup](#local-docker-setup)
+- [Environment Variables](#environment-variables)
+- [Testing & Verification](#testing--verification)
+- [Demonstration Conversation & Verified Results](#demonstration-conversation--verified-results)
+- [Business Applications & Market Research](#business-applications--market-research)
+- [Supported Coverage & Limitations](#supported-coverage--limitations)
+- [Production Deployment](#production-deployment)
+- [License & Acknowledgments](#license--acknowledgments)
 
 ---
 
-## 🏗️ Architecture
+## Problem Statement
 
-The application uses a **multi-agent architecture** powered by LangGraph:
+Planning a multi-stop family trip under a fixed budget typically requires 8–15 browser tabs across OTAs, maps, weather forecasts, and spreadsheets. General-purpose AI chatbots often hallucinate unavailable venues, underestimate mountain/inter-city drive times, and silently exceed the user's budget during follow-up edits.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        User Input                            │
-│                    (Destination Name)                        │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   FastAPI Backend                            │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │              LangGraph Agent Workflow                 │  │
-│  │                                                       │  │
-│  │  1. Geocoder Node      → Get coordinates             │  │
-│  │  2. Weather Node       → Fetch weather forecast      │  │
-│  │  3. Places Node        → Search attractions/restaurants│ │
-│  │  4. Route Node         → Optimize travel route       │  │
-│  │  5. Cost Node          → Estimate travel costs       │  │
-│  │  6. Synthesizer Node   → Generate AI itinerary       │  │
-│  └───────────────────────────────────────────────────────┘  │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Next.js Frontend                          │
-│  - Interactive Map (Leaflet)                                │
-│  - Itinerary Cards (Shadcn UI)                              │
-│  - AI Chatbot                                               │
-└─────────────────────────────────────────────────────────────┘
+Roamora solves this by separating **LLM natural-language understanding** (`LangGraph` + `Groq / Gemini`) from a **pure-Python deterministic budget and route-feasibility solver** over a credential-isolated **FastMCP** tool server.
+
+---
+
+## Key Features
+
+- **Conversational Trip Workspace (`/chat`, `/chat/[sessionId]`):** Editorial 3-panel layout with collapsible session sidebar, resizable chat stream, and multi-tab travel dashboard (`Overview`, `Itinerary`, `Stays`, `Transport`, `Budget`, `Variants`, `Map`).
+- **Scoped Follow-Up Editing (`v1 → v2 → v3`):** Preserves accepted choices (such as a swapped cheaper hotel) across subsequent edits and surfaces deterministic category deltas (`ChangeSummaryCard`).
+- **Deterministic INR Budget & Feasibility Engine:** Enforces integer INR budget ceilings, chronological city continuity, Haversine route-duration bounds, contingency reserves, and weather-adaptive indoor prioritization.
+- **Three Feasible Variants Simultaneously:** Generates `Budget`, `Balanced`, and `Comfort` itinerary options per planning turn.
+- **Independent FastMCP Tool Server (`roamora-mcp`):** 11 typed travel, weather, routing, and validation tools isolated from LLM credentials.
+- **Persistent Sessions & Real-Time SSE:** Async SQLAlchemy + Alembic (`SQLite` local / `PostgreSQL` production), signed `HttpOnly` anonymous ownership cookies, atomic turn lease locking, context summarization, A4 `/print` PDF export, and clipboard summary export.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | Next.js `16.4.6`, React `19.2.0`, TypeScript, Tailwind CSS `4.x`, Leaflet `1.9.4`, Framer Motion, Lucide React |
+| **Backend** | Python `3.11`, FastAPI `0.165.1`, LangGraph `1.2.25`, LangChain (`langchain-groq`, `langchain-google-genai`), Pydantic `2.14.4` |
+| **MCP Server** | `FastMCP 4.2.6` (Streamable HTTP transport, 11 typed tools) |
+| **Database** | SQLAlchemy `2.0.58` (async), Alembic `1.20.1`, `aiosqlite` (local), `asyncpg` + `psycopg` (PostgreSQL) |
+| **External APIs** | Groq (`openai/gpt-oss-120b`), Google Gemini (`gemini-3.5-flash-lite`), Open-Meteo, Geoapify, Google Routes API |
+
+---
+
+## System Architecture
+
+```text
+Browser (HTTPS / Same-Origin)
+   │
+   ▼
+[roamora-frontend]  Next.js 16.4.6 + Same-Origin Proxy (/api/*)
+   │
+   ▼
+[roamora-backend]   FastAPI + 11-Node LangGraph + Deterministic Solver
+   ├──▶ [roamora-mcp]      FastMCP Server (11 Travel/Weather/Route Tools)
+   ├──▶ [Database]         SQLite (local) / PostgreSQL 16 (production)
+   └──▶ [LLM Providers]    Groq (primary) + Google Gemini (fallback) + Mock
 ```
 
-### **Agent Workflow Explained**
-
-The backend uses **LangGraph** to orchestrate a series of specialized agents:
-
-1. **Geocoder Agent** - Converts destination name to coordinates
-2. **Weather Agent** - Fetches 3-day weather forecast
-3. **Places Agent** - Searches for attractions and restaurants (50km radius with fallback)
-4. **Route Agent** - Calculates optimized route using Google Routes API
-5. **Cost Agent** - Estimates travel costs
-6. **Synthesizer Agent** - Uses Google Gemini to generate a structured JSON itinerary
-
-Each agent is a **node** in the graph, and they execute sequentially, passing state between them.
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) and [docs/API_CONTRACTS.md](./docs/API_CONTRACTS.md) for full details.
 
 ---
 
-## 📦 Prerequisites
+## LangGraph Conversational Workflow
 
-Before you begin, ensure you have the following installed:
+`backend/conversational_graph.py` implements an **11-node conditional LangGraph** (`ProviderController` with Groq primary, Gemini fallback, and deterministic mock support):
 
-- **Python 3.11+** - [Download](https://www.python.org/downloads/)
-- **Node.js 18+** - [Download](https://nodejs.org/)
-- **npm** or **pnpm** - Comes with Node.js
+1. Parses user intent, trip parameters, and edit scope (`full_plan`, `cheaper_stay`, `relax_day`, `exclude_item`, `qa_only`).
+2. Triggers clarification when essential constraints (e.g., party composition, origin/end city, budget scope) are missing.
+3. Dispatches parallel MCP candidate/weather/route retrieval across `roamora-mcp`.
+4. Invokes the deterministic solver to produce `Budget`, `Balanced`, and `Comfort` variants with category deltas (`EditSummary`).
+5. Answers grounded Q&A directly from persisted itinerary state without unnecessary regeneration.
 
 ---
 
-## 🚀 Installation
+## MCP Tool Architecture
 
-### 1. Clone the Repository
+`roamora-mcp` runs as a separate service (`backend/mcp_server/`) over Streamable HTTP (`/mcp`) with **11 typed tools** and `TRAVEL_DATA_MODE=auto|live|fixture`:
+
+- LLM credentials (`GROQ_API_KEY`, `GOOGLE_API_KEY`) are **never** passed to `roamora-mcp` (`backend/.env.mcp.example`).
+- Weather, geocoding, place search, and route-matrix tools support live APIs with automatic circuit-breaker and Haversine/curated fallbacks.
+
+See [docs/MCP_ARCHITECTURE.md](./docs/MCP_ARCHITECTURE.md) and [docs/MCP_TOOLS.md](./docs/MCP_TOOLS.md).
+
+---
+
+## Deterministic Budget & Feasibility Validation
+
+All arithmetic and feasibility checks run in pure Python (`backend/planner/`):
+
+- **Integer INR Accounting:** Sums stays, inter-city/local transport, meals, activities, and integer basis-point contingency (`budget.py`, `pricing.py`).
+- **Feasibility & Repair (`feasibility.py`, `solver.py`):** Enforces budget ceilings, chronological city continuity, daily travel-duration limits (including Move E duration repair), and weather-adaptive indoor prioritization.
+- **Infeasibility Detection:** Returns structured `BUDGET_INFEASIBLE` diagnostics with minimum viable budget estimates rather than fabricating impossible plans.
+
+---
+
+## Database & Memory Architecture
+
+- **Schema & Migrations (`backend/db/models.py`, `backend/migrations/`):** `ChatSession`, `ChatMessage`, and `ItineraryRecord` managed via Alembic (`0001` + `0002_turn_lease_reservation`).
+- **Concurrency & Idempotency:** Atomic lease-based turn reservation (`TURN_LEASE_SECONDS=120`) with fencing tokens (`TURN_SUPERSEDED`) and `client_request_id` deduplication.
+- **Security:** HMAC-SHA256 signed `HttpOnly` `roamora_owner` cookies, CSRF origin verification, sliding-window rate limiting, and constraint-preserving `TripMemory` context summarization (`backend/services/context_manager.py`).
+
+See [docs/DATABASE_DESIGN.md](./docs/DATABASE_DESIGN.md) and [docs/PERSISTENCE_ARCHITECTURE.md](./docs/PERSISTENCE_ARCHITECTURE.md).
+
+---
+
+## Local Docker Setup
+
+### Prerequisites
+- Docker Desktop / Docker Engine with `docker compose`
+- (Optional for live LLM mode) Groq and/or Google Gemini API keys
+
+### Run with Docker Compose
 
 ```bash
-git clone https://github.com/yourusername/inkle.git
-cd inkle
+git clone https://github.com/ramcharan0308/roamora-ai-travel-concierge.git
+cd roamora-ai-travel-concierge
+
+cp backend/.env.example backend/.env
+cp backend/.env.mcp.example backend/.env.mcp
+
+docker compose up --build -d
 ```
 
-### 2. Backend Setup
+Services start on:
+- **Frontend:** `http://localhost:3000`
+- **Backend Health:** `http://localhost:8000/health`
+- **MCP Server (internal Docker network):** `http://mcp:8001/mcp`
 
-```bash
-# Navigate to backend directory
-cd backend
-
-# Create a virtual environment (recommended)
-python -m venv venv
-
-# Activate virtual environment
-# On macOS/Linux:
-source venv/bin/activate
-# On Windows:
-venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### 3. Frontend Setup
-
-```bash
-# Navigate to frontend directory
-cd ../frontend
-
-# Install dependencies
-npm install
-# or
-pnpm install
-```
+See [docs/DOCKER_SETUP.md](./docs/DOCKER_SETUP.md) for local non-Docker and offline fixture modes.
 
 ---
 
-## 🔑 API Keys Setup
+## Environment Variables
 
-You'll need to obtain API keys from the following services:
+Use `backend/.env.example` and `backend/.env.mcp.example` as templates. **Never commit real `.env` files.**
 
-### **Required API Keys**
-
-| Service | Purpose | Get API Key |
-|---------|---------|-------------|
-| **Google Gemini** | AI itinerary generation | [Google AI Studio](https://aistudio.google.com/app/apikey) |
-| **Geoapify** | Geocoding & place search | [Geoapify](https://www.geoapify.com/) |
-| **Foursquare** | Attraction & restaurant data | [Foursquare Developers](https://foursquare.com/developers/) |
-| **Google Routes API** | Route optimization | [Google Cloud Console](https://console.cloud.google.com/) |
-
-### **Setup Instructions**
-
-1. Create a `.env` file in the `backend` directory:
-
-```bash
-cd backend
-touch .env
-```
-
-2. Add your API keys to the `.env` file:
-
-```env
-# Google Gemini API Key
-GOOGLE_API_KEY=your_gemini_api_key_here
-
-# Geoapify API Key
-GEOAPIFY_API_KEY=your_geoapify_api_key_here
-
-# Foursquare API Key
-FOURSQUARE_API_KEY=your_foursquare_api_key_here
-
-# Google Routes API Key (from Google Cloud Console)
-GOOGLE_ROUTES_API_KEY=your_google_routes_api_key_here
-```
-
-### **How to Get Each API Key**
-
-#### **1. Google Gemini API Key**
-1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
-2. Sign in with your Google account
-3. Click "Create API Key"
-4. Copy the key and paste it into your `.env` file
-
-#### **2. Geoapify API Key**
-1. Go to [Geoapify](https://www.geoapify.com/)
-2. Sign up for a free account
-3. Navigate to "My Projects" → "API Keys"
-4. Copy your API key
-
-#### **3. Foursquare API Key**
-1. Go to [Foursquare Developers](https://foursquare.com/developers/)
-2. Create a new app
-3. Copy your API key from the app dashboard
-
-#### **4. Google Routes API Key**
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project (or select existing)
-3. Enable the **Routes API**
-4. Go to "Credentials" → "Create Credentials" → "API Key"
-5. Copy the API key
+- **Backend (`backend/.env`):** `GROQ_API_KEY`, `GOOGLE_API_KEY`, `LLM_MODE`, `TRAVEL_DATA_MODE`, `DATABASE_URL`, `MCP_SERVER_URL`, `SESSION_SIGNING_SECRET`, `CORS_ALLOWED_ORIGINS`, `ROAMORA_ENV`
+- **MCP (`backend/.env.mcp`):** `GEOAPIFY_KEY`, `GOOGLE_MAPS_API_KEY`, `TRAVEL_DATA_MODE`, `MCP_HOST`, `MCP_PORT`
+- **Frontend:** `BACKEND_INTERNAL_URL` (server-side proxy target only; no LLM or travel keys exposed to browser)
 
 ---
 
-## 🏃 Running the Application
-
-### **1. Start the Backend Server**
+## Testing & Verification
 
 ```bash
-# From the backend directory
-cd backend
-python -m backend.server
-```
+# Backend unit & integration tests (79 tests)
+docker exec roamora-backend pytest -p no:cacheprovider -v backend/tests
 
-The backend will start on `http://localhost:8000`
-
-### **2. Start the Frontend Server**
-
-```bash
-# From the frontend directory (in a new terminal)
+# Frontend unit tests, typecheck, lint & production build
 cd frontend
-npm run dev
-# or
-pnpm dev
-```
-
-The frontend will start on `http://localhost:3000`
-
-### **3. Access the Application**
-
-Open your browser and navigate to:
-```
-http://localhost:3000
+node --test tests/workspace.test.ts
+npx tsc --noEmit
+npx eslint . --quiet
+npm run build
 ```
 
 ---
 
-## 📁 Project Structure
+## Demonstration Conversation & Verified Results
 
-```
-inkle/
-├── backend/
-│   ├── tools/
-│   │   ├── geocoding.py       # Geoapify geocoding
-│   │   ├── weather.py         # Open-Meteo weather API
-│   │   ├── places.py          # Foursquare places search
-│   │   ├── routing.py         # Google Routes API
-│   │   └── costs.py           # Cost estimation
-│   ├── graph.py               # LangGraph agent workflow
-│   ├── server.py              # FastAPI + FastMCP server
-│   ├── llm_factory.py         # Google Gemini LLM setup
-│   ├── requirements.txt       # Python dependencies
-│   └── .env                   # API keys (not in repo)
-│
-├── frontend/
-│   ├── app/
-│   │   ├── page.tsx           # Main page
-│   │   ├── layout.tsx         # Root layout
-│   │   └── globals.css        # Global styles
-│   ├── components/
-│   │   ├── MapComponent.tsx   # Leaflet map
-│   │   ├── ItineraryCards.tsx # Itinerary display
-│   │   ├── Chatbot.tsx        # AI chatbot
-│   │   └── ui/                # Shadcn UI components
-│   ├── lib/
-│   │   └── useMCP.ts          # API client hook
-│   └── package.json           # Node dependencies
-│
-└── README.md
-```
+Primary assessment prompt: ***"Plan a 5-day family trip to Kerala under ₹50,000."***
+
+1. **Clarification:** Confirms party size (2 adults, 2 children aged 8 and 11), start/end city (Kochi), and within-Kerala budget scope.
+2. **Initial Plan (`v1`):** Generates a 5-day `Kochi → Munnar → Alleppey` itinerary with stays, transfers, meals, activities, contingency, map markers, and 3 variants.
+3. **Scoped Edits (`v2 → v3`):** *"Find a cheaper hotel"* lowers total cost, and *"Make day 3 more relaxed"* adjusts Day 3 pacing while preserving the accepted cheaper stay.
+4. **Grounded Q&A & Exclusions:** Answers *"How much are we spending on transport?"* from state and persists *"Do not include the houseboat."*
+
+**Verified Prototype Metrics:**
+- **Phase 9 Deterministic Run:** `v1` Balanced **₹48,921** → `v2` **₹47,196** (`-₹1,725`) → `v3` **₹46,506** (`-₹690`); `1,427.4 ms` for 18 parallel MCP calls.
+- **Phase 10 Live Groq SSE Run:** `v1` **₹49,473** → `v2` **₹47,748** (`-₹1,725`) → `v3` **₹47,748**; `~27–37 ms` time-to-first-status SSE event.
 
 ---
 
-## 🧠 How It Works
+## Business Applications & Market Research
 
-### **1. User Input**
-User enters a destination (e.g., "Paris", "Tokyo", "Mysore")
+Roamora is architected for **B2B-first commercialization** (Travel Agency Copilot SaaS, White-Label OTA/Hotel Concierge, and MCP-isolated Planning APIs) alongside its consumer showcase:
 
-### **2. Agent Workflow Execution**
-
-The LangGraph workflow executes the following nodes sequentially:
-
-```python
-# Simplified workflow
-workflow = StateGraph(AgentState)
-
-workflow.add_node("geocoder", geocode_node)           # Get coordinates
-workflow.add_node("fetch_weather", weather_node)      # Fetch weather
-workflow.add_node("fetch_places", places_node)        # Search attractions
-workflow.add_node("calculate_route", route_node)      # Optimize route
-workflow.add_node("calculate_cost", cost_node)        # Estimate costs
-workflow.add_node("synthesizer", synthesizer_node)    # Generate itinerary
-
-workflow.set_entry_point("geocoder")
-workflow.add_edge("geocoder", "fetch_weather")
-workflow.add_edge("fetch_weather", "fetch_places")
-workflow.add_edge("fetch_places", "calculate_route")
-workflow.add_edge("calculate_route", "calculate_cost")
-workflow.add_edge("calculate_cost", "synthesizer")
-workflow.add_edge("synthesizer", END)
-```
-
-### **3. AI Synthesis**
-
-The **Synthesizer Node** uses Google Gemini to:
-- Analyze all gathered data (weather, places, routes, costs)
-- Generate a structured JSON itinerary
-- Create day-by-day plans with activities
-- Provide descriptions for each attraction
-
-### **4. Frontend Rendering**
-
-The Next.js frontend:
-- Displays itinerary in beautiful cards
-- Renders an interactive Leaflet map with markers
-- Shows optimized route as a polyline
-- Provides an AI chatbot for questions
+- **Consolidated Business Assessment:** [docs/ROAMORA_BUSINESS_ASSESSMENT.md](./docs/ROAMORA_BUSINESS_ASSESSMENT.md)
+- **Executive Summary:** [docs/EXECUTIVE_SUMMARY.md](./docs/EXECUTIVE_SUMMARY.md)
+- **Research Suite:** [MARKET_RESEARCH.md](./docs/research/MARKET_RESEARCH.md) · [COMPETITOR_ANALYSIS.md](./docs/research/COMPETITOR_ANALYSIS.md) · [BUSINESS_BENEFITS.md](./docs/research/BUSINESS_BENEFITS.md) · [BUSINESS_MODEL.md](./docs/research/BUSINESS_MODEL.md) · [PRODUCT_ROADMAP.md](./docs/research/PRODUCT_ROADMAP.md) · [PROTOTYPE_CASE_STUDY.md](./docs/research/PROTOTYPE_CASE_STUDY.md) · [SOURCE_REGISTER.md](./docs/research/SOURCE_REGISTER.md)
 
 ---
 
-## 📊 Business Value & Market Research
+## Supported Coverage & Limitations
 
-Roamora is designed both as a consumer AI travel concierge and as a **B2B-first Agent Copilot & MCP-grounded Planning API** for travel agencies, DMCs, regional OTAs, and hospitality brands:
-
-- **Consolidated Business Assessment:** [`docs/ROAMORA_BUSINESS_ASSESSMENT.md`](./docs/ROAMORA_BUSINESS_ASSESSMENT.md)
-- **Executive Summary:** [`docs/EXECUTIVE_SUMMARY.md`](./docs/EXECUTIVE_SUMMARY.md)
-- **Research Suite (`docs/research/`):** [`MARKET_RESEARCH.md`](./docs/research/MARKET_RESEARCH.md) · [`COMPETITOR_ANALYSIS.md`](./docs/research/COMPETITOR_ANALYSIS.md) · [`BUSINESS_BENEFITS.md`](./docs/research/BUSINESS_BENEFITS.md) · [`BUSINESS_MODEL.md`](./docs/research/BUSINESS_MODEL.md) · [`PRODUCT_ROADMAP.md`](./docs/research/PRODUCT_ROADMAP.md) · [`PROTOTYPE_CASE_STUDY.md`](./docs/research/PROTOTYPE_CASE_STUDY.md) · [`SOURCE_REGISTER.md`](./docs/research/SOURCE_REGISTER.md)
+- **Curated Destination Coverage:** Deterministic budget validation currently uses **93 curated Kerala candidates** across **Kochi, Munnar, and Alleppey** (`27` stays, `36` activities, `18` dining, `12` transport options), rather than worldwide live inventory.
+- **Pricing & Availability:** Displayed INR totals are **indicative planning estimates** for demonstration purposes—not live hotel/transport availability or guaranteed future booking prices.
+- **Weather & Routing:** Live Open-Meteo forecasts apply to near-term dates; longer-range queries use seasonal/heuristic fallbacks, and road durations fall back to Haversine estimates when external route APIs are restricted.
 
 ---
 
-## 🔮 Future Enhancements
+## Production Deployment
 
-- [ ] **Hotel Search** - Integrate Amadeus or Google Hotels API
-- [ ] **PDF Export** - Download itinerary as PDF
-- [ ] **User Accounts** - Save and manage multiple trips
-- [ ] **Docker Deployment** - Containerize the application
-- [ ] **Multi-day Itineraries** - Support for longer trips
-- [ ] **Budget Customization** - Filter by budget preferences
+See [docs/HOSTING_DECISION.md](./docs/HOSTING_DECISION.md) and [docs/PRODUCTION_READINESS.md](./docs/PRODUCTION_READINESS.md) for the multi-service production topology (`Next.js` public frontend → private `FastAPI` backend → private `FastMCP` + `PostgreSQL`), environment requirements, and release checklist ([docs/RELEASE_CHECKLIST.md](./docs/RELEASE_CHECKLIST.md)).
 
 ---
 
-## 🤝 Contributing
+## License & Acknowledgments
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 🙏 Acknowledgments
-
-- **LangGraph** for the agent orchestration framework
-- **FastMCP** for the Model Context Protocol implementation
-- **Google Gemini** for AI-powered content generation
-- **Shadcn UI** for beautiful React components
-- **Leaflet** for interactive maps
-
----
-
-## 📧 Contact
-
-For questions or feedback, please open an issue on GitHub.
-
----
-
-**Happy Travels! 🌍✈️**
+Licensed under the **MIT License** ([LICENSE](./LICENSE)).  
+Built with **LangGraph**, **FastMCP**, **FastAPI**, **Next.js**, **Groq**, **Google Gemini**, **Open-Meteo**, **Geoapify**, and **Leaflet**.
