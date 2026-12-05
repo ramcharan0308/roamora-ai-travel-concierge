@@ -15,7 +15,7 @@ def main() -> None:
         default=os.getenv("MCP_TRANSPORT", "streamable-http"),
     )
     parser.add_argument("--host", default=os.getenv("MCP_HOST", "0.0.0.0"))
-    parser.add_argument("--port", type=int, default=int(os.getenv("MCP_PORT", "8001")))
+    parser.add_argument("--port", type=int, default=int(os.getenv("MCP_PORT") or os.getenv("PORT") or "8001"))
     args = parser.parse_args()
 
     if args.transport == "stdio":

@@ -1,15 +1,24 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+
+export interface LegacyPlaceResult {
+  name?: string;
+  lat: number;
+  lon: number;
+  address?: string;
+  rating?: number | string;
+  categories?: string[];
+}
 
 export interface ItineraryResult {
   destination: string;
   coordinates?: { lat: number; lon: number; formatted?: string };
   final_itinerary: string;
-  structured_itinerary?: any; // New structured data
-  weather?: any;
-  places?: any[];
-  restaurants?: any[];
-  route?: any;
-  costs?: any;
+  structured_itinerary?: Record<string, unknown>; // New structured data
+  weather?: Record<string, unknown>;
+  places?: LegacyPlaceResult[];
+  restaurants?: LegacyPlaceResult[];
+  route?: Record<string, unknown>;
+  costs?: Record<string, unknown>;
 }
 
 export const useMCP = () => {
@@ -53,8 +62,8 @@ export const useMCP = () => {
 
       const data = await response.json();
       setResult(data);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }

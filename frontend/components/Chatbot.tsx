@@ -10,7 +10,7 @@ interface Message {
 }
 
 interface ChatbotProps {
-    context: any;
+    context: Record<string, unknown>;
 }
 
 export function Chatbot({ context }: ChatbotProps) {

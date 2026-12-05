@@ -3,7 +3,7 @@
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Icon, DivIcon } from 'leaflet';
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 // Fix for default marker icon in Next.js
 const defaultIcon = new Icon({
@@ -24,10 +24,19 @@ const createNumberedIcon = (number: number) => {
     });
 };
 
+interface LegacyMapPlace {
+    name?: string;
+    lat: number;
+    lon: number;
+    address?: string;
+    rating?: number | string;
+    categories?: string[];
+}
+
 interface MapProps {
-    places: any[];
-    restaurants: any[];
-    route: any;
+    places: LegacyMapPlace[];
+    restaurants: LegacyMapPlace[];
+    route: unknown;
     center: { lat: number; lon: number } | null;
 }
 
@@ -40,12 +49,14 @@ function RecenterAutomatically({ lat, lon }: { lat: number; lon: number }) {
     return null;
 }
 
-export default function MapComponent({ places, restaurants, route, center }: MapProps) {
-    const [isMounted, setIsMounted] = useState(false);
+const emptySubscribe = () => () => {};
 
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
+export default function MapComponent({ places, restaurants, center }: MapProps) {
+    const isMounted = useSyncExternalStore(
+        emptySubscribe,
+        () => true,
+        () => false,
+    );
 
     if (!isMounted) return <div className="h-full w-full bg-gray-100 animate-pulse rounded-xl" />;
 
