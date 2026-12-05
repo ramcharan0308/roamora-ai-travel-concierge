@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: roamora-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python -m backend.render_entrypoint
+    healthCheckPath: /health
+    envVars:
+      - key: ROAMORA_ENV
+        value: production
+      - key: LLM_MODE
+        value: auto
+      - key: TRAVEL_DATA_MODE
+        value: auto
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: TURN_LEASE_SECONDS
+        value: "120"
+      - key: MCP_INTERNAL_PORT
+        value: "8001"
+      - key: MCP_SERVER_URL
+        value: http://127.0.0.1:8001/mcp
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SIGNING_SECRET
+        generateValue: true
+      - key: ROAMORA_PROXY_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEOAPIFY_KEY
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false

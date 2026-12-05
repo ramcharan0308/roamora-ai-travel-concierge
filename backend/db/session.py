@@ -5,7 +5,7 @@ from typing import AsyncGenerator
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 
-from .config import get_database_url
+from .config import get_database_url_and_ssl
 
 _engine: AsyncEngine | None = None
 _session_factory: async_sessionmaker[AsyncSession] | None = None
@@ -22,11 +22,22 @@ def _configure_sqlite(dbapi_conn, _connection_record) -> None:
 def get_engine() -> AsyncEngine:
     global _engine
     if _engine is None:
-        url = get_database_url()
-        connect_args = {"timeout": 15} if url.startswith("sqlite") else {}
-        _engine = create_async_engine(url, echo=False, future=True, connect_args=connect_args)
+        url, ssl_required = get_database_url_and_ssl()
         if url.startswith("sqlite"):
+            _engine = create_async_engine(url, echo=False, future=True, connect_args={"timeout": 15})
             event.listen(_engine.sync_engine, "connect", _configure_sqlite)
+        else:
+            connect_args = {"ssl": "require"} if ssl_required else {}
+            _engine = create_async_engine(
+                url,
+                echo=False,
+                future=True,
+                pool_size=3,
+                max_overflow=2,
+                pool_pre_ping=True,
+                pool_recycle=300,
+                connect_args=connect_args,
+            )
     return _engine
 
 

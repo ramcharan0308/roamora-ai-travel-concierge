@@ -1,10 +1,12 @@
 from contextlib import asynccontextmanager
+import hmac
 import json
 import os
 from typing import Any, Dict
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 import uvicorn
@@ -53,6 +55,17 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Accept", "Origin"],
 )
+
+
+@app.middleware("http")
+async def verify_proxy_secret_middleware(request: Request, call_next):
+    expected = os.getenv("ROAMORA_PROXY_SECRET", "").strip()
+    if expected and request.url.path.startswith("/api/"):
+        provided = request.headers.get("x-roamora-proxy-secret", "")
+        if not provided or not hmac.compare_digest(provided, expected):
+            return JSONResponse(status_code=403, content={"detail": "Direct backend access is not permitted."})
+    return await call_next(request)
+
 
 app.include_router(chat_sessions_router)
 

@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 import pytest
 
-from backend.db.config import get_database_url, get_sync_database_url
+from backend.db.config import get_database_url, get_database_url_and_ssl, get_sync_database_url
 from backend.server import app
 from backend.services.rate_limit import get_client_ip
 from backend.services.session_ownership import verify_csrf_origin
@@ -65,3 +65,41 @@ def test_trusted_proxy_ip_handling(monkeypatch: pytest.MonkeyPatch) -> None:
         headers={"x-forwarded-for": "198.51.100.1, 10.0.0.5"},
     )
     assert get_client_ip(trusted_req) == "198.51.100.1"
+
+
+def test_neon_ssl_query_param_stripping_and_sync_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(
+        "DATABASE_URL",
+        "postgresql://user:pass@ep-cool-123.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+    )
+    async_url, ssl_required = get_database_url_and_ssl()
+    assert ssl_required is True
+    assert "sslmode=" not in async_url
+    assert "channel_binding=" not in async_url
+    assert async_url.startswith("postgresql+asyncpg://")
+
+    sync_url = get_sync_database_url()
+    assert sync_url.startswith("postgresql+psycopg://")
+    assert "sslmode=require" in sync_url
+
+
+def test_proxy_secret_middleware_blocks_direct_access(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ROAMORA_PROXY_SECRET", "super-secret-proxy-token-123456")
+    client = TestClient(app)
+
+    # Health remains public and minimal
+    h = client.get("/health")
+    assert h.status_code == 200
+    assert h.json() == {"status": "healthy"}
+
+    # Direct /api/* without proxy secret is rejected
+    denied = client.get("/api/chat/sessions")
+    assert denied.status_code == 403
+
+    # Wrong proxy secret is rejected
+    wrong = client.get("/api/chat/sessions", headers={"x-roamora-proxy-secret": "wrong"})
+    assert wrong.status_code == 403
+
+    # Valid proxy secret passes middleware
+    allowed = client.get("/api/chat/sessions", headers={"x-roamora-proxy-secret": "super-secret-proxy-token-123456"})
+    assert allowed.status_code == 200

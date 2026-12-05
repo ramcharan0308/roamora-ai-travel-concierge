@@ -1,5 +1,8 @@
 import { NextRequest } from "next/server";
 
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
 const BACKEND_INTERNAL_URL =
   process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:8000";
 
@@ -16,6 +19,10 @@ async function proxyRequest(
     if (val) {
       headers.set(h, val);
     }
+  }
+  const proxySecret = process.env.ROAMORA_PROXY_SECRET?.trim();
+  if (proxySecret) {
+    headers.set("x-roamora-proxy-secret", proxySecret);
   }
 
   const init: RequestInit = {
