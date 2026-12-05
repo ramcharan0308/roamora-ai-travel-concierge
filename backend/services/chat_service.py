@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import timedelta, timezone
 import json
 import os
 from typing import Any, AsyncGenerator, Dict, List, Optional
 import uuid
 
 from fastapi import HTTPException
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.conversational_graph import process_travel_message
@@ -154,6 +155,12 @@ async def select_session_variant(
     db: AsyncSession, session_id: str, owner_id: str, variant: TripVariant
 ) -> Dict[str, Any]:
     sess = await get_owned_session(db, session_id, owner_id)
+    now = utcnow()
+    exp = sess.turn_lease_expires_at
+    if exp is not None and exp.tzinfo is None:
+        exp = exp.replace(tzinfo=timezone.utc)
+    if sess.is_processing and (exp is None or exp > now):
+        raise HTTPException(status_code=409, detail="Cannot switch variant while a planning turn is in progress.")
     stmt = (
         select(ItineraryRecord)
         .where(ItineraryRecord.session_id == session_id, ItineraryRecord.variant == variant.value)
@@ -192,7 +199,23 @@ async def stream_chat_turn(
     async with factory() as db:
         sess = await get_owned_session(db, session_id, owner_id)
 
-        # Idempotency check: if client_request_id already completed, replay persisted assistant response
+        # Idempotency & conflict check: verify client_request_id
+        existing_user = (
+            await db.execute(
+                select(ChatMessage).where(
+                    ChatMessage.session_id == session_id,
+                    ChatMessage.client_request_id == client_request_id,
+                    ChatMessage.role == "user",
+                )
+            )
+        ).scalar_one_or_none()
+        if existing_user is not None and existing_user.content != content:
+            yield _format_sse(
+                SSEEventType.ERROR,
+                {"code": "REQUEST_ID_CONFLICT", "message": "Request ID already used with different message content."},
+            )
+            return
+
         existing_stmt = select(ChatMessage).where(
             ChatMessage.session_id == session_id,
             ChatMessage.client_request_id == client_request_id,
@@ -217,16 +240,30 @@ async def stream_chat_turn(
             )
             return
 
-        # Atomic turn lock via optimistic revision check
+        # Atomic lease-based turn reservation (recovers expired leases safely)
+        now = utcnow()
+        lease_ttl = timedelta(seconds=int(os.getenv("TURN_LEASE_SECONDS", "120")))
+        reservation_token = f"turn-{uuid.uuid4().hex[:16]}"
         lock_stmt = (
             update(ChatSession)
             .where(
                 ChatSession.id == session_id,
                 ChatSession.owner_id == owner_id,
-                ChatSession.revision == sess.revision,
-                ChatSession.is_processing == False,  # noqa: E712
+                or_(
+                    ChatSession.is_processing == False,  # noqa: E712
+                    ChatSession.turn_lease_expires_at < now,
+                    ChatSession.turn_lease_expires_at.is_(None),
+                ),
             )
-            .values(is_processing=True, revision=sess.revision + 1, updated_at=utcnow())
+            .values(
+                is_processing=True,
+                turn_reservation_token=reservation_token,
+                turn_lease_acquired_at=now,
+                turn_lease_expires_at=now + lease_ttl,
+                revision=ChatSession.revision + 1,
+                updated_at=now,
+            )
+            .execution_options(synchronize_session=False)
         )
         lock_res = await db.execute(lock_stmt)
         if lock_res.rowcount == 0:
@@ -274,8 +311,9 @@ async def stream_chat_turn(
                 },
             )
 
-        # 3. Run LangGraph planner asynchronously while emitting periodic heartbeats
+        # 3. Run LangGraph planner with incremental progress streaming & periodic heartbeats
         yield _format_sse(SSEEventType.STATUS, {"step": "planning", "message": "Orchestrating MCP travel tools and budget validation..."})
+        progress_queue: asyncio.Queue = asyncio.Queue()
         task = asyncio.create_task(
             process_travel_message(
                 ConversationTurnInput(
@@ -285,27 +323,42 @@ async def stream_chat_turn(
                     recent_messages=ctx.recent_messages,
                     llm_mode=llm_mode,
                     travel_data_mode=travel_data_mode,
-                )
+                ),
+                progress_queue=progress_queue,
             )
         )
-        while not task.done():
-            done_set, _ = await asyncio.wait({task}, timeout=heartbeat_s)
-            if not done_set:
-                yield ": heartbeat\n\n"
+        while not task.done() or not progress_queue.empty():
+            if not progress_queue.empty():
+                ev = progress_queue.get_nowait()
+                yield _format_sse(SSEEventType.STATUS, {"step": ev.node, "message": ev.message})
+                continue
+            get_ev = asyncio.create_task(progress_queue.get())
+            done_set, _ = await asyncio.wait({task, get_ev}, timeout=heartbeat_s, return_when=asyncio.FIRST_COMPLETED)
+            if get_ev in done_set:
+                ev = get_ev.result()
+                yield _format_sse(SSEEventType.STATUS, {"step": ev.node, "message": ev.message})
+            else:
+                get_ev.cancel()
+                try:
+                    await get_ev
+                except asyncio.CancelledError:
+                    pass
+                if not task.done():
+                    yield ": heartbeat\n\n"
 
         result: ConversationTurnResult = await task
 
-        for ev in result.progress_events:
-            yield _format_sse(SSEEventType.STATUS, {"step": ev.node, "message": ev.message})
-
-        # 4. Short atomic DB transaction to persist user message, assistant message, memory, and itineraries
+        # 4. Short atomic DB transaction with fencing verification
         async with factory() as db:
-            # Re-verify session still exists (safe against concurrent DELETE)
+            # Verify session still exists AND our reservation token still owns the turn
             sess_check = (
                 await db.execute(select(ChatSession).where(ChatSession.id == session_id, ChatSession.owner_id == owner_id))
             ).scalar_one_or_none()
             if sess_check is None:
                 yield _format_sse(SSEEventType.ERROR, {"code": "SESSION_DELETED", "message": "Session was deleted."})
+                return
+            if sess_check.turn_reservation_token != reservation_token:
+                yield _format_sse(SSEEventType.ERROR, {"code": "TURN_SUPERSEDED", "message": "Turn reservation expired or was superseded."})
                 return
 
             max_seq = (
@@ -408,6 +461,9 @@ async def stream_chat_turn(
             sess_check.selected_itinerary_id = new_selected_itin_id
             sess_check.selected_variant = result.selected_variant.value
             sess_check.is_processing = False
+            sess_check.turn_reservation_token = None
+            sess_check.turn_lease_acquired_at = None
+            sess_check.turn_lease_expires_at = None
             sess_check.updated_at = utcnow()
             await db.commit()
             final_rev = sess_check.revision
@@ -442,9 +498,21 @@ async def stream_chat_turn(
     except Exception as e:
         yield _format_sse(SSEEventType.ERROR, {"code": "TURN_FAILED", "message": f"Planning turn failed ({type(e).__name__})."})
     finally:
-        # Always release turn lock cleanly on error or client disconnect
+        # Release turn lock ONLY if our reservation_token still owns it (fencing)
         async with factory() as db_cleanup:
             await db_cleanup.execute(
-                update(ChatSession).where(ChatSession.id == session_id).values(is_processing=False, updated_at=utcnow())
+                update(ChatSession)
+                .where(
+                    ChatSession.id == session_id,
+                    ChatSession.turn_reservation_token == reservation_token,
+                )
+                .values(
+                    is_processing=False,
+                    turn_reservation_token=None,
+                    turn_lease_acquired_at=None,
+                    turn_lease_expires_at=None,
+                    updated_at=utcnow(),
+                )
+                .execution_options(synchronize_session=False)
             )
             await db_cleanup.commit()

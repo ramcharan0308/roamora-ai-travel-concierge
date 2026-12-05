@@ -102,5 +102,17 @@
 
 ---
 
+### Phase 10 — Comprehensive Testing, Performance & Security Hardening *(Complete)*
+- Merged Phase 9 into `main` (`b0fb26e`) and created branch `feat/production-hardening-and-qa`.
+- Audited baseline (`docs/QA_BASELINE.md`) and fixed the 2 deterministic solver travel-duration failures via **Move E** in `backend/planner/solver.py`.
+- Implemented atomic lease-based turn locking (`TURN_LEASE_SECONDS=120`, `0002_turn_lease_reservation` Alembic migration, fencing tokens, `REQUEST_ID_CONFLICT`, and `select_session_variant` `409` lock guard) in `backend/db/models.py` and `backend/services/chat_service.py`.
+- Verified PostgreSQL runtime compatibility (`asyncpg==0.32.0`, `psycopg[binary]==3.3.9`) against a disposable `postgres:16-alpine` container (`0001` -> `0002` migration + CRUD).
+- Upgraded `process_travel_message` to incremental LangGraph `astream(..., stream_mode="updates")` SSE streaming (`~27–37 ms` time-to-first-status).
+- Added sliding-window rate limiting (`backend/services/rate_limit.py`), `Cache-Control: no-store, private`, `ROAMORA_ENV=production` override guard, public-safe `GET /`, and `/chat*` `noindex` metadata; remediated `source-map-js` via `npm audit fix` (`0` production vulnerabilities).
+- Added `.github/workflows/ci.yml` and Phase 10 verification docs (`docs/SECURITY_AUDIT.md`, `docs/DATABASE_RELIABILITY.md`, `docs/PERFORMANCE_REPORT.md`, `docs/PRODUCTION_READINESS.md`, `docs/PHASE_10_REPORT.md`).
+- Verified `75/75` backend `pytest` tests, `pip check` clean, `7/7` frontend unit tests, `tsc --noEmit`, ESLint, `docker compose up -d --force-recreate --no-deps backend` persistence, live Groq & Gemini generation, 19-commit/339-blob secret scan clean, and Playwright E2E (`PHASE10_E2E_ALL_PASSED`).
+
+---
+
 ## Next Phase (Awaiting Human Approval)
-- **Phase 10 — Comprehensive Testing, Performance and Security Hardening** (Atomic DB concurrency, stale lock recovery, PostgreSQL compatibility, `source-map-js` remediation, and full security/load hardening).
+- **Phase 11 — Business Research, Case Study & Assessment Packaging** (`docs/BUSINESS_RESEARCH.md` and final presentation).

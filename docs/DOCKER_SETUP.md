@@ -105,6 +105,11 @@ docker exec roamora-backend python -c "import asyncio; from fastmcp import Clien
 cd frontend && npm run build
 ```
 
+### Phase 10 Hardening & Persistence Verification
+- **Persistence across container recreation:** `docker compose up -d --force-recreate --no-deps backend` preserves SQLite state in the `roamora_db_data` Docker volume.
+- **PostgreSQL compatibility:** Set `DATABASE_URL=postgresql+asyncpg://...` (with `asyncpg` and `psycopg[binary]` installed); `alembic upgrade head` applies `0001_initial_schema` and `0002_turn_lease_reservation`.
+- **Production security toggles:** Set `ROAMORA_ENV=production`, `ALLOW_CLIENT_MODE_OVERRIDE=false`, `CORS_ALLOWED_ORIGINS`, `TRUSTED_PROXY_IPS`, and `RUN_MIGRATIONS_ON_STARTUP`.
+
 ---
 
 ## 7. Troubleshooting

@@ -28,6 +28,9 @@ class ChatSession(Base):
     selected_variant: Mapped[str] = mapped_column(String(32), nullable=False, default="balanced")
     revision: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     is_processing: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    turn_reservation_token: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    turn_lease_acquired_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    turn_lease_expires_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow)
 

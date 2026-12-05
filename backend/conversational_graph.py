@@ -1032,7 +1032,10 @@ def build_conversational_graph():
 conversational_app = build_conversational_graph()
 
 
-async def process_travel_message(request: ConversationTurnInput) -> ConversationTurnResult:
+async def process_travel_message(
+    request: ConversationTurnInput,
+    progress_queue: Optional[asyncio.Queue] = None,
+) -> ConversationTurnResult:
     """Programmatic entrypoint for multi-turn conversational planning."""
     timeout_s = float(os.getenv("PLANNING_TIMEOUT_SECONDS", "45.0"))
     initial_state: ConvState = {
@@ -1048,7 +1051,23 @@ async def process_travel_message(request: ConversationTurnInput) -> Conversation
         "travel_data_mode": request.travel_data_mode,
         "mcp_server_url": request.mcp_server_url,
     }
-    final = await asyncio.wait_for(conversational_app.ainvoke(initial_state), timeout=timeout_s)
+
+    async def _run() -> Dict[str, Any]:
+        if progress_queue is None:
+            return await conversational_app.ainvoke(initial_state)
+        merged: Dict[str, Any] = dict(initial_state)
+        emitted = 0
+        async for update_chunk in conversational_app.astream(initial_state, stream_mode="updates"):
+            for _node_name, node_out in update_chunk.items():
+                if isinstance(node_out, dict):
+                    merged.update(node_out)
+                    evs = merged.get("progress_events") or []
+                    while emitted < len(evs):
+                        await progress_queue.put(evs[emitted])
+                        emitted += 1
+        return merged
+
+    final = await asyncio.wait_for(_run(), timeout=timeout_s)
     meta = ExecutionMetadata(
         provider_used=final.get("provider_used", "deterministic"),
         model_used=final.get("model_used", "deterministic"),
