@@ -199,7 +199,7 @@ async def test_sse_infeasible_turn_emits_error_and_terminal_done(tmp_path, monke
     async for frame in stream_chat_turn(
         session_id=sid,
         owner_id="owner-infeasible-test",
-        content="Plan a 5-day trip to Kerala for 4 adults under ₹12,000 from Kochi within destination.",
+        content="Plan a 5-day trip to Kerala for 4 adults under ₹12,000. Start and finish in Kochi. The budget covers expenses within Kerala.",
         client_request_id="req-infeasible-1",
         llm_mode="mock",
         travel_data_mode="fixture",

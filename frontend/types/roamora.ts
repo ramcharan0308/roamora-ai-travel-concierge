@@ -206,6 +206,7 @@ export interface WeatherDailyDay {
 export interface WeatherData {
   available: boolean;
   source: string;
+  data_status?: "live" | "cached" | "unavailable";
   latitude?: number | null;
   longitude?: number | null;
   timezone?: string | null;
