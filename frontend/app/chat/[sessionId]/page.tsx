@@ -1,63 +1,142 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Loader2, Send, Sparkles } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
 import {
+  createSession,
+  deleteSession,
   getSession,
+  listSessions,
+  renameSession,
+  selectSessionVariant,
   sendSessionMessageStream,
   type ChatSessionDetail,
+  type ChatSessionSummary,
   type PersistedMessage,
 } from "@/lib/chatApi";
 import { consumePendingPrompt, generateClientRequestId } from "@/lib/sessionHandoff";
-import type { ClarificationRequest, Itinerary } from "@/types/roamora";
-import { RoamoraLogo } from "@/components/brand/RoamoraLogo";
-import { Button } from "@/components/ui/button";
+import { mapStatusStepToLabel } from "@/lib/workspaceHelpers";
+import type {
+  ClarificationRequest,
+  Itinerary,
+  ItineraryVariantSummary,
+  StructuredPlanningFailure,
+  TripMemory,
+  TripVariant,
+} from "@/types/roamora";
+import { WorkspaceHeader } from "@/components/workspace/WorkspaceHeader";
+import { SessionSidebar } from "@/components/workspace/SessionSidebar";
+import { ConversationPanel } from "@/components/workspace/ConversationPanel";
+import {
+  TravelDashboardPanel,
+  type DashboardTabId,
+} from "@/components/workspace/TravelDashboardPanel";
+import { HistoryDialog } from "@/components/workspace/HistoryDialog";
+import type { ProgressStep } from "@/components/workspace/PlanningProgress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/shared/StateViews";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
-export default function ChatSessionPage() {
+export default function ChatSessionWorkspacePage() {
   const params = useParams<{ sessionId: string }>();
+  const router = useRouter();
+  const { pushToast } = useToast();
   const sessionId = typeof params?.sessionId === "string" ? params.sessionId : "";
 
+  // Sidebar & layout state
+  const [sessions, setSessions] = React.useState<ChatSessionSummary[]>([]);
+  const [sidebarLoading, setSidebarLoading] = React.useState(true);
+  const [sidebarOpenDesktop, setSidebarOpenDesktop] = React.useState(true);
+  const [sidebarOpenMobile, setSidebarOpenMobile] = React.useState(false);
+  const [mobilePane, setMobilePane] = React.useState<"chat" | "dashboard">("chat");
+  const [chatWidthPx, setChatWidthPx] = React.useState(400);
+  const [historyOpen, setHistoryOpen] = React.useState(false);
+
+  // Server-persisted session state
   const [session, setSession] = React.useState<ChatSessionDetail | null>(null);
   const [messages, setMessages] = React.useState<PersistedMessage[]>([]);
   const [itinerary, setItinerary] = React.useState<Itinerary | null>(null);
-  const [clarification, setClarification] = React.useState<ClarificationRequest | null>(null);
-
+  const [memory, setMemory] = React.useState<TripMemory | null>(null);
+  const [variants, setVariants] = React.useState<Partial<Record<TripVariant, ItineraryVariantSummary>>>({});
+  const [selectedVariant, setSelectedVariant] = React.useState<TripVariant>("balanced");
   const [loading, setLoading] = React.useState(true);
   const [loadError, setLoadError] = React.useState<string | null>(null);
 
-  const [input, setInput] = React.useState("");
+  // Dashboard presentation state
+  const [activeTab, setActiveTab] = React.useState<DashboardTabId>("overview");
+  const [selectedDay, setSelectedDay] = React.useState(1);
+  const [selectingVariant, setSelectingVariant] = React.useState<TripVariant | null>(null);
+
+  // Streaming & composer state
+  const [composerInput, setComposerInput] = React.useState("");
   const [streaming, setStreaming] = React.useState(false);
-  const [statusMessage, setStatusMessage] = React.useState<string | null>(null);
   const [streamingReply, setStreamingReply] = React.useState("");
+  const [clarification, setClarification] = React.useState<ClarificationRequest | null>(null);
+  const [failure, setFailure] = React.useState<StructuredPlanningFailure | null>(null);
+  const [progressSteps, setProgressSteps] = React.useState<ProgressStep[]>([]);
+  const [elapsedMs, setElapsedMs] = React.useState<number | null>(null);
+  const [summarizedNotice, setSummarizedNotice] = React.useState<string | null>(null);
   const [sendError, setSendError] = React.useState<string | null>(null);
 
-  const handoffStartedRef = React.useRef(false);
+  const activeSessionRef = React.useRef(sessionId);
+  React.useEffect(() => {
+    activeSessionRef.current = sessionId;
+  }, [sessionId]);
+  const handoffStartedRef = React.useRef<string | null>(null);
   const abortRef = React.useRef<AbortController | null>(null);
-  const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
+  const lastAttemptRef = React.useRef<{ text: string; requestId: string } | null>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const refreshSidebar = React.useCallback(async () => {
+    try {
+      const list = await listSessions();
+      setSessions(list);
+    } catch {
+      // Keep existing sidebar items on transient failure
+    } finally {
+      setSidebarLoading(false);
+    }
+  }, []);
 
   React.useEffect(() => {
-    scrollToBottom();
-  }, [messages.length, streamingReply, clarification]);
+    let active = true;
+    listSessions()
+      .then((list) => {
+        if (active) setSessions(list);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setSidebarLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  React.useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
 
   const sendMessage = React.useCallback(
     async (text: string, clientRequestId: string = generateClientRequestId()) => {
       const trimmed = text.trim();
-      if (!trimmed || !sessionId) return;
+      const targetSessionId = sessionId;
+      if (!trimmed || !targetSessionId) return;
+
+      lastAttemptRef.current = { text: trimmed, requestId: clientRequestId };
+      const startedAt = performance.now();
 
       setStreaming(true);
       setSendError(null);
       setClarification(null);
+      setFailure(null);
       setStreamingReply("");
-      setStatusMessage("Connecting to Roamora…");
+      setElapsedMs(null);
+      setProgressSteps([
+        { id: "init", label: "Understanding your trip", status: "active" },
+      ]);
 
       setMessages((prev) => [
         ...prev,
@@ -72,110 +151,166 @@ export default function ChatSessionPage() {
         },
       ]);
 
+      abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
 
       try {
-        await sendSessionMessageStream(
-          sessionId,
+        const { completed } = await sendSessionMessageStream(
+          targetSessionId,
           trimmed,
           clientRequestId,
           {
             onStatus: (payload) => {
-              const msg = payload?.message || payload?.step;
-              if (msg) setStatusMessage(msg);
+              if (activeSessionRef.current !== targetSessionId) return;
+              const label = mapStatusStepToLabel(payload.step, payload.message);
+              const isFallback =
+                payload.message?.toLowerCase().includes("fallback") ||
+                payload.message?.toLowerCase().includes("estimate");
+              setProgressSteps((prev) => {
+                const updated: ProgressStep[] = prev.map((s) => ({
+                  ...s,
+                  status: s.status === "active" ? "completed" : s.status,
+                }));
+                if (updated[updated.length - 1]?.label !== label) {
+                  updated.push({
+                    id: `${payload.step}-${updated.length}`,
+                    label,
+                    status: isFallback ? "fallback" : "active",
+                  });
+                }
+                return updated;
+              });
             },
             onClarification: (payload) => {
+              if (activeSessionRef.current !== targetSessionId) return;
               setClarification(payload);
             },
             onToken: (payload) => {
-              const chunk =
-                (payload as { text?: string; delta?: string })?.text ??
-                (payload as { delta?: string })?.delta ??
-                "";
-              if (chunk) {
-                setStreamingReply((prev) => prev + chunk);
-              }
+              if (activeSessionRef.current !== targetSessionId) return;
+              const chunk = payload.text ?? payload.delta ?? "";
+              if (chunk) setStreamingReply((prev) => prev + chunk);
             },
             onItinerary: (payload) => {
+              if (activeSessionRef.current !== targetSessionId) return;
               setItinerary(payload);
+              setSelectedVariant(payload.variant);
+              if (payload.days.length > 0) {
+                setSelectedDay((prevDay) =>
+                  prevDay <= payload.days.length ? prevDay : 1
+                );
+              }
+            },
+            onVariants: (payload) => {
+              if (activeSessionRef.current !== targetSessionId) return;
+              const map = payload.variants ?? (payload as Partial<Record<TripVariant, ItineraryVariantSummary>>);
+              setVariants(map);
+            },
+            onMemory: (payload) => {
+              if (activeSessionRef.current !== targetSessionId) return;
+              if ("summarized" in payload && payload.summarized) {
+                setSummarizedNotice(
+                  `Earlier turns summarized (${payload.summarized_count ?? 0} messages)`
+                );
+              } else {
+                setMemory(payload as TripMemory);
+              }
             },
             onError: (payload) => {
-              setSendError(payload?.message || "Something went wrong while planning.");
+              if (activeSessionRef.current !== targetSessionId) return;
+              if (payload.failure) {
+                setFailure(payload.failure);
+              } else {
+                setSendError(payload.message || "Planning encountered an error.");
+              }
+              setProgressSteps((prev) =>
+                prev.map((s) => (s.status === "active" ? { ...s, status: "failed" } : s))
+              );
             },
             onDone: async () => {
-              setStatusMessage(null);
+              if (activeSessionRef.current !== targetSessionId) return;
+              setElapsedMs(performance.now() - startedAt);
+              setProgressSteps((prev) =>
+                prev.map((s) => (s.status === "active" ? { ...s, status: "completed" } : s))
+              );
               setStreamingReply("");
               try {
-                const refreshed = await getSession(sessionId);
+                const refreshed = await getSession(targetSessionId);
+                if (activeSessionRef.current !== targetSessionId) return;
                 setSession(refreshed);
                 setMessages(refreshed.messages);
                 setItinerary(refreshed.selected_itinerary);
+                setMemory(refreshed.memory);
+                setVariants(refreshed.variants ?? {});
+                setSelectedVariant(refreshed.selected_variant);
+                void refreshSidebar();
               } catch {
-                // Keep streamed state if refresh fails briefly
+                // Keep streamed state if immediate refresh fails
               }
             },
           },
           controller.signal
         );
+
+        if (!completed && !controller.signal.aborted && activeSessionRef.current === targetSessionId) {
+          // Stream ended ambiguously without terminal done event -> re-fetch persisted state
+          const refreshed = await getSession(targetSessionId);
+          setSession(refreshed);
+          setMessages(refreshed.messages);
+          setItinerary(refreshed.selected_itinerary);
+          setSendError("Connection interrupted before completion. Restored latest saved state.");
+        }
       } catch (err) {
-        if (!controller.signal.aborted) {
+        if (!controller.signal.aborted && activeSessionRef.current === targetSessionId) {
           setSendError(
             err instanceof Error
               ? err.message
               : "Unable to complete your request. Please try again."
           );
+          setProgressSteps((prev) =>
+            prev.map((s) => (s.status === "active" ? { ...s, status: "failed" } : s))
+          );
         }
       } finally {
-        setStreaming(false);
-        setStatusMessage(null);
+        if (activeSessionRef.current === targetSessionId) {
+          setStreaming(false);
+        }
       }
     },
-    [sessionId]
+    [sessionId, refreshSidebar]
   );
 
-  const loadSession = React.useCallback(async () => {
-    if (!sessionId) return;
-    setLoading(true);
-    setLoadError(null);
-    try {
-      const detail = await getSession(sessionId);
-      setSession(detail);
-      setMessages(detail.messages);
-      setItinerary(detail.selected_itinerary);
-
-      const pending = consumePendingPrompt(sessionId);
-      if (pending && !handoffStartedRef.current && detail.messages.length === 0) {
-        handoffStartedRef.current = true;
-        void sendMessage(pending.content, pending.clientRequestId);
-      }
-    } catch (err) {
-      setLoadError(err instanceof Error ? err.message : "Could not load this trip session.");
-    } finally {
-      setLoading(false);
-    }
-  }, [sessionId, sendMessage]);
-
-  React.useEffect(() => {
-    return () => {
-      abortRef.current?.abort();
-    };
-  }, []);
-
+  // Load session when sessionId changes & reset transient stream state cleanly
   React.useEffect(() => {
     if (!sessionId) return;
     let active = true;
+
+    abortRef.current?.abort();
+
     getSession(sessionId)
       .then((detail) => {
         if (!active) return;
+        setLoadError(null);
+        setClarification(null);
+        setFailure(null);
+        setSendError(null);
+        setStreaming(false);
+        setStreamingReply("");
+        setProgressSteps([]);
+        setSummarizedNotice(null);
+
         setSession(detail);
         setMessages(detail.messages);
         setItinerary(detail.selected_itinerary);
+        setMemory(detail.memory);
+        setVariants(detail.variants ?? {});
+        setSelectedVariant(detail.selected_variant);
+        setSelectedDay(1);
 
-        if (!handoffStartedRef.current && detail.messages.length === 0) {
+        if (handoffStartedRef.current !== sessionId && detail.messages.length === 0) {
           const pending = consumePendingPrompt(sessionId);
           if (pending) {
-            handoffStartedRef.current = true;
+            handoffStartedRef.current = sessionId;
             void sendMessage(pending.content, pending.clientRequestId);
           }
         }
@@ -188,228 +323,220 @@ export default function ChatSessionPage() {
       .finally(() => {
         if (active) setLoading(false);
       });
+
     return () => {
       active = false;
     };
   }, [sessionId, sendMessage]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSelectVariant = async (variant: TripVariant) => {
+    if (!sessionId || selectingVariant) return;
+    const requestSessionId = sessionId;
+    setSelectingVariant(variant);
+    try {
+      const res = await selectSessionVariant(requestSessionId, variant);
+      if (activeSessionRef.current !== requestSessionId) return;
+      setSelectedVariant(res.selected_variant);
+      setItinerary(res.itinerary);
+      setSession((prev) =>
+        prev ? { ...prev, selected_variant: res.selected_variant, selected_itinerary: res.itinerary } : prev
+      );
+      void refreshSidebar();
+      pushToast({
+        title: `Switched to ${variant} variant`,
+        variant: "success",
+      });
+    } catch (err) {
+      pushToast({
+        title: "Variant switch failed",
+        description: err instanceof Error ? err.message : "Please try again.",
+        variant: "error",
+      });
+    } finally {
+      setSelectingVariant(null);
+    }
+  };
+
+  const handleCreateSession = async () => {
+    try {
+      const created = await createSession("New Trip");
+      await refreshSidebar();
+      router.push(`/chat/${encodeURIComponent(created.session_id)}`);
+    } catch (err) {
+      pushToast({
+        title: "Could not create trip",
+        description: err instanceof Error ? err.message : "Please try again.",
+        variant: "error",
+      });
+    }
+  };
+
+  const handleRenameSession = async (targetId: string, newTitle: string) => {
+    await renameSession(targetId, newTitle);
+    setSessions((prev) =>
+      prev.map((s) => (s.session_id === targetId ? { ...s, title: newTitle } : s))
+    );
+    if (targetId === sessionId) {
+      setSession((prev) => (prev ? { ...prev, title: newTitle } : prev));
+    }
+    pushToast({ title: "Trip renamed", variant: "success" });
+  };
+
+  const handleDeleteSession = async (targetId: string) => {
+    await deleteSession(targetId);
+    const remaining = sessions.filter((s) => s.session_id !== targetId);
+    setSessions(remaining);
+    pushToast({ title: "Trip deleted", variant: "success" });
+    if (targetId === sessionId) {
+      if (remaining.length > 0) {
+        router.push(`/chat/${encodeURIComponent(remaining[0].session_id)}`);
+      } else {
+        router.push("/chat");
+      }
+    }
+  };
+
+  // Resizable center splitter (mouse + keyboard)
+  const startResize = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (!input.trim() || streaming) return;
-    const text = input;
-    setInput("");
-    void sendMessage(text);
+    const startX = e.clientX;
+    const startW = chatWidthPx;
+    const onMove = (ev: MouseEvent) => {
+      const next = Math.max(320, Math.min(540, startW + (ev.clientX - startX)));
+      setChatWidthPx(next);
+    };
+    const onUp = () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F4EE] text-[#172522]">
-      <header className="sticky top-0 z-30 border-b border-[#122F29]/10 bg-[#F6F4EE]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-3 min-w-0">
-            <Link
-              href="/chat"
-              aria-label="Back to My trips"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#122F29]/15 bg-white text-[#122F29] hover:bg-[#EAE6DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164E43]"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <div className="min-w-0">
-              <p className="truncate font-editorial text-lg font-semibold text-[#122F29]">
-                {session?.title || "Trip Concierge"}
-              </p>
-              <p className="text-xs text-[#4E5F5A]">
-                {session ? `Session · ${session.selected_variant} variant` : "Loading session…"}
-              </p>
-            </div>
-          </div>
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#F6F4EE] text-[#172522]">
+      <WorkspaceHeader
+        title={session?.title || "Trip Concierge"}
+        selectedVariant={selectedVariant}
+        versionCount={session?.itinerary_versions?.length ?? 0}
+        sidebarOpen={sidebarOpenDesktop}
+        onToggleSidebar={() => {
+          if (window.innerWidth < 1024) setSidebarOpenMobile((p) => !p);
+          else setSidebarOpenDesktop((p) => !p);
+        }}
+        mobilePane={mobilePane}
+        onChangeMobilePane={setMobilePane}
+        onOpenHistory={() => setHistoryOpen(true)}
+      />
 
-          <Link href="/" aria-label="Roamora home" className="shrink-0">
-            <RoamoraLogo variant="dark" showWordmark={false} />
-          </Link>
-        </div>
-      </header>
+      <div className="flex flex-1 min-h-0 overflow-hidden">
+        <SessionSidebar
+          sessions={sessions}
+          activeSessionId={sessionId}
+          loading={sidebarLoading}
+          isOpenDesktop={sidebarOpenDesktop}
+          isOpenMobile={sidebarOpenMobile}
+          onCloseMobile={() => setSidebarOpenMobile(false)}
+          onCreateSession={() => void handleCreateSession()}
+          onRenameSession={handleRenameSession}
+          onDeleteSession={handleDeleteSession}
+        />
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
         {loading ? (
-          <div className="space-y-4">
-            <Skeleton className="h-16 w-3/4 rounded-2xl" />
-            <Skeleton className="h-28 w-full rounded-2xl" />
+          <div className="flex-1 p-6 space-y-4">
+            <Skeleton className="h-14 w-1/2 rounded-2xl" />
+            <Skeleton className="h-64 w-full rounded-3xl" />
           </div>
         ) : loadError ? (
-          <ErrorState
-            title="Could not open this trip"
-            message={loadError}
-            onRetry={() => void loadSession()}
-          />
-        ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 flex-1">
-            {/* Conversation column */}
-            <section
-              aria-label="Trip conversation"
-              className="flex flex-col justify-between rounded-3xl border border-[#122F29]/12 bg-white p-4 sm:p-6 lg:col-span-7"
-            >
-              <div className="space-y-4 overflow-y-auto pr-1 max-h-[60vh]">
-                {messages.length === 0 && !streaming && (
-                  <p className="rounded-2xl border border-[#122F29]/10 bg-[#F6F4EE] p-4 text-sm text-[#4E5F5A]">
-                    Ask Roamora where you want to go, your travel dates or duration, companions,
-                    and budget in INR.
-                  </p>
-                )}
-
-                {messages.map((msg) => (
-                  <div
-                    key={msg.id}
-                    className={cn(
-                      "rounded-2xl px-4 py-3 text-sm leading-relaxed",
-                      msg.role === "user"
-                        ? "ml-8 bg-[#122F29] text-[#F6F4EE]"
-                        : "mr-6 border border-[#122F29]/10 bg-[#F6F4EE] text-[#172522]"
-                    )}
-                  >
-                    <p className="whitespace-pre-wrap">{msg.content}</p>
-                  </div>
-                ))}
-
-                {streamingReply && (
-                  <div className="mr-6 rounded-2xl border border-[#122F29]/10 bg-[#F6F4EE] px-4 py-3 text-sm leading-relaxed text-[#172522]">
-                    <p className="whitespace-pre-wrap">{streamingReply}</p>
-                  </div>
-                )}
-
-                {clarification && clarification.questions?.length > 0 && (
-                  <div className="rounded-2xl border border-[#C97652]/35 bg-[#F6F4EE] p-4 text-sm">
-                    <p className="font-semibold text-[#122F29]">
-                      Quick details needed to finalize your plan
-                    </p>
-                    <ul className="mt-2 list-disc pl-5 space-y-1 text-xs text-[#4E5F5A]">
-                      {clarification.questions.map((q) => (
-                        <li key={q.field_name}>{q.question}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {streaming && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#DCE8DC] px-3.5 py-1.5 text-xs font-medium text-[#122F29]"
-                  >
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#164E43]" aria-hidden="true" />
-                    <span>{statusMessage || "Working on your itinerary…"}</span>
-                  </div>
-                )}
-
-                <div ref={messagesEndRef} />
-              </div>
-
-              <div className="mt-5 border-t border-[#122F29]/10 pt-4">
-                {sendError && (
-                  <div className="mb-3">
-                    <ErrorState message={sendError} />
-                  </div>
-                )}
-                <form onSubmit={handleSubmit} className="flex items-end gap-2.5">
-                  <label htmlFor="chat-reply-input" className="sr-only">
-                    Message Roamora
-                  </label>
-                  <textarea
-                    id="chat-reply-input"
-                    rows={2}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        if (!streaming && input.trim()) {
-                          const text = input;
-                          setInput("");
-                          void sendMessage(text);
-                        }
-                      }
-                    }}
-                    disabled={streaming}
-                    placeholder="Reply with missing details or ask to adjust your trip..."
-                    className="flex-1 resize-none rounded-2xl border border-[#122F29]/15 bg-[#F6F4EE]/70 px-4 py-2.5 text-sm text-[#172522] placeholder:text-[#4E5F5A] focus:outline-none focus:ring-2 focus:ring-[#164E43]"
-                  />
-                  <Button
-                    type="submit"
-                    disabled={streaming || !input.trim()}
-                    aria-label="Send message"
-                    className="h-11 rounded-full bg-[#122F29] px-5 text-sm font-semibold text-[#F6F4EE] hover:bg-[#164E43] cursor-pointer"
-                  >
-                    {streaming ? (
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    ) : (
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                    )}
-                  </Button>
-                </form>
-              </div>
-            </section>
-
-            {/* Compact itinerary summary column (Phase 8 expands this into full 3-panel dashboard) */}
-            <aside
-              aria-label="Trip summary"
-              className="rounded-3xl border border-[#122F29]/12 bg-white p-5 sm:p-6 lg:col-span-5"
-            >
-              <div className="flex items-center justify-between">
-                <h2 className="font-editorial text-xl font-semibold text-[#122F29]">
-                  Itinerary Summary
-                </h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#DCE8DC] px-2.5 py-0.5 text-xs font-semibold text-[#122F29]">
-                  <Sparkles className="h-3 w-3 text-[#164E43]" aria-hidden="true" />
-                  <span>{session?.selected_variant ?? "balanced"}</span>
-                </span>
-              </div>
-
-              {!itinerary ? (
-                <p className="mt-4 text-sm leading-relaxed text-[#4E5F5A]">
-                  Once Roamora has your destination, duration, travelers, and budget, your
-                  verified itinerary summary and INR estimate will appear here.
-                </p>
-              ) : (
-                <div className="mt-4 space-y-4">
-                  <div className="rounded-2xl bg-[#122F29] p-4 text-[#F6F4EE]">
-                    <div className="flex items-center justify-between text-xs text-[#DCE8DC]">
-                      <span>Estimated Total ({itinerary.days.length} Days)</span>
-                      <span className="inline-flex items-center gap-1">
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        {itinerary.within_budget ? "Within budget" : itinerary.validation_status}
-                      </span>
-                    </div>
-                    <p className="font-editorial mt-1 text-2xl font-semibold tabular-nums">
-                      ₹{itinerary.total_estimated_inr.toLocaleString("en-IN")}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#F6F4EE]/80 tabular-nums">
-                      Remaining buffer:{" "}
-                      {itinerary.remaining_budget_inr != null
-                        ? `₹${itinerary.remaining_budget_inr.toLocaleString("en-IN")}`
-                        : "—"}
-                    </p>
-                  </div>
-
-                  <ul className="space-y-2.5 text-xs">
-                    {itinerary.days.map((day) => (
-                      <li
-                        key={day.day_number}
-                        className="rounded-2xl border border-[#122F29]/10 bg-[#F6F4EE]/70 px-3.5 py-2.5"
-                      >
-                        <p className="font-semibold text-[#122F29]">
-                          Day {day.day_number} · {day.primary_destination}
-                        </p>
-                        <p className="mt-0.5 text-[#4E5F5A]">
-                          {day.items.length} scheduled stops
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </aside>
+          <div className="flex-1 p-6">
+            <ErrorState
+              title="Could not open this trip"
+              message={loadError}
+              onRetry={() => router.refresh()}
+            />
           </div>
+        ) : (
+          <main className="flex flex-1 min-w-0 min-h-0 overflow-hidden">
+            {/* Center panel — AI Conversation */}
+            <div
+              style={{ "--chat-width": `${chatWidthPx}px` } as React.CSSProperties}
+              className={cn(
+                "h-full min-h-0 flex-col border-r border-[#122F29]/12 lg:w-[var(--chat-width)] lg:shrink-0",
+                mobilePane === "chat" ? "flex w-full lg:flex" : "hidden lg:flex"
+              )}
+            >
+              <ConversationPanel
+                messages={messages}
+                memory={memory}
+                itinerary={itinerary}
+                clarification={clarification}
+                failure={failure}
+                progressSteps={progressSteps}
+                elapsedMs={elapsedMs}
+                streaming={streaming}
+                streamingReply={streamingReply}
+                summarizedNotice={summarizedNotice}
+                sendError={sendError}
+                composerInput={composerInput}
+                onComposerInputChange={setComposerInput}
+                onSendMessage={(text) => void sendMessage(text)}
+                onCancelStream={() => abortRef.current?.abort()}
+                onRetryLast={() => {
+                  const last = lastAttemptRef.current;
+                  if (last) void sendMessage(last.text, last.requestId);
+                }}
+              />
+            </div>
+
+            {/* Keyboard & Pointer Resizable Divider (Desktop) */}
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize conversation and dashboard panels"
+              tabIndex={0}
+              onMouseDown={startResize}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft") setChatWidthPx((w) => Math.max(320, w - 20));
+                if (e.key === "ArrowRight") setChatWidthPx((w) => Math.min(540, w + 20));
+              }}
+              className="hidden lg:block w-1.5 shrink-0 cursor-col-resize bg-transparent hover:bg-[#164E43]/25 focus-visible:bg-[#164E43] focus-visible:outline-none transition-colors"
+            />
+
+            {/* Right panel — Travel Dashboard */}
+            <div
+              className={cn(
+                "h-full min-h-0 flex-1 min-w-0",
+                mobilePane === "dashboard" ? "flex flex-col w-full lg:flex" : "hidden lg:flex lg:flex-col"
+              )}
+            >
+              <TravelDashboardPanel
+                activeTab={activeTab}
+                onChangeTab={setActiveTab}
+                selectedDay={selectedDay}
+                onSelectDay={setSelectedDay}
+                itinerary={itinerary}
+                memory={memory}
+                variants={variants}
+                selectedVariant={selectedVariant}
+                selectingVariant={selectingVariant}
+                streaming={streaming}
+                onSelectVariant={(v) => void handleSelectVariant(v)}
+                onAskAction={(prompt) => {
+                  setMobilePane("chat");
+                  void sendMessage(prompt);
+                }}
+              />
+            </div>
+          </main>
         )}
-      </main>
+      </div>
+
+      <HistoryDialog
+        open={historyOpen}
+        onOpenChange={setHistoryOpen}
+        versions={session?.itinerary_versions ?? []}
+        activeItineraryId={itinerary?.itinerary_id}
+      />
     </div>
   );
 }
